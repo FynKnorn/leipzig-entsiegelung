@@ -7,7 +7,7 @@ Leipzig misst die Versiegelung schon selbst (Forschungsprojekt UrbanGreenEye, Da
 <details>
 <summary>English summary</summary>
 
-Where could Leipzig remove asphalt and paving and plant trees to cool the city and let rain soak in? The project segments sealed surfaces in Saxony's open 20 cm aerial images (RGB + near infrared), estimates the cooling effect of unsealing and planting with a heat model (Landsat surface temperature), and builds a catalogue of concrete sites (car parks, schoolyards, courtyards, brownfields), published as a plain-language PDF report in German. Status: step 2 of 10 (weak labels from the city base map and infrared, 400 random check points labelled by hand in a small browser quiz).
+Where could Leipzig remove asphalt and paving and plant trees to cool the city and let rain soak in? The project segments sealed surfaces in Saxony's open 20 cm aerial images (RGB + near infrared), estimates the cooling effect of unsealing and planting with a heat model (Landsat surface temperature), and builds a catalogue of concrete sites (car parks, schoolyards, courtyards, brownfields), published as a plain-language PDF report in German. Status: step 2 of 10 done (weak labels from the city base map and infrared, 400 random check points labelled by hand in a small browser quiz).
 
 </details>
 
@@ -15,7 +15,7 @@ Where could Leipzig remove asphalt and paving and plant trees to cool the city a
 
 ## Stand
 
-Schritt 2 läuft: Schwache Labels für 12 Kacheln (8 Training, 4 Test) sind fertig, dazu ein Punkte-Quiz mit 400 Zufallspunkten, die von Hand beantwortet werden. Das Beantworten steht noch aus.
+Schritt 2 fertig: Schwache Labels für 12 Kacheln (8 Training, 4 Test) und 400 von Hand beantwortete Zufallspunkte (24 Minuten, 5 % „weiß nicht“). Erster Befund: In den vier Testkacheln sind rund 37 % des Bodens versiegelt (Gebäude 16 %, versiegelt 17 %, teilversiegelt 4 %; ± 6 Prozentpunkte, 282 Punkte).
 
 ![Schwache Labels in der Südvorstadt: Luftbild neben Label](results/figures/labels_schwach_3165688.png)
 
@@ -39,7 +39,7 @@ Ein Label sagt je Pixel (20 cm), was am Boden ist: Gebäude, versiegelt (Asphalt
 | | Schritt | Stand |
 |---|---|---|
 | 1 | Daten holen und prüfen: Luftbilder, Höhenmodelle, Stadtgrundkarte; Probekachel, Faustregel | fertig |
-| 2 | Labels: schwache Labels aus Stadtgrundkarte und Faustregel, 400 Prüfpunkte von Hand, Testkacheln räumlich getrennt | läuft: Labels und Quiz fertig, Punkte offen |
+| 2 | Labels: schwache Labels aus Stadtgrundkarte und Faustregel, 400 Prüfpunkte von Hand, Testkacheln räumlich getrennt | fertig |
 | 3 | Faustregel als Grundlinie: Genauigkeit je Klasse an den Prüfpunkten | |
 | 4 | Modell (U-Net) auf Kaggle trainieren, Vergleich mit der Faustregel, Fehlerbilder | |
 | 5 | Ganz Leipzig: Versiegelung, Baumkronen, Grün je Ortsteil, Grünlücken; Abgleich mit 26 % (Stadt) und 49 % (CORRECTIV) | |
