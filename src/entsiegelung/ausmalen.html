@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ausmalen · Entsiegeln</title>
+<style>
+  :root {
+    --ink: #0b0b0b; --sec: #52514e; --muted: #898781; --line: #e8e7e1; --tile: #f6f5f2;
+    --blue: #2a78d6; --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 14px/1.45 Inter, "Segoe UI", system-ui, sans-serif; }
+  body { display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+  header { display: flex; align-items: center; gap: 14px; padding: 10px 16px;
+    border-bottom: 1px solid var(--line); }
+  .kicker { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--blue); }
+  #titel { font-size: 17px; font-weight: 700; }
+  #ort { color: var(--sec); font-size: 13px; }
+  header .rechts { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  main { display: grid; grid-template-columns: 1fr 320px; min-height: 0; }
+  #buehne { position: relative; overflow: hidden; background: #f2f1ed; cursor: none; }
+  #rahmen { position: absolute; transform-origin: 0 0; }
+  #rahmen canvas { position: absolute; inset: 0; width: 100%; height: 100%;
+    image-rendering: pixelated; }
+  #pinsel { display: none; position: absolute; border: 1.5px solid #fff; border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.6); pointer-events: none; }
+  aside { border-left: 1px solid var(--line); padding: 14px 16px; overflow-y: auto; }
+  h3 { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--muted);
+    text-transform: uppercase; margin: 16px 0 6px; }
+  h3:first-child { margin-top: 0; }
+  .klasse { display: flex; align-items: center; gap: 9px; width: 100%; padding: 5px 8px;
+    border: 1px solid transparent; border-radius: 7px; background: none; text-align: left;
+    font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
+  .klasse:hover { background: var(--tile); }
+  .klasse.an { border-color: var(--ink); background: var(--tile); }
+  .klasse .farbe { width: 16px; height: 16px; border-radius: 4px; flex: none;
+    border: 1px solid rgba(0,0,0,.12); }
+  .klasse .taste { margin-left: auto; color: var(--muted); font-size: 12px; }
+  .reihe { display: flex; gap: 6px; flex-wrap: wrap; }
+  button.wahl, button.knopf { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 7px;
+    border: 1px solid var(--line); background: var(--bg); cursor: pointer; color: var(--ink); }
+  button.wahl.an { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button.knopf.haupt { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; }
+  button:disabled { opacity: .4; cursor: default; }
+  label.schalter { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 5px 0; }
+  input[type=range] { width: 100%; }
+  .klein { font-size: 12px; color: var(--sec); }
+  .kachelzahl { font-size: 22px; font-weight: 600; }
+  .kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kacheln > div { background: var(--tile); border-radius: 8px; padding: 8px 10px; }
+  details { font-size: 12.5px; color: var(--sec); }
+  details li { margin: 3px 0; }
+  select { font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 7px;
+    border: 1px solid var(--line); }
+  #meldung { font-size: 12px; color: var(--muted); min-width: 90px; text-align: right; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="kicker">Schritt 2 · Handlabels</div>
+    <div><span id="titel">…</span> <span id="ort"></span></div>
+  </div>
+  <div class="rechts">
+    <span id="meldung"></span>
+    <button class="knopf" id="zurueck" title="Voriger Ausschnitt (Bild ↑)">←</button>
+    <select id="auswahl"></select>
+    <button class="knopf" id="vor" title="Nächster Ausschnitt (Bild ↓)">→</button>
+    <button class="knopf haupt" id="speichern" title="Enter">Speichern und weiter</button>
+  </div>
+</header>
+<main>
+  <div id="buehne">
+    <div id="rahmen">
+      <canvas id="bild" width="512" height="512"></canvas>
+      <canvas id="ebene" width="512" height="512"></canvas>
+    </div>
+    <div id="pinsel"></div>
+  </div>
+  <aside>
+    <h3>Klasse</h3>
+    <div id="klassen"></div>
+
+    <h3>Werkzeug</h3>
+    <div class="reihe">
+      <button class="wahl an" data-werkzeug="pinsel" title="B">Pinsel</button>
+      <button class="wahl" data-werkzeug="stab" title="W: füllt, was im Luftbild ähnlich aussieht">Zauberstab</button>
+      <button class="wahl" data-werkzeug="eimer" title="E: färbt eine zusammenhängende Label-Fläche um">Eimer</button>
+    </div>
+    <label class="klein" style="display:block;margin-top:8px">Pinselgröße <b id="groesseWert"></b> (Tasten [ und ])
+      <input type="range" id="groesse" min="1" max="60" value="12"></label>
+    <label class="klein" style="display:block">Zauberstab-Toleranz <b id="toleranzWert"></b>
+      <input type="range" id="toleranz" min="4" max="80" value="24"></label>
+    <label class="schalter"><input type="checkbox" id="nurUnklar" checked> Nur Unklares übermalen (N)</label>
+
+    <h3>Ansicht</h3>
+    <div class="reihe">
+      <button class="wahl an" data-ansicht="rgb" title="I wechselt">Luftbild</button>
+      <button class="wahl" data-ansicht="cir" title="I wechselt">Infrarot (Pflanzen rot)</button>
+    </div>
+    <label class="klein" style="display:block;margin-top:8px">Deckkraft der Labels
+      <input type="range" id="deckkraft" min="0" max="100" value="55"></label>
+    <label class="schalter"><input type="checkbox" id="unklarZeigen"> Unklares pink zeigen (U)</label>
+    <div class="klein">Leertaste halten: Labels ausblenden · Mausrad: zoomen · rechte Maustaste ziehen: verschieben · F: ganz zeigen</div>
+
+    <h3>Stand</h3>
+    <div class="kacheln">
+      <div><div class="kachelzahl" id="unklarAnteil">–</div><div class="klein">noch unklar</div></div>
+      <div><div class="kachelzahl" id="fertigZahl">–</div><div class="klein">Ausschnitte fertig</div></div>
+    </div>
+    <div class="reihe" style="margin-top:10px">
+      <button class="knopf" id="rueckgaengig" title="Strg+Z">Rückgängig</button>
+      <button class="knopf" id="schwach" title="Alles verwerfen und mit den schwachen Labels neu anfangen">Neu anfangen</button>
+    </div>
+
+    <h3>Regeln</h3>
+    <details open>
+      <summary>Was male ich wie?</summary>
+      <ul style="padding-left:18px;margin:6px 0">
+        <li><b>Male, was am Boden ist.</b> Kahle Bäume übersehen: darunter Rasen, Asphalt usw.</li>
+        <li><b>Bäume</b> nur, wo man den Boden nicht sieht: Nadelbäume, dichte Hecken.</li>
+        <li><b>Autos:</b> den Boden darunter, meist versiegelt.</li>
+        <li><b>Dächer</b> so, wie man sie im Bild sieht, auch wenn sie schief stehen.</li>
+        <li><b>Schatten:</b> raten, was drunter ist; geht es nicht, unklar lassen.</li>
+        <li><b>Versiegelt:</b> Asphalt, Beton, Platten, Pflaster, Tartan, Kunstrasen.</li>
+        <li><b>Teilversiegelt:</b> Schotter, Kies, Rasengitter, Pflaster mit Rasenfugen, Parkwege aus Splitt, Gleisbett.</li>
+        <li><b>Offener Boden:</b> Erde, Sand, Acker, Baustelle ohne Bewuchs.</li>
+        <li>Ganz sicher muss nichts sein; lieber zügig. Ziel: ungefähr 1 bis 2 Minuten je Ausschnitt.</li>
+      </ul>
+    </details>
+  </aside>
+</main>
+<script>
+const N = 512;
+const $ = (id) => document.getElementById(id);
+let info, klassen = [], farben = {}, idx = 0, label = null, unverändert = true;
+let klasse = 2, werkzeug = "pinsel", ansicht = "rgb", verlauf = [];
+const bilder = { rgb: new Image(), cir: new Image() };
+let pixel = null;               // Luftbild als Pixelwerte, für den Zauberstab
+let zoom = 1, versatz = { x: 0, y: 0 }, basis = 1, ausblenden = false;
+
+const bildCtx = $("bild").getContext("2d");
+const ebeneCtx = $("ebene").getContext("2d");
+const ebeneDaten = ebeneCtx.createImageData(N, N);
+
+function hex(h) { return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+
+async function start() {
+  info = await (await fetch("/liste")).json();
+  klassen = info.klassen;
+  klassen.forEach((k) => (farben[k.nr] = hex(k.farbe)));
+  const kasten = $("klassen");
+  klassen.forEach((k) => {
+    const b = document.createElement("button");
+    b.className = "klasse"; b.dataset.nr = k.nr;
+    b.innerHTML = `<span class="farbe" style="background:${k.farbe}"></span>${k.name}<span class="taste">${k.taste}</span>`;
+    b.onclick = () => klasseWaehlen(k.nr);
+    kasten.appendChild(b);
+  });
+  info.ausschnitte.forEach((a, i) => {
+    const o = document.createElement("option");
+    o.value = i; $("auswahl").appendChild(o);
+  });
+  optionenBeschriften();
+  klasseWaehlen(2);
+  const erster = info.ausschnitte.findIndex((a) => !a.fertig);
+  await laden(erster < 0 ? 0 : erster);
+}
+
+function optionenBeschriften() {
+  info.ausschnitte.forEach((a, i) => {
+    $("auswahl").options[i].textContent = `${a.fertig ? "✓" : "·"} ${a.id} (${a.satz === "test" ? "Test" : "Training"})`;
+  });
+  const fertig = info.ausschnitte.filter((a) => a.fertig).length;
+  $("fertigZahl").textContent = `${fertig} / ${info.ausschnitte.length}`;
+}
+
+async function laden(i) {
+  idx = i;
+  const a = info.ausschnitte[i];
+  $("auswahl").value = i;
+  $("titel").textContent = `Ausschnitt ${a.id}`;
+  $("ort").textContent = `· ${a.satz === "test" ? "Test" : "Training"} · ${info.orte[a.kachel]}`;
+  $("meldung").textContent = "lädt …";
+  const [roh] = await Promise.all([
+    fetch(`/label/${a.id}`).then((r) => r.arrayBuffer()),
+    ...["rgb", "cir"].map((art) => new Promise((ok) => {
+      bilder[art].onload = ok; bilder[art].src = `/${art}/${a.id}?t=${Date.now()}`;
+    })),
+  ]);
+  label = new Uint8Array(roh);
+  verlauf = []; unverändert = true;
+  const c = document.createElement("canvas"); c.width = c.height = N;
+  const cx = c.getContext("2d"); cx.drawImage(bilder.rgb, 0, 0);
+  pixel = cx.getImageData(0, 0, N, N).data;
+  $("meldung").textContent = a.fertig ? "schon gespeichert" : "";
+  ganzZeigen(); bildZeichnen(); ebeneZeichnen();
+}
+
+function bildZeichnen() { bildCtx.drawImage(bilder[ansicht], 0, 0); }
+
+function ebeneZeichnen() {
+  const d = ebeneDaten.data, alpha = Math.round(($("deckkraft").value / 100) * 255);
+  const pink = $("unklarZeigen").checked;
+  let unklar = 0;
+  for (let i = 0; i < N * N; i++) {
+    const k = label[i], o = i * 4;
+    if (k === 0) {
+      unklar++;
+      if (pink) { d[o] = 255; d[o + 1] = 0; d[o + 2] = 170; d[o + 3] = 150; } else d[o + 3] = 0;
+    } else {
+      const f = farben[k]; d[o] = f[0]; d[o + 1] = f[1]; d[o + 2] = f[2]; d[o + 3] = alpha;
+    }
+  }
+  ebeneCtx.putImageData(ebeneDaten, 0, 0);
+  $("ebene").style.opacity = ausblenden ? 0 : 1;
+  $("unklarAnteil").textContent = Math.round((100 * unklar) / (N * N)) + " %";
+}
+
+// ---------- Zoom und Verschieben ----------
+function rahmenSetzen() {
+  const s = basis * zoom;
+  $("rahmen").style.width = $("rahmen").style.height = N + "px";
+  $("rahmen").style.transform = `translate(${versatz.x}px, ${versatz.y}px) scale(${s})`;
+}
+function ganzZeigen() {
+  const b = $("buehne").getBoundingClientRect();
+  basis = Math.min(b.width, b.height) / N * 0.98; zoom = 1;
+  versatz = { x: (b.width - N * basis) / 2, y: (b.height - N * basis) / 2 };
+  rahmenSetzen();
+}
+function aufBild(e) {
+  const r = $("ebene").getBoundingClientRect();
+  return { x: ((e.clientX - r.left) / r.width) * N, y: ((e.clientY - r.top) / r.height) * N };
+}
+$("buehne").addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const b = $("buehne").getBoundingClientRect();
+  const mx = e.clientX - b.left, my = e.clientY - b.top;
+  const alt = basis * zoom;
+  zoom = Math.min(12, Math.max(1, zoom * (e.deltaY < 0 ? 1.2 : 1 / 1.2)));
+  const neu = basis * zoom;
+  versatz.x = mx - ((mx - versatz.x) / alt) * neu;
+  versatz.y = my - ((my - versatz.y) / alt) * neu;
+  rahmenSetzen(); pinselZeigen(e);
+}, { passive: false });
+
+// ---------- Malen ----------
+function merken() { verlauf.push(label.slice()); if (verlauf.length > 40) verlauf.shift(); unverändert = false; }
+function darf(i) { return klasse === 0 || !$("nurUnklar").checked || label[i] === 0; }
+
+function tupfen(cx, cy) {
+  const r = +$("groesse").value / 2;
+  const x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(N - 1, Math.ceil(cx + r));
+  const y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(N - 1, Math.ceil(cy + r));
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r) {
+      const i = y * N + x; if (darf(i)) label[i] = klasse;
+    }
+  }
+}
+function strich(a, b) {
+  const schritte = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 1.5));
+  for (let s = 1; s <= schritte; s++) tupfen(a.x + ((b.x - a.x) * s) / schritte, a.y + ((b.y - a.y) * s) / schritte);
+}
+function fuellen(p, gleich) {
+  const x = Math.floor(p.x), y = Math.floor(p.y);
+  if (x < 0 || y < 0 || x >= N || y >= N) return;
+  const start = y * N + x, gesehen = new Uint8Array(N * N), stapel = [start];
+  gesehen[start] = 1;
+  while (stapel.length) {
+    const i = stapel.pop();
+    if (darf(i)) label[i] = klasse;
+    const ix = i % N;
+    for (const j of [ix > 0 ? i - 1 : -1, ix < N - 1 ? i + 1 : -1, i - N, i + N]) {
+      if (j < 0 || j >= N * N || gesehen[j]) continue;
+      gesehen[j] = 1;
+      if (gleich(start, j)) stapel.push(j);
+    }
+  }
+}
+function aehnlich(a, b) {
+  const t = +$("toleranz").value, o = a * 4, q = b * 4;
+  return Math.hypot(pixel[o] - pixel[q], pixel[o + 1] - pixel[q + 1], pixel[o + 2] - pixel[q + 2]) <= t;
+}
+const startLabel = { wert: 0 };
+function gleichesLabel(a, b) { return verlaufLetzter()[b] === startLabel.wert; }
+function verlaufLetzter() { return verlauf[verlauf.length - 1]; }
+
+let malt = false, schiebt = false, letzter = null, schiebeStart = null;
+$("buehne").addEventListener("contextmenu", (e) => e.preventDefault());
+$("buehne").addEventListener("pointerdown", (e) => {
+  $("buehne").setPointerCapture(e.pointerId);
+  if (e.button === 2 || e.button === 1) {
+    schiebt = true; schiebeStart = { x: e.clientX - versatz.x, y: e.clientY - versatz.y }; return;
+  }
+  if (e.button !== 0) return;
+  const p = aufBild(e);
+  merken();
+  if (werkzeug === "pinsel") { malt = true; letzter = p; tupfen(p.x, p.y); }
+  else if (werkzeug === "stab") fuellen(p, aehnlich);
+  else {
+    const x = Math.floor(p.x), y = Math.floor(p.y);
+    if (x >= 0 && y >= 0 && x < N && y < N) { startLabel.wert = verlaufLetzter()[y * N + x]; fuellen(p, gleichesLabel); }
+  }
+  ebeneZeichnen();
+});
+$("buehne").addEventListener("pointermove", (e) => {
+  pinselZeigen(e);
+  if (schiebt) { versatz = { x: e.clientX - schiebeStart.x, y: e.clientY - schiebeStart.y }; rahmenSetzen(); return; }
+  if (!malt) return;
+  const p = aufBild(e); strich(letzter, p); letzter = p; ebeneZeichnen();
+});
+$("buehne").addEventListener("pointerup", () => { malt = false; schiebt = false; });
+$("buehne").addEventListener("pointerleave", () => ($("pinsel").style.display = "none"));
+
+function pinselZeigen(e) {
+  const b = $("buehne").getBoundingClientRect();
+  const d = werkzeug === "pinsel" ? +$("groesse").value * basis * zoom : 10;
+  const s = $("pinsel").style;
+  s.display = "block"; s.width = s.height = d + "px";
+  s.left = e.clientX - b.left - d / 2 + "px"; s.top = e.clientY - b.top - d / 2 + "px";
+  s.borderStyle = werkzeug === "pinsel" ? "solid" : "dashed";
+}
+
+// ---------- Bedienung ----------
+function klasseWaehlen(nr) {
+  klasse = nr;
+  document.querySelectorAll(".klasse").forEach((b) => b.classList.toggle("an", +b.dataset.nr === nr));
+}
+function werkzeugWaehlen(w) {
+  werkzeug = w;
+  document.querySelectorAll("[data-werkzeug]").forEach((b) => b.classList.toggle("an", b.dataset.werkzeug === w));
+}
+function ansichtWaehlen(a) {
+  ansicht = a; bildZeichnen();
+  document.querySelectorAll("[data-ansicht]").forEach((b) => b.classList.toggle("an", b.dataset.ansicht === a));
+}
+document.querySelectorAll("[data-werkzeug]").forEach((b) => (b.onclick = () => werkzeugWaehlen(b.dataset.werkzeug)));
+document.querySelectorAll("[data-ansicht]").forEach((b) => (b.onclick = () => ansichtWaehlen(b.dataset.ansicht)));
+function zahlenZeigen() {
+  $("groesseWert").textContent = $("groesse").value + " px = " + (($("groesse").value * 0.2).toFixed(1).replace(".", ",")) + " m";
+  $("toleranzWert").textContent = $("toleranz").value;
+}
+$("groesse").oninput = $("toleranz").oninput = zahlenZeigen; zahlenZeigen();
+$("deckkraft").oninput = $("unklarZeigen").onchange = ebeneZeichnen;
+
+function rueckgaengig() { if (verlauf.length) { label = verlauf.pop(); ebeneZeichnen(); } }
+$("rueckgaengig").onclick = rueckgaengig;
+
+async function speichern() {
+  const a = info.ausschnitte[idx];
+  const antwort = await fetch(`/label/${a.id}`, { method: "POST", body: label });
+  if (!antwort.ok) { $("meldung").textContent = "Speichern fehlgeschlagen!"; return false; }
+  a.fertig = true; unverändert = true; optionenBeschriften();
+  $("meldung").textContent = "gespeichert";
+  return true;
+}
+async function wechseln(i) {
+  if (i < 0 || i >= info.ausschnitte.length) return;
+  if (!unverändert && !(await speichern())) return;
+  await laden(i);
+}
+$("speichern").onclick = async () => { if (await speichern()) wechseln(Math.min(idx + 1, info.ausschnitte.length - 1)); };
+$("vor").onclick = () => wechseln(idx + 1);
+$("zurueck").onclick = () => wechseln(idx - 1);
+$("auswahl").onchange = () => wechseln(+$("auswahl").value);
+$("schwach").onclick = async () => {
+  if (!confirm("Alle Änderungen an diesem Ausschnitt verwerfen und mit den schwachen Labels neu anfangen?")) return;
+  merken();
+  const a = info.ausschnitte[idx];
+  const roh = await (await fetch(`/label/${a.id}?schwach=1`)).arrayBuffer();
+  label = new Uint8Array(roh); ebeneZeichnen();
+};
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "SELECT") return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); return rueckgaengig(); }
+  const k = klassen.find((x) => x.taste === e.key);
+  if (k) return klasseWaehlen(k.nr);
+  const t = e.key.toLowerCase();
+  if (t === "b") werkzeugWaehlen("pinsel");
+  else if (t === "w") werkzeugWaehlen("stab");
+  else if (t === "e") werkzeugWaehlen("eimer");
+  else if (t === "i") ansichtWaehlen(ansicht === "rgb" ? "cir" : "rgb");
+  else if (t === "u") { $("unklarZeigen").checked = !$("unklarZeigen").checked; ebeneZeichnen(); }
+  else if (t === "n") $("nurUnklar").checked = !$("nurUnklar").checked;
+  else if (e.key === "[") { $("groesse").value = Math.max(1, +$("groesse").value - 2); zahlenZeigen(); }
+  else if (e.key === "]") { $("groesse").value = +$("groesse").value + 2; zahlenZeigen(); }
+  else if (e.key === " " && !ausblenden) { e.preventDefault(); ausblenden = true; ebeneZeichnen(); }
+  else if (e.key === "Enter") $("speichern").click();
+  else if (e.key === "PageDown") wechseln(idx + 1);
+  else if (e.key === "PageUp") wechseln(idx - 1);
+  else if (e.key === "Home" || t === "f") ganzZeigen();
+});
+document.addEventListener("keyup", (e) => { if (e.key === " ") { ausblenden = false; ebeneZeichnen(); } });
+window.addEventListener("resize", ganzZeigen);
+window.addEventListener("beforeunload", (e) => { if (!unverändert) { e.preventDefault(); e.returnValue = ""; } });
+start();
+</script>
+</body>
+</html>

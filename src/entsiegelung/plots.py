@@ -24,6 +24,11 @@ KLASSEN = {
     "gruen": ("#8fcf8a", "Rasen, Wiese, Beete"),
     "grau": (ORANGE, "Grau am Boden: Asphalt, Pflaster, Schotter (oder offener Boden)"),
     "wasser": ("#5b9bd5", "Wasser"),
+    # ab Schritt 2: Grau aufgeteilt, dazu offener Boden und „unklar“
+    "versiegelt": (ORANGE, "versiegelt: Asphalt, Beton, Platten, Pflaster"),
+    "teilversiegelt": ("#f2b679", "teilversiegelt: Schotter, Kies, Rasengitter, Gleisbett"),
+    "boden": ("#9c7148", "offener Boden: Erde, Sand"),
+    "unklar": ("#ecebe6", "unklar (zählt beim Training nicht)"),
 }
 
 FONT_DIR = Path(__file__).parent / "fonts"
