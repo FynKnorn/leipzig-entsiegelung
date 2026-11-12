@@ -1,0 +1,23 @@
+# Data never goes into the repo (only the empty folder is kept)
+data/*
+!data/.gitkeep
+
+# Secrets (passwords, tokens)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier

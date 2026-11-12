@@ -1,0 +1,12 @@
+name: leipzig-entsiegelung
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  # On conda-forge, plain "matplotlib" also pulls in Qt (PySide6, LLVM, libclang; about 800 MB),
+  # which is only needed for desktop plot windows. PNGs and notebooks work without it.
+  - matplotlib-base
+  - jupyterlab
+  - ipykernel   # lets VS Code/Jupyter find this environment as a kernel
