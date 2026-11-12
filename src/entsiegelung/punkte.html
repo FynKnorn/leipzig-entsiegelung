@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punkte-Quiz · Entsiegeln</title>
+<style>
+  :root { --ink: #0b0b0b; --sec: #52514e; --muted: #898781; --line: #e8e7e1; --tile: #f6f5f2;
+    --blue: #2a78d6; --bg: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 14px/1.45 Inter, "Segoe UI", system-ui, sans-serif; }
+  body { display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+  header { display: flex; align-items: center; gap: 16px; padding: 10px 18px;
+    border-bottom: 1px solid var(--line); }
+  .kicker { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--blue); }
+  #frage { font-size: 17px; font-weight: 700; }
+  #fortschritt { flex: 1; max-width: 360px; margin-left: auto; }
+  #balken { height: 8px; background: var(--tile); border-radius: 4px; overflow: hidden; }
+  #balken > div { height: 100%; width: 0; background: var(--blue); transition: width .2s; }
+  #zahl { font-size: 12px; color: var(--sec); margin-top: 3px; }
+  main { display: grid; grid-template-columns: 1fr 330px; min-height: 0; }
+  #buehne { display: flex; align-items: center; justify-content: center; background: #f2f1ed;
+    min-height: 0; padding: 14px; }
+  #rahmen { position: relative; aspect-ratio: 1; height: 100%; max-width: 100%; }
+  #rahmen img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; }
+  #rahmen svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #massstab { position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,.85);
+    border-radius: 5px; padding: 2px 7px; font-size: 12px; }
+  aside { border-left: 1px solid var(--line); padding: 14px 16px; overflow-y: auto; }
+  h3 { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--muted);
+    text-transform: uppercase; margin: 16px 0 6px; }
+  h3:first-child { margin-top: 0; }
+  .antwort { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px;
+    margin-bottom: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+    font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; color: var(--ink); }
+  .antwort:hover { background: var(--tile); }
+  .antwort.an { border-color: var(--ink); background: var(--tile); font-weight: 600; }
+  .antwort .farbe { width: 18px; height: 18px; border-radius: 4px; flex: none;
+    border: 1px solid rgba(0,0,0,.12); }
+  .antwort .taste { margin-left: auto; min-width: 22px; text-align: center; font-weight: 600;
+    background: var(--tile); border-radius: 5px; padding: 1px 6px; font-size: 12px; }
+  .reihe { display: flex; gap: 6px; flex-wrap: wrap; }
+  button.knopf { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 7px;
+    border: 1px solid var(--line); background: var(--bg); cursor: pointer; color: var(--ink); }
+  button.knopf.an { background: var(--ink); color: #fff; border-color: var(--ink); }
+  details, .klein { font-size: 12.5px; color: var(--sec); }
+  details li { margin: 3px 0; }
+  #fertig { display: none; text-align: center; }
+  #fertig h2 { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="kicker">Schritt 2 · Punkte-Quiz</div>
+    <div id="frage">Was liegt unter dem Kreuz am Boden?</div>
+  </div>
+  <div id="fortschritt">
+    <div id="balken"><div></div></div>
+    <div id="zahl">…</div>
+  </div>
+</header>
+<main>
+  <div id="buehne">
+    <div id="rahmen">
+      <img id="bild" alt="Luftbild um den Punkt">
+      <svg viewBox="0 0 100 100">
+        <g fill="none" stroke-linecap="round">
+          <g stroke="rgba(0,0,0,.7)" stroke-width="1.1">
+            <path d="M36 50H46M54 50H64M50 36V46M50 54V64"/><circle cx="50" cy="50" r="1.6"/>
+          </g>
+          <g stroke="#fff" stroke-width=".5">
+            <path d="M36 50H46M54 50H64M50 36V46M50 54V64"/><circle cx="50" cy="50" r="1.6"/>
+          </g>
+        </g>
+      </svg>
+      <div id="massstab"></div>
+    </div>
+    <div id="fertig">
+      <h2>Fertig, alle Punkte beantwortet!</h2>
+      <div class="klein">Danke. Die Antworten liegen in references/punkte_antworten.csv.</div>
+    </div>
+  </div>
+  <aside>
+    <h3>Antwort (Taste drücken)</h3>
+    <div id="antworten"></div>
+
+    <h3>Hilfen</h3>
+    <div class="reihe">
+      <button class="knopf" id="weit" title="U">Mehr Umgebung (U)</button>
+      <button class="knopf" id="infrarot" title="I">Infrarot (I)</button>
+      <button class="knopf" id="karte" title="G">Google Maps ↗ (G)</button>
+    </div>
+    <div class="reihe" style="margin-top:6px">
+      <button class="knopf" id="zurueck" title="Rücktaste">← Voriger Punkt</button>
+    </div>
+    <div class="klein" id="ort" style="margin-top:8px"></div>
+
+    <h3>Regeln</h3>
+    <details open>
+      <summary>Was zählt?</summary>
+      <ul style="padding-left:18px;margin:6px 0">
+        <li><b>Was am Boden liegt.</b> Kahle Bäume übersehen: darunter Rasen, Weg, Asphalt.</li>
+        <li><b>Laub, Waldboden, Wiese, Beet, Acker mit Saat:</b> 4. Nackte Erde, Sand: 5.</li>
+        <li><b>Bäume (6)</b> nur, wo man den Boden nicht sieht: Nadelbaum, dichte Hecke.</li>
+        <li><b>Auto:</b> der Boden darunter, meist 2.</li>
+        <li><b>Versiegelt oder teilversiegelt</b> unklar? Schätzen, beide zählen als „grau“.</li>
+        <li><b>Genau auf einer Kante:</b> was im Kreis überwiegt.</li>
+        <li><b>Gar nicht erkennbar:</b> 0.</li>
+      </ul>
+    </details>
+  </aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let info, punkte = [], idx = 0, weit = false, art = "rgb";
+const vorrat = {};
+
+function url(p, a = art, w = weit) { return `/${a}/${p.id}${w ? "?weite=512" : ""}`; }
+function vorladen(i) {
+  for (const p of punkte.slice(i, i + 4)) {
+    if (!vorrat[url(p)]) { const im = new Image(); im.src = url(p); vorrat[url(p)] = im; }
+  }
+}
+
+async function start() {
+  info = await (await fetch("/liste")).json();
+  punkte = info.punkte;
+  const kasten = $("antworten");
+  const optionen = [...info.klassen, { name: "weiss_nicht", text: "Weiß ich nicht", farbe: "#ffffff", taste: "0" }];
+  for (const k of optionen) {
+    const b = document.createElement("button");
+    b.className = "antwort"; b.dataset.name = k.name;
+    b.innerHTML = `<span class="farbe" style="background:${k.farbe}"></span>${k.text}<span class="taste">${k.taste}</span>`;
+    b.onclick = () => antworten(k.name);
+    kasten.appendChild(b);
+  }
+  info.optionen = optionen;
+  const offen = punkte.findIndex((p) => !p.antwort);
+  zeigen(offen < 0 ? punkte.length : offen);
+}
+
+function zeigen(i) {
+  idx = Math.max(0, Math.min(i, punkte.length));
+  const fertig = punkte.filter((p) => p.antwort).length;
+  $("balken").firstElementChild.style.width = (100 * fertig / punkte.length) + "%";
+  $("zahl").textContent = `${fertig} von ${punkte.length} beantwortet · ungefähr ${Math.ceil((punkte.length - fertig) * 2.5 / 60)} Minuten übrig`;
+  const ende = idx >= punkte.length;
+  $("rahmen").style.display = ende ? "none" : "block";
+  $("fertig").style.display = ende && fertig === punkte.length ? "block" : "none";
+  if (ende) { if (fertig < punkte.length) zeigen(punkte.findIndex((p) => !p.antwort)); return; }
+  const p = punkte[idx];
+  $("bild").src = url(p);
+  $("massstab").textContent = weit ? "Bildbreite 100 m" : "Bildbreite 50 m";
+  $("frage").textContent = `Punkt ${idx + 1}: Was liegt unter dem Kreuz am Boden?`;
+  $("ort").textContent = `${p.id} · ${p.satz === "test" ? "Test" : "Validierung"} · ${info.orte[p.kachel]}`;
+  document.querySelectorAll(".antwort").forEach((b) => b.classList.toggle("an", b.dataset.name === p.antwort));
+  vorladen(idx + 1);
+}
+
+async function antworten(name) {
+  if (idx >= punkte.length) return;
+  const p = punkte[idx];
+  const r = await fetch(`/antwort/${p.id}`, { method: "POST", body: name });
+  if (!r.ok) { alert("Speichern fehlgeschlagen. Läuft der Server noch?"); return; }
+  p.antwort = name;
+  // weiter zum nächsten offenen Punkt (beim Korrigieren alter Punkte: zum nächsten danach)
+  const naechster = punkte.findIndex((q, j) => j > idx && !q.antwort);
+  zeigen(naechster >= 0 ? naechster : punkte.findIndex((q) => !q.antwort) >= 0 ? punkte.findIndex((q) => !q.antwort) : punkte.length);
+}
+
+function umschalten(was) {
+  if (was === "weit") weit = !weit; else art = art === "rgb" ? "cir" : "rgb";
+  $("weit").classList.toggle("an", weit); $("infrarot").classList.toggle("an", art === "cir");
+  zeigen(idx);
+}
+function karte() {
+  const p = punkte[idx]; if (!p) return;
+  window.open(`https://www.google.com/maps/@${p.lat},${p.lon},60m/data=!3m1!1e3`, "_blank");
+}
+$("weit").onclick = () => umschalten("weit");
+$("infrarot").onclick = () => umschalten("art");
+$("karte").onclick = karte;
+$("zurueck").onclick = () => zeigen(idx - 1);
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  const o = info && info.optionen.find((k) => k.taste === e.key);
+  if (o) return antworten(o.name);
+  const t = e.key.toLowerCase();
+  if (t === "u") umschalten("weit");
+  else if (t === "i") umschalten("art");
+  else if (t === "g") karte();
+  else if (e.key === "Backspace" || e.key === "ArrowLeft") { e.preventDefault(); zeigen(idx - 1); }
+  else if (e.key === "ArrowRight") zeigen(idx + 1);
+});
+start();
+</script>
+</body>
+</html>

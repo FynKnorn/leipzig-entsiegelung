@@ -1,4 +1,7 @@
-"""Schritt 2: Rund 40 Ausschnitte (je 100 × 100 m) von Hand korrigieren.
+"""Ausmal-Seite: Ausschnitte (je 100 × 100 m) von Hand korrigieren.
+
+Für später: Geprüft wird an den Zufallspunkten (punkte.py). Diese Seite dient dazu, gezielt
+Stellen nachzubessern, an denen das Modell danebenliegt. Die Auslosung unten war der erste Plan.
 
 Die Ausschnitte kommen aus den Kacheln in config.TRAINING und config.TEST:
     Test       5 je Testkachel, zufällig in der Stadt verteilt; so ist die spätere Prüfung ehrlich
@@ -27,6 +30,7 @@ import pandas as pd
 import rasterio
 import shapely
 from PIL import Image
+from pyproj import Transformer
 from rasterio.windows import Window
 
 from entsiegelung import config, geosn, labels, plots
@@ -149,9 +153,13 @@ class Handler(BaseHTTPRequestHandler):
         if teile == [""]:
             return self._senden(SEITE.read_bytes(), "text/html; charset=utf-8")
         if teile == ["liste"]:
+            mitte = self.liste[["links", "oben"]].to_numpy() + [GROESSE * 0.1, -GROESSE * 0.1]
+            lon, lat = Transformer.from_crs(config.CRS, "EPSG:4326", always_xy=True).transform(
+                mitte[:, 0], mitte[:, 1])  # Mitte des Ausschnitts für den Google-Maps-Knopf
             eintraege = [{**{k: (v.item() if hasattr(v, "item") else v) for k, v in r.items()},
-                          "fertig": (HAND / f"{r['id']}.png").exists()}
-                         for r in self.liste.to_dict("records")]
+                          "fertig": (HAND / f"{r['id']}.png").exists(),
+                          "lat": round(float(la), 6), "lon": round(float(lo), 6)}
+                         for r, la, lo in zip(self.liste.to_dict("records"), lat, lon)]
             info = {"ausschnitte": eintraege, "klassen": _klassen_fuer_seite(),
                     "groesse": GROESSE, "orte": {**config.TRAINING, **config.TEST}}
             return self._senden(json.dumps(info).encode(), "application/json")

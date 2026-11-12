@@ -7,7 +7,7 @@ Leipzig misst die Versiegelung schon selbst (Forschungsprojekt UrbanGreenEye, Da
 <details>
 <summary>English summary</summary>
 
-Where could Leipzig remove asphalt and paving and plant trees to cool the city and let rain soak in? The project segments sealed surfaces in Saxony's open 20 cm aerial images (RGB + near infrared), estimates the cooling effect of unsealing and planting with a heat model (Landsat surface temperature), and builds a catalogue of concrete sites (car parks, schoolyards, courtyards, brownfields), published as a plain-language PDF report in German. Status: step 2 of 10 (weak labels from the city base map and infrared, a browser page for correcting 40 sample squares by hand).
+Where could Leipzig remove asphalt and paving and plant trees to cool the city and let rain soak in? The project segments sealed surfaces in Saxony's open 20 cm aerial images (RGB + near infrared), estimates the cooling effect of unsealing and planting with a heat model (Landsat surface temperature), and builds a catalogue of concrete sites (car parks, schoolyards, courtyards, brownfields), published as a plain-language PDF report in German. Status: step 2 of 10 (weak labels from the city base map and infrared, 400 random check points labelled by hand in a small browser quiz).
 
 </details>
 
@@ -15,7 +15,7 @@ Where could Leipzig remove asphalt and paving and plant trees to cool the city a
 
 ## Stand
 
-Schritt 2 läuft: Schwache Labels für 12 Kacheln (8 Training, 4 Test) sind fertig, dazu eine Ausmal-Seite, auf der 40 Ausschnitte von je 100 × 100 m von Hand korrigiert werden. Das Ausmalen steht noch aus.
+Schritt 2 läuft: Schwache Labels für 12 Kacheln (8 Training, 4 Test) sind fertig, dazu ein Punkte-Quiz mit 400 Zufallspunkten, die von Hand beantwortet werden. Das Beantworten steht noch aus.
 
 ![Schwache Labels in der Südvorstadt: Luftbild neben Label](results/figures/labels_schwach_3165688.png)
 
@@ -27,7 +27,7 @@ Ein Label sagt je Pixel (20 cm), was am Boden ist: Gebäude, versiegelt (Asphalt
 
 **Schwach** heißt: Ein Pixel bekommt nur dann eine Klasse, wenn Stadtgrundkarte und Luftbild zusammenpassen, sonst bleibt es unklar und zählt beim Training nicht. So ist rund die Hälfte des Bodens gelabelt. Höfe, Gewerbeflächen und Gehwege, über die die Karte nichts sagt, soll das Modell selbst lernen. Zwei Schwellen fürs Infrarot werden je Kachel an der Karte geeicht: Grün trennt bekannte Grünflächen von Straßen, „immergrün“ liegt über 90 % der kahlen Laubbäume der Karte (im März: Nadelbäume im Median 0,19, Laubbäume 0,07).
 
-**Von Hand** werden 40 Ausschnitte korrigiert: 20 zufällig in den 4 Testkacheln (für eine ehrliche Prüfung) und 20 in den 8 Trainingskacheln (mit Häusern drin). Testkacheln teilen keine Kante mit Trainingskacheln.
+**Von Hand** wird nicht ganze Fläche ausgemalt (auf 20 cm im März ist vieles nur zu schätzen), sondern an Zufallspunkten gefragt: Was liegt unter dem Kreuz am Boden? So prüft man üblicherweise, wie gut eine Karte aus Luftbildern stimmt. 300 Punkte liegen in den 4 Testkacheln (daran werden Faustregel und Modell bewertet), 100 in den Trainingskacheln (zum Einstellen des Modells). Weil die Punkte rein zufällig liegen, schätzen sie nebenbei auch, wie viel Boden versiegelt ist. Testkacheln teilen keine Kante mit Trainingskacheln. Das Modell lernt nur aus den schwachen Labels; wo es danach danebenliegt, lassen sich mit der Ausmal-Seite gezielt Stellen nachbessern.
 
 | Satz | Kacheln (je 2 × 2 km) |
 |---|---|
@@ -39,8 +39,8 @@ Ein Label sagt je Pixel (20 cm), was am Boden ist: Gebäude, versiegelt (Asphalt
 | | Schritt | Stand |
 |---|---|---|
 | 1 | Daten holen und prüfen: Luftbilder, Höhenmodelle, Stadtgrundkarte; Probekachel, Faustregel | fertig |
-| 2 | Labels: schwache Labels aus Stadtgrundkarte und Faustregel, Ausmal-Seite, 40 Ausschnitte von Hand, Testkacheln räumlich getrennt | läuft: Labels und Seite fertig, Ausmalen offen |
-| 3 | Faustregel als Grundlinie: Genauigkeit je Klasse auf den Handlabels | |
+| 2 | Labels: schwache Labels aus Stadtgrundkarte und Faustregel, 400 Prüfpunkte von Hand, Testkacheln räumlich getrennt | läuft: Labels und Quiz fertig, Punkte offen |
+| 3 | Faustregel als Grundlinie: Genauigkeit je Klasse an den Prüfpunkten | |
 | 4 | Modell (U-Net) auf Kaggle trainieren, Vergleich mit der Faustregel, Fehlerbilder | |
 | 5 | Ganz Leipzig: Versiegelung, Baumkronen, Grün je Ortsteil, Grünlücken; Abgleich mit 26 % (Stadt) und 49 % (CORRECTIV) | |
 | 6 | Hitzemodell aus Landsat-Sommerszenen, Szenarien „entsiegeln“ und „pflanzen“ | |
@@ -71,8 +71,9 @@ python -m entsiegelung.dsgk            # Stadtgrundkarte laden, nötige Ebenen a
 python -m entsiegelung.probe           # Abbildung der Probekachel mit Faustregel
 python -m entsiegelung.labels alle     # 12 Kacheln laden, schwache Labels rechnen (je ~4 min)
 python -m entsiegelung.labels vorschau # Abbildung: Luftbild neben schwachem Label
-python -m entsiegelung.ausmalen auswahl  # 40 Ausschnitte auslosen (references/ausschnitte.csv)
-python -m entsiegelung.ausmalen        # Ausmal-Seite starten, dann http://localhost:8765 in Chrome
+python -m entsiegelung.punkte auswahl  # 400 Prüfpunkte auslosen (references/punkte.csv)
+python -m entsiegelung.punkte          # Punkte-Quiz starten, dann http://localhost:8765 in Chrome
+python -m entsiegelung.ausmalen        # für später: Ausmal-Seite, um gezielt Stellen nachzubessern
 pytest                                 # Tests
 ```
 
@@ -94,9 +95,9 @@ Nach [Cookiecutter Data Science](https://cookiecutter-data-science.drivendata.or
 
 | Ordner | Inhalt |
 |---|---|
-| `src/entsiegelung/` | Code: `geosn.py` (Daten aus Sachsen), `dsgk.py` (Stadtgrundkarte), `probe.py` (Probekachel und Faustregel), `labels.py` (schwache Labels), `labelbilder.py` (Abbildungen dazu), `ausmalen.py` und `ausmalen.html` (Ausmal-Seite), `plots.py` (Stil der Abbildungen) |
+| `src/entsiegelung/` | Code: `geosn.py` (Daten aus Sachsen), `dsgk.py` (Stadtgrundkarte), `probe.py` (Probekachel und Faustregel), `labels.py` (schwache Labels), `labelbilder.py` (Abbildungen dazu), `punkte.py` und `punkte.html` (Punkte-Quiz), `ausmalen.py` und `ausmalen.html` (Ausmal-Seite für später), `plots.py` (Stil der Abbildungen) |
 | `tests/` | Tests |
 | `notebooks/` | Notebooks zum Ausprobieren |
-| `references/` | Eigene Arbeit: Liste der 40 Ausschnitte, Handlabels (PNG, eine Klassennummer je Pixel) |
+| `references/` | Eigene Arbeit: Prüfpunkte und Antworten dazu |
 | `data/` | Daten (nicht im Repo) |
 | `results/` | Abbildungen und Tabellen |

@@ -65,6 +65,7 @@
   </div>
   <div class="rechts">
     <span id="meldung"></span>
+    <button class="knopf" id="karte" title="G: dieselbe Stelle in Google Maps (Satellit, oft Sommer und schärfer; Street View hilft bei Pflaster oder Schotter)">Google Maps ↗</button>
     <button class="knopf" id="zurueck" title="Voriger Ausschnitt (Bild ↑)">←</button>
     <select id="auswahl"></select>
     <button class="knopf" id="vor" title="Nächster Ausschnitt (Bild ↓)">→</button>
@@ -121,12 +122,16 @@
       <ul style="padding-left:18px;margin:6px 0">
         <li><b>Male, was am Boden ist.</b> Kahle Bäume übersehen: darunter Rasen, Asphalt usw.</li>
         <li><b>Bäume</b> nur, wo man den Boden nicht sieht: Nadelbäume, dichte Hecken.</li>
+        <li><b>Unter kahlen Kronen:</b> erst Wege einzeichnen, dann den Rest groß mit Rasen (4) füllen. Laub und Waldboden zählen auch als 4.</li>
         <li><b>Autos:</b> den Boden darunter, meist versiegelt.</li>
         <li><b>Dächer</b> so, wie man sie im Bild sieht, auch wenn sie schief stehen.</li>
         <li><b>Schatten:</b> raten, was drunter ist; geht es nicht, unklar lassen.</li>
         <li><b>Versiegelt:</b> Asphalt, Beton, Platten, Pflaster, Tartan, Kunstrasen.</li>
         <li><b>Teilversiegelt:</b> Schotter, Kies, Rasengitter, Pflaster mit Rasenfugen, Parkwege aus Splitt, Gleisbett.</li>
         <li><b>Offener Boden:</b> Erde, Sand, Acker, Baustelle ohne Bewuchs.</li>
+        <li><b>Unsicher?</b> „Google Maps ↗“ (Taste G) zeigt dieselbe Stelle, oft schärfer und im Sommer. Gemalt wird trotzdem, was in unserem Bild am Boden ist.</li>
+        <li><b>Versiegelt oder teilversiegelt?</b> Wenn du es nicht erkennst: schätzen. Beide zählen in der Hauptprüfung als „grau“.</li>
+        <li><b>Gar nicht erkennbar</b> (tiefer Schatten): pink lassen, das zählt dann nicht.</li>
         <li>Ganz sicher muss nichts sein; lieber zügig. Ziel: ungefähr 1 bis 2 Minuten je Ausschnitt.</li>
       </ul>
     </details>
@@ -364,6 +369,11 @@ async function wechseln(i) {
   await laden(i);
 }
 $("speichern").onclick = async () => { if (await speichern()) wechseln(Math.min(idx + 1, info.ausschnitte.length - 1)); };
+function karteOeffnen() {
+  const a = info.ausschnitte[idx];
+  window.open(`https://www.google.com/maps/@${a.lat},${a.lon},140m/data=!3m1!1e3`, "_blank");
+}
+$("karte").onclick = karteOeffnen;
 $("vor").onclick = () => wechseln(idx + 1);
 $("zurueck").onclick = () => wechseln(idx - 1);
 $("auswahl").onchange = () => wechseln(+$("auswahl").value);
@@ -384,6 +394,7 @@ document.addEventListener("keydown", (e) => {
   if (t === "b") werkzeugWaehlen("pinsel");
   else if (t === "w") werkzeugWaehlen("stab");
   else if (t === "e") werkzeugWaehlen("eimer");
+  else if (t === "g") karteOeffnen();
   else if (t === "i") ansichtWaehlen(ansicht === "rgb" ? "cir" : "rgb");
   else if (t === "u") { $("unklarZeigen").checked = !$("unklarZeigen").checked; ebeneZeichnen(); }
   else if (t === "n") $("nurUnklar").checked = !$("nurUnklar").checked;
