@@ -1,0 +1,23 @@
+# Macht den Code in src/entsiegelung als Python-Paket installierbar, damit Notebooks, Skripte und
+# Tests alle `import entsiegelung` schreiben können. Abhängigkeiten stehen in environment.yml.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leipzig-entsiegelung"
+version = "0.1.0"
+description = "Entsiegeln und pflanzen: Wo wird Leipzig kühler?"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Fyn Knorn" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+entsiegelung = ["fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

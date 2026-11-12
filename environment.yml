@@ -5,8 +5,16 @@ dependencies:
   - python=3.12
   - numpy
   - pandas
-  # On conda-forge, plain "matplotlib" also pulls in Qt (PySide6, LLVM, libclang; about 800 MB),
-  # which is only needed for desktop plot windows. PNGs and notebooks work without it.
+  - requests
+  - pyarrow          # kompakte Parquet-Tabellen
+  - geopandas        # Ortsteile, Gebäude, OSM-Flächen als Geodaten
+  - rasterio         # Luftbilder und Höhenmodelle (GeoTIFF) lesen und schreiben
+  # "matplotlib" zieht auf conda-forge Qt mit (~800 MB), für PNGs und Notebooks unnötig
   - matplotlib-base
+  - pytest
   - jupyterlab
-  - ipykernel   # lets VS Code/Jupyter find this environment as a kernel
+  - ipykernel        # damit VS Code/Jupyter die Umgebung als Kernel findet
+  - pip
+  - pip:
+      - -e .         # installiert src/entsiegelung editierbar (Codeänderungen wirken sofort)
+  # Deep Learning (PyTorch) kommt erst in Schritt 4 und läuft auf Kaggle, nicht auf dem Laptop
