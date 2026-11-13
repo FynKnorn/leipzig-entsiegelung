@@ -5,11 +5,14 @@
   für Wasser (Fehlerbilder in Schritt 4).
 - Wasser (natural=water, waterway=riverbank, landuse=reservoir/basin): In der Stadtgrundkarte
   fehlen einzelne Teiche und Becken (Schritt 5b).
+- Öffentliches Grün (Parks, Gärten, Spielplätze, Wald, Gebüsch, ohne access=private): Die
+  Stadtgrundkarte kennt nur 117 Parks (Schritt 5c, Grünlücken).
 
 Lizenz: © OpenStreetMap-Mitwirkende, Open Database License (ODbL).
 
     python -m entsiegelung.osm acker     # Äcker im Raum Leipzig über die Overpass-API laden
     python -m entsiegelung.osm wasser    # Gewässerflächen ebenso
+    python -m entsiegelung.osm gruen     # öffentliches Grün ebenso
 """
 
 import functools
@@ -28,6 +31,11 @@ ZIEL = config.RAW_DIR / "osm"
 FILTER = {
     "acker": ['["landuse"="farmland"]'],
     "wasser": ['["natural"="water"]', '["waterway"="riverbank"]', '["landuse"~"^(reservoir|basin)$"]'],
+    # öffentlich zugängliches Grün, ohne private Gärten (Schritt 5c)
+    "gruen": [f + '["access"!~"^(private|no)$"]' for f in (
+        '["leisure"~"^(park|garden|nature_reserve|recreation_ground|playground|dog_park)$"]',
+        '["landuse"~"^(forest|recreation_ground|village_green)$"]',
+        '["natural"~"^(wood|scrub|heath)$"]')],
 }
 
 

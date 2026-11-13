@@ -14,13 +14,14 @@ Boden. Zwei Korrekturen, bevor gezählt wird:
 Ergebnis:
 - results/tables/bedeckung_ortsteile.csv: Hektar je Klasse und Baumkronen für die 63 Ortsteile
   und ganz Leipzig, dazu wie viel Wasser umgedeutet wurde
-- data/interim/leipzig/anteile_10m.tif: Anteil je Klasse in 10-m-Zellen (Prozent, 255 = nicht
-  gerechnet), Bänder wie KLASSEN, dazu Band 8 Baumkronen; für Grünlücken und Hitzemodell
+- data/interim/leipzig/anteile_10m.tif: Anteil je Band in 10-m-Zellen (Prozent, 255 = nicht
+  gerechnet), Bänder wie BAENDER; für Grünlücken und Hitzemodell
 
     python -m entsiegelung.bedeckung auspacken <zip>   # Ausgabe von Kaggle an ihren Platz legen
     python -m entsiegelung.bedeckung                   # auswerten, Abgleich, Karte (rund 8 min)
 """
 
+import itertools
 import sys
 import time
 import zipfile
@@ -47,6 +48,8 @@ NR = {k: i for i, k in enumerate(config.KLASSEN)}
 KRONE_AB = 2.5                             # Meter über dem Boden
 PIXEL_HA = 0.2 * 0.2 / 10_000              # Fläche eines 20-cm-Pixels in Hektar
 ZELLE = 50                                 # 50 Pixel à 20 cm = 10 m
+# Bänder im 10-m-Raster: die Klassen, Baumkronen und „grün oder beschattet“ (Rasen, Bäume oder Krone)
+BAENDER = KLASSEN + ["baumkrone", "gruen_oder_schatten"]
 BODENKLASSEN = ["versiegelt", "teilversiegelt", "gruen", "boden", "baum"]  # Ersatz für falsches Wasser
 
 
@@ -100,11 +103,13 @@ def _ortsteil_raster(ot: gpd.GeoDataFrame, transform, form) -> np.ndarray:
 
 
 def _anteile(klasse: np.ndarray, krone: np.ndarray) -> np.ndarray:
-    """Anteil je Klasse und Baumkronen in 10-m-Zellen, ganze Prozent."""
+    """Anteil je Band (siehe BAENDER) in 10-m-Zellen, ganze Prozent."""
     n = klasse.shape[0] // ZELLE
-    aus = np.empty((len(KLASSEN) + 1, n, n), np.uint8)
+    aus = np.empty((len(BAENDER), n, n), np.uint8)
     flaeche = ZELLE * ZELLE
-    for i, maske in enumerate([klasse == k for k in range(1, len(KLASSEN) + 1)] + [krone]):
+    gruen = np.isin(klasse, [NR["gruen"], NR["baum"]]) | krone
+    masken = itertools.chain((klasse == k for k in range(1, len(KLASSEN) + 1)), (krone, gruen))
+    for i, maske in enumerate(masken):
         zahl = maske.reshape(n, ZELLE, n, ZELLE).sum(axis=(1, 3), dtype=np.int32)
         aus[i] = (zahl * 100 + flaeche // 2) // flaeche
     return aus
@@ -125,7 +130,7 @@ def auswerten(ordner: Path = VORHERSAGE, hoehen: Path = HOEHE) -> pd.DataFrame:
     xs, ys = [int(k[:3]) for k in kacheln], [int(k[3:]) for k in kacheln]
     west, nord = min(xs) * 1000, (max(ys) + 2) * 1000
     breite, hoehe = (max(xs) + 2 - min(xs)) * 100, (max(ys) + 2 - min(ys)) * 100
-    mosaik = np.full((len(KLASSEN) + 1, hoehe, breite), 255, np.uint8)
+    mosaik = np.full((len(BAENDER), hoehe, breite), 255, np.uint8)
 
     start = time.time()
     for i, kachel in enumerate(kacheln, 1):
@@ -145,7 +150,7 @@ def auswerten(ordner: Path = VORHERSAGE, hoehen: Path = HOEHE) -> pd.DataFrame:
     ANTEILE.parent.mkdir(parents=True, exist_ok=True)
     with rasterio.open(ANTEILE, "w", **profil) as aus:
         aus.write(mosaik)
-        aus.descriptions = tuple(KLASSEN + ["baumkrone"])
+        aus.descriptions = tuple(BAENDER)
 
     tab = pd.DataFrame({"OT": ["--"] + list(ot["OT"]), "Name": ["außerhalb"] + list(ot["Name"])})
     tab["flaeche_ha"] = [np.nan] + list(ot.geometry.area / 10_000)
@@ -250,12 +255,16 @@ def karte_zeichnen(a: pd.DataFrame) -> Path:
         (f"{n_haelfte} von {len(teile)}", "Ortsteilen zu mehr als der Hälfte versiegelt"),
     ], x0=0.03, y=unten - 0.02, width=0.94, height=0.065)
 
-    ax = fig.add_axes([0.03, 0.04, 0.94, unten - 0.11])
+    ax = fig.add_axes([0.03, 0.04, 0.94, unten - 0.13])
     farben = LinearSegmentedColormap.from_list("grau", ["#fdf6ef", "#f6c9a8", plots.ORANGE, "#7a2c0c"])
-    farben.set_bad(plots.GRID)  # im Stadtgebiet, aber nicht gerechnet
+    farben.set_bad((0, 0, 0, 0))  # außerhalb der Stadt durchsichtig
     links, unten_m, rechts, oben_m = array_bounds(*form, transform)
     bild = ax.imshow(grau, cmap=farben, vmin=0, vmax=100, extent=(links, rechts, unten_m, oben_m),
                      interpolation="antialiased")
+    fehlt = np.ma.masked_where(~(stadtgebiet & np.isnan(grau.filled(0))), np.ones(form))
+    if fehlt.count():  # im Stadtgebiet, aber nicht gerechnet
+        ax.imshow(fehlt, cmap=LinearSegmentedColormap.from_list("fehlt", [plots.GRID] * 2),
+                  extent=(links, rechts, unten_m, oben_m))
     ot.boundary.plot(ax=ax, color=plots.MUTED, linewidth=0.35)
     ot.dissolve().boundary.plot(ax=ax, color=plots.SECONDARY, linewidth=0.9)
     x0, y0, x1, y1 = ot.total_bounds

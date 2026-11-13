@@ -7,13 +7,23 @@ Leipzig misst die Versiegelung schon selbst (Forschungsprojekt UrbanGreenEye, Da
 <details>
 <summary>English summary</summary>
 
-Where could Leipzig remove asphalt and paving and plant trees to cool the city and let rain soak in? The project segments sealed surfaces in Saxony's open 20 cm aerial images (RGB + near infrared), estimates the cooling effect of unsealing and planting with a heat model (Landsat surface temperature), and builds a catalogue of concrete sites (car parks, schoolyards, courtyards, brownfields), published as a plain-language PDF report in German. Status: step 3 of 10 done (weak labels from the city base map and infrared, 400 random check points labelled by hand in a small browser quiz; a training-free rule of thumb gets 88 % of the test points right as sealed or not, the baseline the model has to beat).
+Where could Leipzig remove asphalt and paving and plant trees to cool the city and let rain soak in? The project segments sealed surfaces in Saxony's open 20 cm aerial images (RGB + near infrared), estimates the cooling effect of unsealing and planting with a heat model (Landsat surface temperature), and builds a catalogue of concrete sites (car parks, schoolyards, courtyards, brownfields), published as a plain-language PDF report in German. Status: step 5 of 10 done. A U-Net trained only on weak labels gets 91 % of 282 hand-checked test points right (rule of thumb: 88 %). Applied to all of Leipzig, it finds 26.1 % of the city sealed (the city's own 2017 survey: 26.2 %), from 9 % to 88 % by district, with 19 % under tree canopy. 98,000 residents (16 %) have no public park or forest of at least 0.5 ha within 300 m (WHO benchmark).
 
 </details>
 
 ![Probekachel Südvorstadt: Luftbild, Infrarot, Höhe und eine erste Faustregel](results/figures/probe_suedvorstadt.png)
 
 ## Stand
+
+Schritt 5 fertig: Das Modell aus Lauf 2 hat auf Kaggle alle 116 Kacheln gerechnet (67 s je Kachel, gut 2 Stunden; an den Testpunkten wieder 91 % richtig). **26,1 % von Leipzig sind versiegelt** (Gebäude 11,9 %, Asphalt, Beton, Pflaster 12,7 %, Schotter und Gleisbett 1,4 %), von 9 % in Hartmannsdorf-Knautnaundorf bis 88 % im Zentrum; 19 der 63 Ortsteile sind zu mehr als der Hälfte versiegelt. 19 % der Stadt liegen unter Baumkronen (aus der Höhe über dem Boden; 91 % der 74.000 einzeln aufgemessenen Bäume der Stadtgrundkarte in 12 Kacheln haben im Umkreis von 1 m eine Krone). Vorher korrigiert: Das Modell hält dunklen Waldboden unter kahlen Bäumen, Kunstrasen und tiefe Schatten für Wasser (1.159 ha). Wasser zählt deshalb nur, wo Stadtgrundkarte oder OpenStreetMap ein Gewässer kennen; sonst bekommt der Pixel die häufigste andere Bodenklasse seiner 10-m-Zelle.
+
+Abgleich: Die Stadt kam 2017 mit den Wasserwerken auf 26,2 % (Luftbild, ganzes Stadtgebiet, mit Gebäuden), fast genau unser Wert. CORRECTIV nennt im Städtevergleich 31,2 % (Sentinel-2, 10 m, Mai 2024) und auf einer Leipzig-Seite 49,2 % ohne Angabe der Methode; die Deutsche Umwelthilfe 44,9 %, aber nur für Siedlungs- und Verkehrsfläche. Die großen Unterschiede kommen also vor allem daher, was gezählt wird und worauf man es bezieht ([Tabelle](results/tables/abgleich_versiegelung.csv)).
+
+![Versiegelung in 10-m-Zellen, ganz Leipzig](results/figures/leipzig_versiegelung.png)
+
+Grünlücken: **98.000 Menschen (16 %) haben keinen öffentlichen Park und keinen Wald ab 0,5 ha in 300 m Luftlinie** (Maßstab der WHO; Einwohner aus dem Zensus 2022, Parks aus OpenStreetMap und Stadtgrundkarte, gezählt nur, wo das Luftbild auch Grün oder Baumschatten zeigt). Die meisten in Altlindenau (9.000, 52 %) und Eutritzsch (8.500, 58 %); 9 Ortsteile haben keine Lücke. Zwei Arten von Lücken: dichte Altbauviertel mit wenig Grün überhaupt (Altlindenau, Zentrum-Süd, Plagwitz: 30 % grün oder beschattet im 300-m-Umkreis) und Ortsteile am Stadtrand mit viel privatem Grün, aber ohne Park (Lindenthal: 69 %). Zählt man jeden grünen Hof mit, hätte fast niemand eine Lücke (0,1 %).
+
+![Grünlücken: wer keinen Park oder Wald in 300 m hat](results/figures/leipzig_gruenluecken.png)
 
 Schritt 4 fertig: Ein U-Net (ResNet-34 als Encoder, fünf Kanäle: Rot, Grün, Blau, Infrarot und Höhe über dem Boden) lernt auf Kaggle nur aus den schwachen Labels der 8 Trainingskacheln; die Luftbilder holt das Notebook selbst bei GeoSN. An den 282 Testpunkten liegt es zu 91 % richtig (Faustregel 88 %) und findet 81 % des Versiegelten statt 71 %. Den größten Sprung macht es bei Asphalt und Pflaster (84 statt 63 %), bei Schotter und Gleisbett liegt es dagegen öfter daneben (4 statt 7 von 11 Punkten). Gepaart gezählt liegt an 18 Punkten nur das Modell richtig, an 9 nur die Regel; das kann mit 12 % Wahrscheinlichkeit noch Zufall sein (exakter McNemar-Test). Zwei Läufe kommen auf dieselbe Quote: Lauf 1 (40 Epochen) und Lauf 2 (15 Epochen, Schatten-Regel und Äcker aus OpenStreetMap in den Labels, zufällige Helligkeit beim Training). Weiter geht es mit Lauf 2. Die Fehlerbilder zeigen, wo es hakt: Schotter (auch ein Solarpark), Gartenlauben in Kleingärten und tiefe Schatten; Waldboden im Auwald hält das Modell für Wasser.
 
@@ -52,7 +62,7 @@ Ein Label sagt je Pixel (20 cm), was am Boden ist: Gebäude, versiegelt (Asphalt
 | 2 | Labels: schwache Labels aus Stadtgrundkarte und Faustregel, 400 Prüfpunkte von Hand, Testkacheln räumlich getrennt | fertig |
 | 3 | Faustregel als Grundlinie: Genauigkeit je Klasse an den Prüfpunkten | fertig |
 | 4 | Modell (U-Net) auf Kaggle trainieren, Vergleich mit der Faustregel, Fehlerbilder | fertig |
-| 5 | Ganz Leipzig: Versiegelung, Baumkronen, Grün je Ortsteil, Grünlücken; Abgleich mit 26 % (Stadt) und 49 % (CORRECTIV) | |
+| 5 | Ganz Leipzig: Versiegelung, Baumkronen, Grün je Ortsteil, Grünlücken; Abgleich mit Stadt (26 %), CORRECTIV und Umwelthilfe | fertig |
 | 6 | Hitzemodell aus Landsat-Sommerszenen, Szenarien „entsiegeln“ und „pflanzen“ | |
 | 7 | Katalog mit 10 Steckbriefen, Optimierer „1000 Bäume“ | |
 | 8 | Prüfung von Hand: Zufallspunkte, Schreibtisch-Check, Feldcheck der Top 5 | |
@@ -85,10 +95,14 @@ python -m entsiegelung.punkte auswahl  # 400 Prüfpunkte auslosen (references/pu
 python -m entsiegelung.punkte          # Punkte-Quiz starten, dann http://localhost:8765 in Chrome
 python -m entsiegelung.ausmalen        # für später: Ausmal-Seite, um gezielt Stellen nachzubessern
 python -m entsiegelung.messlatte       # Faustregel an den Prüfpunkten messen (~3 min), Tabelle und Abbildung
-python -m entsiegelung.osm            # Äcker aus OpenStreetMap laden (für die Labels)
+python -m entsiegelung.osm acker      # Äcker aus OpenStreetMap laden (für die Labels); ebenso wasser, gruen
 python -m entsiegelung.unet paket     # ZIP und Notebook für Kaggle auf den Desktop legen
 python -m entsiegelung.vergleich      # U-Net gegen Faustregel an den Testpunkten, Abbildung
 python -m entsiegelung.fehler         # Fehlerbilder: Luftbild und Modellkarte um falsche Punkte
+python -m entsiegelung.stadt paket    # ZIP und Notebook 5.0 für Kaggle: alle 116 Kacheln vorhersagen (~2 h GPU)
+python -m entsiegelung.bedeckung auspacken <zip>  # Kaggle-Ausgabe nach data/interim/leipzig
+python -m entsiegelung.bedeckung      # je Ortsteil auswerten, Abgleich, Karte (~8 min)
+python -m entsiegelung.gruenluecken   # Grünlücken je Zensus-Zelle und Ortsteil, Karte
 pytest                                 # Tests
 ```
 
@@ -99,8 +113,9 @@ pytest                                 # Tests
 | Luftbilder DOP20, 4 Kanäle (Rot, Grün, Blau, nahes Infrarot), Befliegung 9. März 2025 | [GeoSN, Batch-Download](https://www.geodaten.sachsen.de/batch-download-4719.html), geladen 12.11.2026 | dl-de/by-2-0, Quelle: GeoSN |
 | Digitales Oberflächen- und Geländemodell, 1 m | GeoSN, wie oben | dl-de/by-2-0, Quelle: GeoSN |
 | Digitale Stadtgrundkarte 1:1.000 (Gebäude, Straßen, Parkplätze, Wege, Einzelbäume, Grünflächen, Gewässer) | [Stadt Leipzig, Open Data](https://opendata.leipzig.de/dataset/digitale-stadtgrundkarte-leipzig-dsgk-5), Auszug vom 4.11.2026, geladen 12.11.2026 | dl-de/by-2-0, Quelle: Stadt Leipzig |
-| Äcker (landuse=farmland) | [OpenStreetMap](https://www.openstreetmap.org) über die Overpass-API, geladen 13.11.2026 | ODbL, © OpenStreetMap-Mitwirkende |
+| Äcker, Gewässer, öffentliches Grün (Parks, Gärten, Spielplätze, Wald; ohne private Flächen) | [OpenStreetMap](https://www.openstreetmap.org) über die Overpass-API, geladen 13.11.2026 | ODbL, © OpenStreetMap-Mitwirkende |
 | Ortsteile | [Stadt Leipzig, Statistik](https://static.leipzig.de/fileadmin/mediendatenbank/leipzig-de/Stadt/02.1_Dez1_Allgemeine_Verwaltung/12_Statistik_und_Wahlen/Geodaten/Ortsteile_Leipzig_UTM33N.json), geladen 12.11.2026 | dl-de/by-2-0, Quelle: Stadt Leipzig |
+| Einwohner in 100-m-Zellen, Zensus 2022 | [Destatis, Gitterdaten](https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip), geladen 5.11.2026 | dl-de/by-2-0, Statistische Ämter des Bundes und der Länder |
 
 Eine Luftbild-Kachel (2 × 2 km) hat 360 MB, ganz Leipzig rund 42 GB. Die Kacheln werden deshalb später einzeln geladen, gerechnet und wieder gelöscht; gespeichert bleiben nur die Ergebnisse. Daten liegen in `data/` und sind nicht im Repo.
 
