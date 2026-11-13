@@ -7,13 +7,17 @@ Leipzig misst die Versiegelung schon selbst (Forschungsprojekt UrbanGreenEye, Da
 <details>
 <summary>English summary</summary>
 
-Where could Leipzig remove asphalt and paving and plant trees to cool the city and let rain soak in? The project segments sealed surfaces in Saxony's open 20 cm aerial images (RGB + near infrared), estimates the cooling effect of unsealing and planting with a heat model (Landsat surface temperature), and builds a catalogue of concrete sites (car parks, schoolyards, courtyards, brownfields), published as a plain-language PDF report in German. Status: step 2 of 10 done (weak labels from the city base map and infrared, 400 random check points labelled by hand in a small browser quiz).
+Where could Leipzig remove asphalt and paving and plant trees to cool the city and let rain soak in? The project segments sealed surfaces in Saxony's open 20 cm aerial images (RGB + near infrared), estimates the cooling effect of unsealing and planting with a heat model (Landsat surface temperature), and builds a catalogue of concrete sites (car parks, schoolyards, courtyards, brownfields), published as a plain-language PDF report in German. Status: step 3 of 10 done (weak labels from the city base map and infrared, 400 random check points labelled by hand in a small browser quiz; a training-free rule of thumb gets 88 % of the test points right as sealed or not, the baseline the model has to beat).
 
 </details>
 
 ![Probekachel Südvorstadt: Luftbild, Infrarot, Höhe und eine erste Faustregel](results/figures/probe_suedvorstadt.png)
 
 ## Stand
+
+Schritt 3 fertig: Die Faustregel aus Schritt 1 liegt an 88 % der 282 Testpunkte richtig, wenn es nur um versiegelt oder nicht geht (95-%-Spanne 83 bis 91 %; an den 98 Validierungspunkten mit mehr Innenstadt 80 %). Sie findet 97 % des Unversiegelten, aber nur 71 % des Versiegelten und schätzt deshalb 28 % statt 37 % Versiegelung. Hauptgrund: Über 2,5 m nennt sie alles Baum, auch Straßenbäume über Asphalt (18 von 105 versiegelten Punkten); außerdem liegt die Grün-Schwelle im März fast bei null. Diese Zahlen muss das Modell in Schritt 4 schlagen. Nebenbei: Die schwachen Labels decken 57 % der Testpunkte ab und liegen dort zu 96 % richtig (versiegelt oder nicht); Asphalt und Schotter abseits der Karte bleiben meist unklar (39 von 60 Punkten), das muss das Modell selbst lernen.
+
+![Messlatte: die Faustregel an 282 Prüfpunkten](results/figures/messlatte_faustregel.png)
 
 Schritt 2 fertig: Schwache Labels für 12 Kacheln (8 Training, 4 Test) und 400 von Hand beantwortete Zufallspunkte (24 Minuten, 5 % „weiß nicht“). Erster Befund: In den vier Testkacheln sind rund 37 % des Bodens versiegelt (Gebäude 16 %, versiegelt 17 %, teilversiegelt 4 %; ± 6 Prozentpunkte, 282 Punkte).
 
@@ -40,7 +44,7 @@ Ein Label sagt je Pixel (20 cm), was am Boden ist: Gebäude, versiegelt (Asphalt
 |---|---|---|
 | 1 | Daten holen und prüfen: Luftbilder, Höhenmodelle, Stadtgrundkarte; Probekachel, Faustregel | fertig |
 | 2 | Labels: schwache Labels aus Stadtgrundkarte und Faustregel, 400 Prüfpunkte von Hand, Testkacheln räumlich getrennt | fertig |
-| 3 | Faustregel als Grundlinie: Genauigkeit je Klasse an den Prüfpunkten | |
+| 3 | Faustregel als Grundlinie: Genauigkeit je Klasse an den Prüfpunkten | fertig |
 | 4 | Modell (U-Net) auf Kaggle trainieren, Vergleich mit der Faustregel, Fehlerbilder | |
 | 5 | Ganz Leipzig: Versiegelung, Baumkronen, Grün je Ortsteil, Grünlücken; Abgleich mit 26 % (Stadt) und 49 % (CORRECTIV) | |
 | 6 | Hitzemodell aus Landsat-Sommerszenen, Szenarien „entsiegeln“ und „pflanzen“ | |
@@ -74,6 +78,7 @@ python -m entsiegelung.labels vorschau # Abbildung: Luftbild neben schwachem Lab
 python -m entsiegelung.punkte auswahl  # 400 Prüfpunkte auslosen (references/punkte.csv)
 python -m entsiegelung.punkte          # Punkte-Quiz starten, dann http://localhost:8765 in Chrome
 python -m entsiegelung.ausmalen        # für später: Ausmal-Seite, um gezielt Stellen nachzubessern
+python -m entsiegelung.messlatte       # Faustregel an den Prüfpunkten messen (~3 min), Tabelle und Abbildung
 pytest                                 # Tests
 ```
 
@@ -95,7 +100,7 @@ Nach [Cookiecutter Data Science](https://cookiecutter-data-science.drivendata.or
 
 | Ordner | Inhalt |
 |---|---|
-| `src/entsiegelung/` | Code: `geosn.py` (Daten aus Sachsen), `dsgk.py` (Stadtgrundkarte), `probe.py` (Probekachel und Faustregel), `labels.py` (schwache Labels), `labelbilder.py` (Abbildungen dazu), `punkte.py` und `punkte.html` (Punkte-Quiz), `ausmalen.py` und `ausmalen.html` (Ausmal-Seite für später), `plots.py` (Stil der Abbildungen) |
+| `src/entsiegelung/` | Code: `geosn.py` (Daten aus Sachsen), `dsgk.py` (Stadtgrundkarte), `probe.py` (Probekachel und Faustregel), `labels.py` (schwache Labels), `labelbilder.py` (Abbildungen dazu), `punkte.py` und `punkte.html` (Punkte-Quiz), `ausmalen.py` und `ausmalen.html` (Ausmal-Seite für später), `messlatte.py` (Faustregel an den Prüfpunkten), `plots.py` (Stil der Abbildungen) |
 | `tests/` | Tests |
 | `notebooks/` | Notebooks zum Ausprobieren |
 | `references/` | Eigene Arbeit: Prüfpunkte und Antworten dazu |
