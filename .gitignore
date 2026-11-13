@@ -25,3 +25,6 @@ desktop.ini
 # Trained models (too big for Git, backed up on Kaggle)
 models/*
 !models/.gitkeep
+
+# Abbildungen für den Bericht (entsiegelung.bericht), entstehen neu
+results/report/

@@ -39,7 +39,7 @@ NOMINATIM = "https://nominatim.openstreetmap.org/reverse"
 KOPF = {"User-Agent": "leipzig-entsiegelung (research script)"}
 
 SCHNELL_M2 = 1000
-UEBERWIEGEND = 50         # Prozent der Freifläche, die versiegelt sein müssen
+UEBERWIEGEND = kandidaten.UEBERWIEGEND  # Prozent der Freifläche, die versiegelt sein müssen
 KRONE_JE_BAUM = 50        # m² Krone eines Stadtbaums nach 20 bis 30 Jahren (etwa 8 m Durchmesser)
 RAND = 40                 # Meter um die Fläche im Bild
 KUERZEL = {"schule": "S", "platz": "PL", "parkplatz": "PP", "brache": "B", "hof": "H"}
@@ -218,7 +218,7 @@ def _texte(r: pd.Series, k: pd.DataFrame) -> dict:
     n_art = int((k["art"] == r["art"]).sum())
     if r["grund"] == "stark":
         grund = (f"stärkste Fläche ihrer Art: Rang 1 von {de(n_art)} nach Kühlnutzen "
-                 "(ohne Baustellen, Tiefgaragen und Flächen, die schon überwiegend grün sind)")
+                 "(ohne Baustellen, Tiefgaragen und Flächen, die nicht überwiegend versiegelt sind)")
     else:
         grund = (f"Schnellgewinn: größter Nutzen unter den {de(r['von'])} Flächen bis {de(SCHNELL_M2)} m² "
                  f"(Rang {de(r['rang'])} von {de(n_art)} nach Nutzen insgesamt)")
@@ -244,7 +244,7 @@ def zeilen(r: pd.Series, link=lambda text, url: f"[{text}]({url})") -> list:
         ("Regen", f"etwa {de(round(r['regen_m3'], -1))} m³ im Jahr versickern statt in den Kanal zu laufen (grob)"),
         ("Warum ausgewählt", r["grund_text"]),
         ("Vorbehalte", VORBEHALT[r["art"]]),
-        ("Geprüft", "noch nicht (Schritt 8: Schreibtisch-Check und Feldcheck)"),
+        ("Geprüft", "noch nicht: Schreibtisch-Check mit Straßenfotos und Plänen der Stadt, dann Besuch vor Ort"),
         ("Wo", f"{r['ortsteil']}{', ' + r['strasse'] if r['strasse'] else ''} · "
                + link("OpenStreetMap", f"https://www.openstreetmap.org/?mlat={lat:.5f}&mlon={lon:.5f}#map=18/{lat:.5f}/{lon:.5f}")
                + " · " + link("Straßenfotos (Mapillary)", f"https://www.mapillary.com/app/?lat={lat:.5f}&lng={lon:.5f}&z=17")),

@@ -13,5 +13,5 @@
 | **Regen** | etwa 380 m³ im Jahr versickern statt in den Kanal zu laufen (grob) |
 | **Warum ausgewählt** | Schnellgewinn: größter Nutzen unter den 37 Flächen bis 1.000 m² (Rang 35 von 127 nach Nutzen insgesamt) |
 | **Vorbehalte** | Märkte, Feste und die Feuerwehr brauchen feste Flächen, und unter Plätzen liegen oft Leitungen. Realistisch sind Baumgruppen und Beete am Rand, nicht der ganze Platz. |
-| **Geprüft** | noch nicht (Schritt 8: Schreibtisch-Check und Feldcheck) |
+| **Geprüft** | noch nicht: Schreibtisch-Check mit Straßenfotos und Plänen der Stadt, dann Besuch vor Ort |
 | **Wo** | Gohlis-Süd, Georg-Schumann-Straße · [OpenStreetMap](https://www.openstreetmap.org/?mlat=51.36296&mlon=12.36217#map=18/51.36296/12.36217) · [Straßenfotos (Mapillary)](https://www.mapillary.com/app/?lat=51.36296&lng=12.36217&z=17) |

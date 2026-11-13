@@ -195,7 +195,8 @@ def bild_zeichnen(k: pd.DataFrame) -> "Path":
         "Jeder Punkt ist eine Fläche. Nach rechts: wie viel Asphalt, Pflaster und Schotter entsiegelt "
         "werden könnten. Nach oben: Kühlnutzen, also Abkühlung mal Einwohner, wenn dort Rasen und Bäume wachsen "
         "(lineares Hitzemodell, Oberfläche mittags im Sommer); ganz unten liegen Flächen ohne Anwohner "
-        "in der Nähe. Farbe: wie heiß die Fläche heute ist. Nummern: die drei stärksten je Art.", width=95)
+        "in der Nähe. Farbe: wie heiß die Fläche heute ist. Nummern: die drei stärksten je Art, die überwiegend "
+        "versiegelt sind und nicht auf einer Baustelle oder über einer Tiefgarage liegen.", width=95)
     plots.tiles(fig, [
         (plots.de(len(k)), "Flächen ab 200 m² entsiegelbar"),
         (f"{plots.de(k['entsiegelbar_m2'].sum() / 1e4)} ha", "entsiegelbar zusammen"),
@@ -228,7 +229,8 @@ def bild_zeichnen(k: pd.DataFrame) -> "Path":
         ax.grid(color=plots.GRID, linewidth=0.6)
         ax.set_axisbelow(True)
         namen = []
-        for n, (_, r) in enumerate(t.nlargest(3, "grad_menschen").iterrows(), 1):
+        frei = t[(t["hinweis"] == "") & (t["anteil_versiegelt"] >= kandidaten.UEBERWIEGEND)]
+        for n, (_, r) in enumerate(frei.nlargest(3, "grad_menschen").iterrows(), 1):
             name = r["name"] if isinstance(r["name"], str) and r["name"] else f"in {r['ortsteil']}"
             namen.append(f"{n}  {name if len(name) <= 36 else name[:35] + '…'}")
             ax.annotate(str(n), (r["entsiegelbar_m2"], r["grad_menschen"]),

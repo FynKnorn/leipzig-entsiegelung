@@ -11,7 +11,7 @@
 | **Kühlung** | Oberfläche im 100-m-Feld mittags −0,9 °C; Kühlnutzen 682 (Abkühlung mal Einwohner; davon 56 % aus dem unsicheren Umkreis-Anteil) |
 | **Menschen** | 4.524 wohnen in 300 m, davon 187 in heißen Zellen (über +3 Grad) und 0 ohne Park in 300 m |
 | **Regen** | etwa 1.960 m³ im Jahr versickern statt in den Kanal zu laufen (grob) |
-| **Warum ausgewählt** | stärkste Fläche ihrer Art: Rang 1 von 127 nach Kühlnutzen (ohne Baustellen, Tiefgaragen und Flächen, die schon überwiegend grün sind) |
+| **Warum ausgewählt** | stärkste Fläche ihrer Art: Rang 1 von 127 nach Kühlnutzen (ohne Baustellen, Tiefgaragen und Flächen, die nicht überwiegend versiegelt sind) |
 | **Vorbehalte** | Märkte, Feste und die Feuerwehr brauchen feste Flächen, und unter Plätzen liegen oft Leitungen. Realistisch sind Baumgruppen und Beete am Rand, nicht der ganze Platz. |
-| **Geprüft** | noch nicht (Schritt 8: Schreibtisch-Check und Feldcheck) |
+| **Geprüft** | noch nicht: Schreibtisch-Check mit Straßenfotos und Plänen der Stadt, dann Besuch vor Ort |
 | **Wo** | Möckern, Huygensplatz · [OpenStreetMap](https://www.openstreetmap.org/?mlat=51.36617&mlon=12.35081#map=18/51.36617/12.35081) · [Straßenfotos (Mapillary)](https://www.mapillary.com/app/?lat=51.36617&lng=12.35081&z=17) |

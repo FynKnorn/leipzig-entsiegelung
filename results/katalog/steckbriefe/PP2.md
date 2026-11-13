@@ -13,5 +13,5 @@
 | **Regen** | etwa 360 m³ im Jahr versickern statt in den Kanal zu laufen (grob) |
 | **Warum ausgewählt** | Schnellgewinn: größter Nutzen unter den 866 Flächen bis 1.000 m² (Rang 78 von 1.469 nach Nutzen insgesamt) |
 | **Vorbehalte** | Wem der Parkplatz gehört, steht in keinen offenen Daten; oft sind es Supermärkte oder Wohnungsgesellschaften. Stellplätze fallen weg oder werden mit Rasengitter und Bäumen umgebaut. |
-| **Geprüft** | noch nicht (Schritt 8: Schreibtisch-Check und Feldcheck) |
+| **Geprüft** | noch nicht: Schreibtisch-Check mit Straßenfotos und Plänen der Stadt, dann Besuch vor Ort |
 | **Wo** | Reudnitz-Thonberg, Täubchenweg · [OpenStreetMap](https://www.openstreetmap.org/?mlat=51.33620&mlon=12.40743#map=18/51.33620/12.40743) · [Straßenfotos (Mapillary)](https://www.mapillary.com/app/?lat=51.33620&lng=12.40743&z=17) |

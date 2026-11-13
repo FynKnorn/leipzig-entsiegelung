@@ -69,6 +69,7 @@ STREIFEN = 2000               # so viele Pixelzeilen auf einmal rastern (Speiche
 KLASSEN = bedeckung.KLASSEN   # gebaeude … wasser, Nummern 1–7
 HINWEISE = {"baustelle": "Baustelle laut OpenStreetMap", "tiefgarage": "Tiefgarage darunter"}
 UEBERLAPP = 0.25              # ab diesem Anteil der Fläche gilt ein Hinweis
+UEBERWIEGEND = 50             # Prozent der Freifläche, die für einen Steckbrief versiegelt sein müssen
 
 
 def _verschmelzen(teile: gpd.GeoDataFrame, spalten: list) -> gpd.GeoDataFrame:
