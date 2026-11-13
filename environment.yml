@@ -9,6 +9,8 @@ dependencies:
   - pyarrow          # kompakte Parquet-Tabellen
   - geopandas        # Ortsteile, Gebäude, OSM-Flächen als Geodaten
   - rasterio         # Luftbilder und Höhenmodelle (GeoTIFF) lesen und schreiben
+  - scipy            # gleitende Mittel (Umkreis) fürs Hitzemodell
+  - scikit-learn     # Hitzemodell: linear, Gradient Boosting, Kreuzvalidierung
   # "matplotlib" zieht auf conda-forge Qt mit (~800 MB), für PNGs und Notebooks unnötig
   - matplotlib-base
   - pytest

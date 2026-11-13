@@ -7,13 +7,19 @@ Leipzig misst die Versiegelung schon selbst (Forschungsprojekt UrbanGreenEye, Da
 <details>
 <summary>English summary</summary>
 
-Where could Leipzig remove asphalt and paving and plant trees to cool the city and let rain soak in? The project segments sealed surfaces in Saxony's open 20 cm aerial images (RGB + near infrared), estimates the cooling effect of unsealing and planting with a heat model (Landsat surface temperature), and builds a catalogue of concrete sites (car parks, schoolyards, courtyards, brownfields), published as a plain-language PDF report in German. Status: step 5 of 10 done. A U-Net trained only on weak labels gets 91 % of 282 hand-checked test points right (rule of thumb: 88 %). Applied to all of Leipzig, it finds 26.1 % of the city sealed (the city's own 2017 survey: 26.2 %), from 9 % to 88 % by district, with 19 % under tree canopy. 98,000 residents (16 %) have no public park or forest of at least 0.5 ha within 300 m (WHO benchmark).
+Where could Leipzig remove asphalt and paving and plant trees to cool the city and let rain soak in? The project segments sealed surfaces in Saxony's open 20 cm aerial images (RGB + near infrared), estimates the cooling effect of unsealing and planting with a heat model (Landsat surface temperature), and builds a catalogue of concrete sites (car parks, schoolyards, courtyards, brownfields), published as a plain-language PDF report in German. Status: step 6 of 10 done. A U-Net trained only on weak labels gets 91 % of 282 hand-checked test points right (rule of thumb: 88 %). Applied to all of Leipzig, it finds 26.1 % of the city sealed (the city's own 2017 survey: 26.2 %), from 9 % to 88 % by district, with 19 % under tree canopy. 98,000 residents (16 %) have no public park or forest of at least 0.5 ha within 300 m (WHO benchmark). A heat model built on 21 cloud-free Landsat summer scenes explains 84 % of the variation in midday surface temperature per 100 m cell (linear, spatial cross-validation; gradient boosting 86 %); replacing 1,000 m² of asphalt with lawn and trees cools a 100 m cell by about 0.7 °C.
 
 </details>
 
 ![Probekachel Südvorstadt: Luftbild, Infrarot, Höhe und eine erste Faustregel](results/figures/probe_suedvorstadt.png)
 
 ## Stand
+
+Schritt 6 fertig: **Hitzekarte und Hitzemodell.** Grundlage sind 21 wolkenfreie Sommertage 2018–2025 (Landsat 8 und 9, Oberflächentemperatur gegen 12 Uhr; von 49 Sommerszenen nur die, auf denen mindestens 90 % des Stadtgebiets klar sind), jede Szene als Abweichung vom Stadt-Median, damit heiße und milde Tage gleich zählen. Am heißesten ist der Boden in Zentrum-Ost (+4,5 °C im Mittel), Plagwitz (+3,3) und Neulindenau (+3,1), am kühlsten in Connewitz mit dem Auwald (−4,2). **86.000 Menschen (14 %) wohnen in 100-m-Zellen, deren Boden mittags mehr als 3 Grad über dem Median liegt.** Das Hitzemodell erklärt die Karte je 100-m-Feld (so fein misst das Wärmeband wirklich) aus der Bodenbedeckung von Schritt 5, im Feld und im Umkreis von 7 × 7 Feldern, geprüft an zurückgehaltenen 2-km-Kacheln: Das lineare Modell erklärt 84 % der Unterschiede (mittlerer Fehler 0,9 °C), Gradient Boosting als Gegenprobe 86 % (0,9 °C); nur mit dem Mittelwert läge man 2,4 °C daneben. Ein Feld ganz aus Dächern wäre 4,1 Grad wärmer als der Median, Asphalt und Pflaster +2,3, Rasen ±0, Rasen unter Bäumen −4,4, Wasser −6,7. **Szenarien für 1.000 m² (etwa 40 Stellplätze) auf einem 100-m-Feld: Asphalt wird Rasen −0,2 °C, Rasen mit Bäumen −0,7 °C, nur Bäume über dem Asphalt −0,5 °C** (Boosting: −0,2, −0,6, −0,4). Dazu wird es rundherum etwas kühler: die 48 Nachbarfelder im Umkreis von 350 m zusammen um noch einmal 0,9 bis 1,5 Grad, also je Feld nur 0,02 bis 0,03. Dieser Teil schwankt je nach Modellvariante und zählt im Katalog nur als Zusatz. Wichtig: Gemessen ist die Oberfläche gegen Mittag, nicht die Lufttemperatur.
+
+![Hitzekarte: Oberflächentemperatur mittags im Sommer, Abweichung vom Stadt-Median](results/figures/leipzig_hitze.png)
+
+![Hitzemodell: was heizt, was kühlt, was 1.000 m² bringen](results/figures/hitzemodell.png)
 
 Schritt 5 fertig: Das Modell aus Lauf 2 hat auf Kaggle alle 116 Kacheln gerechnet (67 s je Kachel, gut 2 Stunden; an den Testpunkten wieder 91 % richtig). **26,1 % von Leipzig sind versiegelt** (Gebäude 11,9 %, Asphalt, Beton, Pflaster 12,7 %, Schotter und Gleisbett 1,4 %), von 9 % in Hartmannsdorf-Knautnaundorf bis 88 % im Zentrum; 19 der 63 Ortsteile sind zu mehr als der Hälfte versiegelt. 19 % der Stadt liegen unter Baumkronen (aus der Höhe über dem Boden; 91 % der 74.000 einzeln aufgemessenen Bäume der Stadtgrundkarte in 12 Kacheln haben im Umkreis von 1 m eine Krone). Vorher korrigiert: Das Modell hält dunklen Waldboden unter kahlen Bäumen, Kunstrasen und tiefe Schatten für Wasser (1.159 ha). Wasser zählt deshalb nur, wo Stadtgrundkarte oder OpenStreetMap ein Gewässer kennen; sonst bekommt der Pixel die häufigste andere Bodenklasse seiner 10-m-Zelle.
 
@@ -63,7 +69,7 @@ Ein Label sagt je Pixel (20 cm), was am Boden ist: Gebäude, versiegelt (Asphalt
 | 3 | Faustregel als Grundlinie: Genauigkeit je Klasse an den Prüfpunkten | fertig |
 | 4 | Modell (U-Net) auf Kaggle trainieren, Vergleich mit der Faustregel, Fehlerbilder | fertig |
 | 5 | Ganz Leipzig: Versiegelung, Baumkronen, Grün je Ortsteil, Grünlücken; Abgleich mit Stadt (26 %), CORRECTIV und Umwelthilfe | fertig |
-| 6 | Hitzemodell aus Landsat-Sommerszenen, Szenarien „entsiegeln“ und „pflanzen“ | |
+| 6 | Hitzemodell aus Landsat-Sommerszenen, Szenarien „entsiegeln“ und „pflanzen“ | fertig |
 | 7 | Katalog mit 10 Steckbriefen, Optimierer „1000 Bäume“ | |
 | 8 | Prüfung von Hand: Zufallspunkte, Schreibtisch-Check, Feldcheck der Top 5 | |
 | 9 | Schaubilder und PDF-Bericht | |
@@ -103,6 +109,9 @@ python -m entsiegelung.stadt paket    # ZIP und Notebook 5.0 für Kaggle: alle 1
 python -m entsiegelung.bedeckung auspacken <zip>  # Kaggle-Ausgabe nach data/interim/leipzig
 python -m entsiegelung.bedeckung      # je Ortsteil auswerten, Abgleich, Karte (~8 min)
 python -m entsiegelung.gruenluecken   # Grünlücken je Zensus-Zelle und Ortsteil, Karte
+python -m entsiegelung.hitze laden    # Landsat-Sommerszenen 2018–2025 laden (~10 min)
+python -m entsiegelung.hitze          # Hitzekarte, je Ortsteil, Abbildung
+python -m entsiegelung.hitzemodell    # Hitzemodell, Prüfung, Szenarien, Abbildung (~1 min)
 pytest                                 # Tests
 ```
 
@@ -116,6 +125,7 @@ pytest                                 # Tests
 | Äcker, Gewässer, öffentliches Grün (Parks, Gärten, Spielplätze, Wald; ohne private Flächen) | [OpenStreetMap](https://www.openstreetmap.org) über die Overpass-API, geladen 13.11.2026 | ODbL, © OpenStreetMap-Mitwirkende |
 | Ortsteile | [Stadt Leipzig, Statistik](https://static.leipzig.de/fileadmin/mediendatenbank/leipzig-de/Stadt/02.1_Dez1_Allgemeine_Verwaltung/12_Statistik_und_Wahlen/Geodaten/Ortsteile_Leipzig_UTM33N.json), geladen 12.11.2026 | dl-de/by-2-0, Quelle: Stadt Leipzig |
 | Einwohner in 100-m-Zellen, Zensus 2022 | [Destatis, Gitterdaten](https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip), geladen 5.11.2026 | dl-de/by-2-0, Statistische Ämter des Bundes und der Länder |
+| Oberflächentemperatur Landsat 8 und 9, Collection 2 Level 2 (Band ST_B10, 30 m; Wärmeband misst auf 100 m), 21 klare Sommerszenen 2018–2025 | [USGS](https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products) über den [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2), geladen 13.11.2026 | gemeinfrei, Quelle: U.S. Geological Survey |
 
 Eine Luftbild-Kachel (2 × 2 km) hat 360 MB, ganz Leipzig rund 42 GB. Die Kacheln werden deshalb später einzeln geladen, gerechnet und wieder gelöscht; gespeichert bleiben nur die Ergebnisse. Daten liegen in `data/` und sind nicht im Repo.
 
