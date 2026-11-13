@@ -7,16 +7,20 @@
   fehlen einzelne Teiche und Becken (Schritt 5b).
 - Öffentliches Grün (Parks, Gärten, Spielplätze, Wald, Gebüsch, ohne access=private): Die
   Stadtgrundkarte kennt nur 117 Parks (Schritt 5c, Grünlücken).
+- Kandidatenflächen für den Katalog (Schritt 7a): Schul- und Kitagelände, Plätze und
+  Fußgängerzonen, Brachen, ebenerdige Parkplätze. Hier bleiben Name und einige Merkmale dabei.
 
 Lizenz: © OpenStreetMap-Mitwirkende, Open Database License (ODbL).
 
     python -m entsiegelung.osm acker     # Äcker im Raum Leipzig über die Overpass-API laden
     python -m entsiegelung.osm wasser    # Gewässerflächen ebenso
     python -m entsiegelung.osm gruen     # öffentliches Grün ebenso
+    python -m entsiegelung.osm schule    # ebenso: schule, platz, brache, parkplatz
 """
 
 import functools
 import sys
+import time
 
 import geopandas as gpd
 import requests
@@ -25,7 +29,8 @@ from shapely.ops import polygonize
 
 from entsiegelung import config
 
-OVERPASS = "https://overpass-api.de/api/interpreter"
+# zwei Server: der zweite springt ein, wenn der erste überlastet ist (502/504)
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 BOX = (51.23, 12.23, 51.45, 12.55)  # Süd, West, Nord, Ost: ganz Leipzig mit Rand
 ZIEL = config.RAW_DIR / "osm"
 FILTER = {
@@ -36,7 +41,13 @@ FILTER = {
         '["leisure"~"^(park|garden|nature_reserve|recreation_ground|playground|dog_park)$"]',
         '["landuse"~"^(forest|recreation_ground|village_green)$"]',
         '["natural"~"^(wood|scrub|heath)$"]')],
+    # Schritt 7a: Kandidatenflächen
+    "schule": ['["amenity"~"^(school|kindergarten)$"]'],
+    "platz": ['["place"="square"]', '["highway"="pedestrian"]["area"="yes"]'],
+    "brache": ['["landuse"="brownfield"]'],
+    "parkplatz": ['["amenity"="parking"]["parking"!~"^(multi-storey|underground|rooftop)$"]'],
 }
+MERKMALE = ["name", "amenity", "parking", "access", "place", "highway", "landuse"]  # bleiben erhalten
 
 
 def _flaechen(element: dict) -> list:
@@ -55,11 +66,17 @@ def laden(name: str = "acker") -> gpd.GeoDataFrame:
     s, w, n, o = BOX
     teile = "".join(f"{typ}{f}({s},{w},{n},{o});" for f in FILTER[name] for typ in ("way", "relation"))
     abfrage = f"[out:json][timeout:180];({teile});out geom;"
-    antwort = requests.post(OVERPASS, data={"data": abfrage}, timeout=240,
-                            headers={"User-Agent": "leipzig-entsiegelung (research script)"})
+    for versuch, server in enumerate(OVERPASS * 2):
+        antwort = requests.post(server, data={"data": abfrage}, timeout=240,
+                                headers={"User-Agent": "leipzig-entsiegelung (research script)"})
+        if antwort.ok or versuch == 2 * len(OVERPASS) - 1:
+            break
+        time.sleep(20)
     antwort.raise_for_status()
-    flaechen = [f for e in antwort.json()["elements"] for f in _flaechen(e)]
-    df = gpd.GeoDataFrame(geometry=flaechen, crs="EPSG:4326").to_crs(config.CRS)
+    zeilen = [{**{m: e.get("tags", {}).get(m) for m in MERKMALE}, "geometry": f}
+              for e in antwort.json()["elements"] for f in _flaechen(e)]
+    df = gpd.GeoDataFrame(zeilen, geometry="geometry", crs="EPSG:4326").to_crs(config.CRS)
+    df = df.dropna(axis=1, how="all")
     df = df[df.is_valid & (df.area > 100)].reset_index(drop=True)
     ZIEL.mkdir(parents=True, exist_ok=True)
     pfad = ZIEL / f"{name}.parquet"
