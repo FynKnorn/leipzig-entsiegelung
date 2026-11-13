@@ -1,9 +1,11 @@
 """Pfade und feste Einstellungen an einer Stelle."""
 
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT / "data"
+# Auf Kaggle liegen die Daten in einem beschreibbaren Ordner außerhalb des Pakets
+DATA_DIR = Path(os.environ.get("ENTSIEGELUNG_DATEN", ROOT / "data"))
 RAW_DIR = DATA_DIR / "raw"          # unverändert heruntergeladen
 INTERIM_DIR = DATA_DIR / "interim"  # Zwischenstände
 RESULTS_DIR = ROOT / "results"
@@ -12,6 +14,9 @@ TABLES_DIR = RESULTS_DIR / "tables"
 
 # Koordinatensystem aller Geodaten: UTM Zone 33N (ETRS89), wie die Luftbilder aus Sachsen
 CRS = "EPSG:25833"
+
+# Klassennummern in den Label-Dateien (0 = unklar, wird beim Training ignoriert)
+KLASSEN = ["unklar", "gebaeude", "versiegelt", "teilversiegelt", "gruen", "boden", "baum", "wasser"]
 
 # Amtlicher Gemeindeschlüssel der Stadt Leipzig
 AGS_LEIPZIG = "14713000"

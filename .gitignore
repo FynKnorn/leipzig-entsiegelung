@@ -21,3 +21,7 @@ __pycache__/
 Thumbs.db
 desktop.ini
 *:Zone.Identifier
+
+# Trained models (too big for Git, backed up on Kaggle)
+models/*
+!models/.gitkeep

@@ -13,14 +13,15 @@ lernen, wie Asphalt, Rasen oder Dach aussehen, und das auf Höfe, Gewerbefläche
                      Luftbild etwas zur Seite)
     Wasser           Gewässer der Stadtgrundkarte, nicht grün
     Bäume            höher als 2,5 m und grüner als 90 % der kahlen Laubbäume (Nadelbaum, Efeu)
-    Rasen, Wiese     grün (Infrarot deutlich über der Schwelle aus Schritt 1)
+    Rasen, Wiese     grün (Infrarot deutlich über der Schwelle aus Schritt 1 und mindestens
+                     10 Stufen über Rot; im tiefen Schatten ist das Verhältnis verrauscht)
     versiegelt       nicht grün, auf Straße, Stellplatz, Parkplatz, Platz der Stadtgrundkarte
     teilversiegelt   nicht grün, im Gleisbett
-    offener Boden    nicht grün, auf Acker
+    offener Boden    auf Acker (Stadtgrundkarte oder OpenStreetMap) alles, was nicht klar grün ist
     unklar           alles andere und Werte nahe der Schwelle
 
     python -m entsiegelung.labels schwach [kachel]    # Label-Datei für eine Kachel schreiben
-    python -m entsiegelung.labels alle                # alle 12 Kacheln aus config laden und rechnen
+    python -m entsiegelung.labels alle [neu]          # alle 12 Kacheln (neu: vorhandene überschreiben)
     python -m entsiegelung.labels vorschau [kachel]   # Abbildung: Luftbild neben Label
 """
 
@@ -32,12 +33,12 @@ from rasterio import features
 from rasterio.enums import Resampling
 from rasterio.windows import Window
 
-from entsiegelung import config, dsgk, geosn, probe
+from entsiegelung import config, dsgk, geosn, osm, probe
 
-# Klassennummern in den Label-Dateien (0 = unklar, wird beim Training ignoriert)
-KLASSEN = ["unklar", "gebaeude", "versiegelt", "teilversiegelt", "gruen", "boden", "baum", "wasser"]
+KLASSEN = config.KLASSEN  # 0 = unklar, wird beim Training ignoriert
 NR = {k: i for i, k in enumerate(KLASSEN)}
 RAND = 0.05          # Abstand zur Grün-Schwelle, in dem ein Pixel unklar bleibt
+ABSTAND = 10         # Grün nur, wenn Infrarot so viele Stufen über Rot liegt (gegen Schatten)
 BLOCK = 2000         # so viele Pixel (400 m) auf einmal, damit der Speicher reicht
 ZIEL = config.INTERIM_DIR / "labels" / "schwach"
 
@@ -70,10 +71,13 @@ def schwach(rot, nir, hoehe, karte: dict, schwelle: float, immergruen: float) ->
     """Klassennummer je Pixel aus Luftbild, Höhe und den Masken der Stadtgrundkarte."""
     nd = probe.ndvi(rot, nir)
     gruen, grau, hoch = nd > schwelle + RAND, nd < schwelle - RAND, hoehe > probe.HOCH_M
+    gruen &= nir.astype("int16") - rot >= ABSTAND  # im Schatten sind beide klein: unklar
     label = np.zeros(rot.shape, "uint8")
     label[grau & karte["versiegelt"]] = NR["versiegelt"]
     label[grau & karte["teilversiegelt"]] = NR["teilversiegelt"]
-    label[grau & karte["boden"]] = NR["boden"]
+    # Auf dem Acker gibt es nur Pflanzen oder Erde: was dort nicht klar grün ist, ist Boden (kahle
+    # Äcker liegen im März beim Grünwert oft genau im unsicheren Band um die Schwelle)
+    label[~gruen & ~hoch & karte["boden"]] = NR["boden"]
     label[gruen & ~hoch] = NR["gruen"]
     # Hoch und grünlich kann auch ein kahler Laubbaum sein (Rinde schimmert im Infrarot leicht
     # grün): Bäume nur, wenn grüner als fast alle kahlen Laubbäume, sonst bleibt es unklar
@@ -96,7 +100,9 @@ def karte(transform, form) -> dict:
         "wasser": _raster(_flaechen([("gewaesser", None, -1.0)], *box), transform, form),
         "versiegelt": _raster(_flaechen(VERSIEGELT, *box), transform, form),
         "teilversiegelt": _raster(_flaechen(TEILVERSIEGELT, *box), transform, form),
-        "boden": _raster(_flaechen(BODEN, *box), transform, form),
+        "boden": _raster(_flaechen(BODEN, *box)
+                         + list(osm.acker().cx[box[0]:box[2], box[1]:box[3]].geometry.buffer(-1.0)),
+                         transform, form),
     }
 
 
@@ -156,7 +162,7 @@ def main(argv: list[str]) -> None:
         kachel_schreiben(kachel)
     elif befehl == "alle":  # alle Kacheln aus config.TRAINING und config.TEST laden und rechnen
         for k in {**config.TRAINING, **config.TEST}:
-            if not (ZIEL / f"{k}.tif").exists():
+            if "neu" in argv[1:] or not (ZIEL / f"{k}.tif").exists():
                 kachel_schreiben(k)
     elif befehl == "vorschau":
         from entsiegelung import labelbilder
