@@ -11,7 +11,7 @@ Ablage results/report/, nicht im Repo; --abbildungen zeichnet sie neu, rund zwei
 results/tables und results/katalog. Nach dem Drucken meldet eine Prüfung jede Seite, deren Text in
 die Fußzeile läuft.
 
-    python -m entsiegelung.bericht "/mnt/c/Users/PC/Desktop/Projekte/Entsiegelung/Entsiegeln-und-pflanzen_Leipzig_Knorn_2026-11.pdf"
+    python -m entsiegelung.bericht "/mnt/c/Users/PC/Desktop/Projekte/Entsiegelung/Entsiegeln-und-pflanzen_Leipzig_2026-11.pdf"
 """
 
 import argparse
@@ -146,7 +146,7 @@ code { font: 500 7.6pt "Cascadia Mono", Consolas, monospace; background: var(--t
 # Schlüssel, Teil, Titel im Inhalt, worum es geht, Seiten
 KAPITEL = [
     ("versiegelung", "Wie Leipzig heute aussieht", "Wie viel versiegelt ist", "die ganze Stadt aus dem Luftbild", 1),
-    ("messung", "Wie Leipzig heute aussieht", "Wie gemessen wurde", "Modell, Prüfpunkte und warum andere mehr zählen", 1),
+    ("messung", "Wie Leipzig heute aussieht", "Wie gemessen wurde", "Bildauswertung, Prüfpunkte und warum andere mehr zählen", 1),
     ("ortsteile", "Wie Leipzig heute aussieht", "Ortsteile im Vergleich", "von fast grün bis fast ganz grau", 1),
     ("hitze", "Wie Leipzig heute aussieht", "Wo der Boden mittags glüht", "21 Sommertage aus dem Satelliten", 1),
     ("gruen", "Wie Leipzig heute aussieht", "Wer keinen Park in der Nähe hat", "Grünlücken nach dem Maßstab der WHO", 1),
@@ -352,7 +352,8 @@ def messung_seite(f: Fakten, bei: dict) -> str:
     zeilen = [[html.escape(r["quelle"]), f"{de(r['prozent'], 1)} %", html.escape(r["was_zaehlt"])]
               for _, r in f.abgleich.iterrows()]
     return _seite(f, "messung", f"""
-  <h1>Ein Modell liest den Boden aus dem Luftbild, an 9 von 10 Prüfpunkten richtig</h1>
+  <h1>Die Bodenkarte entsteht durch automatische Bildauswertung und liegt an {de(100 * g['modell'])} % der
+  Prüfpunkte richtig</h1>
   <p class="lead">Die Luftbilder Sachsens zeigen jeden Ort in Leipzig mit 20 cm Auflösung, in Farbe und
   im Infrarot. Ein neuronales Netz (U-Net) ordnet jedes Pixel einer von sieben Klassen zu. Ob es das gut
   macht, zeigen 400 Punkte, die von Hand auf dem Luftbild eingeordnet wurden.</p>
@@ -361,7 +362,7 @@ def messung_seite(f: Fakten, bei: dict) -> str:
              ("7", "Klassen: Gebäude, versiegelt, teilversiegelt, Rasen, Boden, Bäume, Wasser"),
              ("116", "Kacheln à 2 × 2 km, ganz Leipzig")])}
   <div class="cols">
-    <h3>Wie das Modell lernt</h3>
+    <h3>Wie die Auswertung lernt</h3>
     <p>Niemand hat Leipzig Pixel für Pixel ausgemalt. Das Modell lernt aus „schwachen“ Beispielen: Wo die
     Stadtgrundkarte eine Straße kennt und das Infrarot kein Grün zeigt, ist es versiegelt; wo sie eine
     Wiese kennt und das Infrarot Grün zeigt, ist es Rasen. Wo beide sich widersprechen, bleibt das
