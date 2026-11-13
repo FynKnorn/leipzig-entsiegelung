@@ -1,0 +1,1001 @@
+rang,ortsteil,flaeche,hitze_c,lat,lon
+1,Stötteritz,Höfe im Blockinneren,2.6,51.322577,12.417289
+2,Stötteritz,Höfe im Blockinneren,2.6,51.322208,12.416879
+3,Stötteritz,Höfe im Blockinneren,2.6,51.322844,12.41713
+4,Stötteritz,Höfe im Blockinneren,2.6,51.322119,12.416884
+5,Stötteritz,Höfe im Blockinneren,2.6,51.32258,12.417432
+6,Stötteritz,Höfe im Blockinneren,2.6,51.3225,12.417867
+7,Stötteritz,Höfe im Blockinneren,2.6,51.322215,12.417165
+8,Stötteritz,Höfe im Blockinneren,2.6,51.322667,12.417283
+9,Stötteritz,Höfe im Blockinneren,2.6,51.322856,12.417703
+10,Südvorstadt,Höfe im Blockinneren,1.8,51.323535,12.371444
+11,Südvorstadt,Höfe im Blockinneren,1.8,51.323539,12.371587
+12,Anger-Crottendorf,Höfe im Blockinneren,3.4,51.334292,12.410169
+13,Anger-Crottendorf,Höfe im Blockinneren,3.4,51.334356,12.409017
+14,Anger-Crottendorf,Höfe im Blockinneren,3.4,51.334103,12.409749
+15,Anger-Crottendorf,Höfe im Blockinneren,3.4,51.334199,12.410031
+16,Volkmarsdorf,Höfe im Blockinneren,1.2,51.346409,12.409055
+17,Volkmarsdorf,Höfe im Blockinneren,1.2,51.346393,12.408337
+18,Südvorstadt,Parkstreifen,2.8,51.323215,12.373185
+19,Reudnitz-Thonberg,Parkstreifen,2.3,51.332134,12.406127
+20,Reudnitz-Thonberg,Parkstreifen,2.3,51.332339,12.407264
+21,Reudnitz-Thonberg,Parkstreifen,2.3,51.332419,12.406829
+22,Reudnitz-Thonberg,Höfe im Blockinneren,2.3,51.331874,12.406572
+23,Reudnitz-Thonberg,Höfe im Blockinneren,2.3,51.331794,12.407008
+24,Volkmarsdorf,Parkstreifen,1.7,51.34425,12.409033
+25,Volkmarsdorf,Parkstreifen,1.7,51.344071,12.409043
+26,Volkmarsdorf,Parkstreifen,1.7,51.343981,12.409048
+27,Volkmarsdorf,Parkstreifen,1.7,51.34416,12.409038
+28,Volkmarsdorf,Parkstreifen,1.7,51.343978,12.408905
+29,Volkmarsdorf,Parkstreifen,1.7,51.343885,12.408766
+30,Anger-Crottendorf,Höfe im Blockinneren,2.7,51.335791,12.408792
+31,Anger-Crottendorf,Parkplätze,2.7,51.335707,12.409084
+32,Anger-Crottendorf,Parkplätze,2.7,51.33562,12.409233
+33,Anger-Crottendorf,Parkplätze,2.7,51.335617,12.409089
+34,Anger-Crottendorf,Parkplätze,2.7,51.33571,12.409227
+35,Schleußig,Parkplätze,3.2,51.323135,12.341753
+36,Schleußig,Parkplätze,3.2,51.323138,12.341897
+37,Schleußig,Parkplätze,3.2,51.323228,12.341891
+38,Schleußig,Parkplätze,3.2,51.323225,12.341748
+39,Gohlis-Mitte,Höfe im Blockinneren,2.6,51.366421,12.374735
+40,Gohlis-Mitte,Höfe im Blockinneren,2.6,51.366524,12.375304
+41,Südvorstadt,Höfe im Blockinneren,1.5,51.317969,12.371906
+42,Südvorstadt,Höfe im Blockinneren,1.5,51.317437,12.372223
+43,Volkmarsdorf,Höfe im Blockinneren,2.1,51.345481,12.411836
+44,Volkmarsdorf,Parkstreifen,2.1,51.345292,12.411415
+45,Volkmarsdorf,Höfe im Blockinneren,2.1,51.345674,12.412399
+46,Volkmarsdorf,Höfe im Blockinneren,2.1,51.345671,12.412256
+47,Gohlis-Mitte,Höfe im Blockinneren,2.7,51.367544,12.372659
+48,Gohlis-Mitte,Höfe im Blockinneren,2.7,51.367457,12.372808
+49,Gohlis-Mitte,Höfe im Blockinneren,2.7,51.36739,12.373817
+50,Gohlis-Mitte,Parkplätze,2.7,51.367637,12.372798
+51,Gohlis-Mitte,Höfe im Blockinneren,2.7,51.367454,12.372664
+52,Volkmarsdorf,Parkstreifen,2.4,51.344443,12.409596
+53,Volkmarsdorf,Parkstreifen,2.4,51.344439,12.409453
+54,Volkmarsdorf,Höfe im Blockinneren,1.9,51.34554,12.410396
+55,Anger-Crottendorf,Höfe im Blockinneren,2.7,51.33323,12.410947
+56,Anger-Crottendorf,Höfe im Blockinneren,2.7,51.333425,12.411654
+57,Anger-Crottendorf,Höfe im Blockinneren,2.7,51.33315,12.411382
+58,Anger-Crottendorf,Höfe im Blockinneren,2.7,51.333156,12.411669
+59,Anger-Crottendorf,Höfe im Blockinneren,2.7,51.33332,12.410942
+60,Anger-Crottendorf,Parkplätze,2.7,51.333506,12.411218
+61,Südvorstadt,Höfe im Blockinneren,1.3,51.319102,12.370262
+62,Südvorstadt,Höfe im Blockinneren,1.3,51.319015,12.370411
+63,Südvorstadt,Höfe im Blockinneren,1.3,51.318467,12.370011
+64,Südvorstadt,Höfe im Blockinneren,1.3,51.318374,12.369873
+65,Südvorstadt,Höfe im Blockinneren,1.3,51.318463,12.369868
+66,Südvorstadt,Höfe im Blockinneren,1.3,51.31847,12.370155
+67,Südvorstadt,Höfe im Blockinneren,1.3,51.319105,12.370406
+68,Altlindenau,Höfe im Blockinneren,3.2,51.339541,12.327593
+69,Altlindenau,Höfe im Blockinneren,3.2,51.339638,12.327874
+70,Altlindenau,Höfe im Blockinneren,3.2,51.339442,12.327168
+71,Altlindenau,Höfe im Blockinneren,3.2,51.339349,12.32703
+72,Altlindenau,Höfe im Blockinneren,3.2,51.339708,12.327009
+73,Zentrum-Süd,Parkstreifen,2.2,51.325236,12.375079
+74,Zentrum-Süd,Parkstreifen,2.2,51.325239,12.375222
+75,Zentrum-Süd,Parkstreifen,2.2,51.325172,12.376231
+76,Zentrum-Süd,Plätze,2.2,51.325512,12.37535
+77,Volkmarsdorf,Parkstreifen,1.9,51.345325,12.408829
+78,Lindenau,Höfe im Blockinneren,4.0,51.333323,12.33097
+79,Lindenau,Höfe im Blockinneren,4.0,51.333412,12.330964
+80,Lindenau,Höfe im Blockinneren,4.0,51.333499,12.330816
+81,Lindenau,Höfe im Blockinneren,4.0,51.333326,12.331113
+82,Altlindenau,Höfe im Blockinneren,3.8,51.339136,12.325606
+83,Altlindenau,Höfe im Blockinneren,3.8,51.339059,12.326185
+84,Altlindenau,Höfe im Blockinneren,3.8,51.33904,12.325324
+85,Altlindenau,Höfe im Blockinneren,3.8,51.33887,12.325765
+86,Anger-Crottendorf,Höfe im Blockinneren,3.5,51.334914,12.409847
+87,Anger-Crottendorf,Höfe im Blockinneren,3.5,51.334449,12.409155
+88,Anger-Crottendorf,Höfe im Blockinneren,3.5,51.334453,12.409298
+89,Anger-Crottendorf,Höfe im Blockinneren,2.7,51.334767,12.411291
+90,Anger-Crottendorf,Parkplätze,2.7,51.334677,12.411296
+91,Anger-Crottendorf,Parkplätze,2.7,51.334934,12.410707
+92,Anger-Crottendorf,Parkstreifen,2.7,51.33512,12.410984
+93,Anger-Crottendorf,Höfe im Blockinneren,2.7,51.334593,12.411588
+94,Anger-Crottendorf,Parkstreifen,2.7,51.33503,12.410989
+95,Anger-Crottendorf,Höfe im Blockinneren,2.7,51.33468,12.411439
+96,Anger-Crottendorf,Höfe im Blockinneren,2.7,51.334491,12.411019
+97,Reudnitz-Thonberg,Parkstreifen,2.4,51.334399,12.406861
+98,Reudnitz-Thonberg,Parkstreifen,2.4,51.334582,12.406994
+99,Reudnitz-Thonberg,Parkstreifen,2.4,51.335037,12.407255
+100,Reudnitz-Thonberg,Parkstreifen,2.2,51.332259,12.407699
+101,Reudnitz-Thonberg,Parkstreifen,2.2,51.332101,12.408713
+102,Südvorstadt,Höfe im Blockinneren,1.9,51.324428,12.379144
+103,Südvorstadt,Höfe im Blockinneren,1.9,51.324607,12.379134
+104,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.366033,12.373464
+105,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.366665,12.373572
+106,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.366122,12.373459
+107,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.366575,12.373577
+108,Paunsdorf,Parkstreifen,1.5,51.354789,12.459
+109,Paunsdorf,Parkstreifen,1.5,51.354606,12.458866
+110,Paunsdorf,Parkstreifen,1.5,51.354427,12.458876
+111,Paunsdorf,Parkstreifen,1.5,51.354972,12.459133
+112,Paunsdorf,Parkstreifen,1.5,51.35442,12.458589
+113,Paunsdorf,Parkstreifen,1.5,51.354879,12.458995
+114,Paunsdorf,Parkstreifen,1.5,51.354516,12.458871
+115,Paunsdorf,Parkstreifen,1.5,51.354786,12.458856
+116,Paunsdorf,Parkstreifen,1.5,51.354423,12.458733
+117,Paunsdorf,Parkstreifen,1.5,51.354603,12.458723
+118,Paunsdorf,Parkstreifen,1.5,51.354408,12.458015
+119,Paunsdorf,Parkstreifen,1.5,51.354513,12.458728
+120,Paunsdorf,Parkstreifen,1.5,51.354696,12.458861
+121,Paunsdorf,Parkstreifen,1.5,51.355058,12.458985
+122,Anger-Crottendorf,Höfe im Blockinneren,2.4,51.333384,12.409789
+123,Neustadt-Neuschönefeld,Parkplätze,2.3,51.344171,12.405447
+124,Neustadt-Neuschönefeld,Parkplätze,2.3,51.344174,12.405591
+125,Volkmarsdorf,Parkstreifen,2.3,51.34393,12.406753
+126,Volkmarsdorf,Parkplätze,2.3,51.343391,12.406784
+127,Anger-Crottendorf,Parkstreifen,1.9,51.333683,12.407045
+128,Reudnitz-Thonberg,Parkstreifen,1.9,51.334216,12.406727
+129,Reudnitz-Thonberg,Parkstreifen,1.9,51.334033,12.406594
+130,Anger-Crottendorf,Parkstreifen,1.9,51.3335,12.406911
+131,Reudnitz-Thonberg,Parkstreifen,1.9,51.333578,12.406333
+132,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.368634,12.373171
+133,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.368375,12.373617
+134,Gohlis-Mitte,Parkplätze,2.5,51.368086,12.372772
+135,Gohlis-Mitte,Parkplätze,2.5,51.367996,12.372777
+136,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.368468,12.373756
+137,Volkmarsdorf,Schulen und Kitas,2.1,51.343756,12.411071
+138,Volkmarsdorf,Schulen und Kitas,2.1,51.344291,12.410897
+139,Volkmarsdorf,Schulen und Kitas,2.1,51.344202,12.410903
+140,Volkmarsdorf,Parkstreifen,3.0,51.344501,12.408157
+141,Volkmarsdorf,Höfe im Blockinneren,3.0,51.344767,12.407998
+142,Volkmarsdorf,Höfe im Blockinneren,3.0,51.34477,12.408142
+143,Neustadt-Neuschönefeld,Parkplätze,3.4,51.34435,12.405437
+144,Neustadt-Neuschönefeld,Parkplätze,3.4,51.344354,12.40558
+145,Paunsdorf,Parkstreifen,1.5,51.354699,12.459005
+146,Paunsdorf,Parkstreifen,1.5,51.354969,12.45899
+147,Paunsdorf,Parkstreifen,1.5,51.355062,12.459128
+148,Gohlis-Mitte,Höfe im Blockinneren,2.1,51.369789,12.372531
+149,Gohlis-Mitte,Höfe im Blockinneren,2.1,51.370084,12.373663
+150,Neustadt-Neuschönefeld,Parkstreifen,2.6,51.340643,12.400477
+151,Neustadt-Neuschönefeld,Parkstreifen,2.6,51.340553,12.400482
+152,Schleußig,Höfe im Blockinneren,1.8,51.323182,12.339884
+153,Anger-Crottendorf,Schulen und Kitas,1.8,51.335937,12.411368
+154,Anger-Crottendorf,Höfe im Blockinneren,1.8,51.335373,12.410252
+155,Anger-Crottendorf,Schulen und Kitas,1.8,51.335761,12.411522
+156,Anger-Crottendorf,Schulen und Kitas,1.8,51.335941,12.411512
+157,Anger-Crottendorf,Schulen und Kitas,1.8,51.335934,12.411225
+158,Anger-Crottendorf,Schulen und Kitas,1.8,51.336027,12.411363
+159,Gohlis-Mitte,Parkstreifen,1.9,51.365118,12.372798
+160,Gohlis-Mitte,Parkstreifen,1.9,51.365571,12.372916
+161,Schönefeld-Abtnaundorf,Höfe im Blockinneren,1.5,51.35364,12.410658
+162,Schönefeld-Abtnaundorf,Plätze,1.5,51.354018,12.411498
+163,Südvorstadt,Parkstreifen,3.1,51.321976,12.374117
+164,Reudnitz-Thonberg,Parkstreifen,2.0,51.330841,12.408641
+165,Lindenau,Höfe im Blockinneren,3.7,51.334577,12.330753
+166,Lindenau,Höfe im Blockinneren,3.7,51.334946,12.331163
+167,Reudnitz-Thonberg,Parkplätze,3.7,51.332074,12.403403
+168,Reudnitz-Thonberg,Parkplätze,3.7,51.331897,12.403556
+169,Reudnitz-Thonberg,Parkplätze,3.7,51.331984,12.403408
+170,Reudnitz-Thonberg,Parkplätze,3.7,51.331894,12.403413
+171,Reudnitz-Thonberg,Parkstreifen,2.3,51.334547,12.405416
+172,Reudnitz-Thonberg,Parkstreifen,2.3,51.334534,12.404843
+173,Reudnitz-Thonberg,Parkstreifen,2.3,51.334373,12.405713
+174,Reudnitz-Thonberg,Höfe im Blockinneren,2.3,51.33463,12.405125
+175,Reudnitz-Thonberg,Höfe im Blockinneren,2.3,51.334896,12.404966
+176,Volkmarsdorf,Höfe im Blockinneren,3.5,51.345726,12.406652
+177,Lausen-Grünau,Parkstreifen,0.8,51.310148,12.269891
+178,Lausen-Grünau,Parkstreifen,0.8,51.310151,12.270034
+179,Anger-Crottendorf,Höfe im Blockinneren,1.9,51.333162,12.411956
+180,Anger-Crottendorf,Schulen und Kitas,1.9,51.333448,12.412657
+181,Anger-Crottendorf,Höfe im Blockinneren,3.2,51.334125,12.410753
+182,Anger-Crottendorf,Höfe im Blockinneren,3.2,51.334035,12.410758
+183,Anger-Crottendorf,Höfe im Blockinneren,3.2,51.334324,12.411603
+184,Anger-Crottendorf,Höfe im Blockinneren,3.2,51.334128,12.410896
+185,Anger-Crottendorf,Höfe im Blockinneren,3.2,51.334231,12.411465
+186,Anger-Crottendorf,Höfe im Blockinneren,3.2,51.334038,12.410901
+187,Anger-Crottendorf,Höfe im Blockinneren,3.2,51.334414,12.411598
+188,Anger-Crottendorf,Parkplätze,2.3,51.333699,12.407762
+189,Schleußig,Höfe im Blockinneren,3.9,51.325054,12.343078
+190,Zentrum-Süd,Parkstreifen,3.6,51.329801,12.37812
+191,Zentrum-Süd,Parkstreifen,3.6,51.330074,12.378248
+192,Zentrum-Süd,Höfe im Blockinneren,3.6,51.329609,12.377557
+193,Südvorstadt,Höfe im Blockinneren,1.1,51.324482,12.377562
+194,Südvorstadt,Parkplätze,1.1,51.323917,12.376446
+195,Südvorstadt,Parkplätze,1.1,51.323921,12.37659
+196,Südvorstadt,Parkplätze,1.1,51.323828,12.376451
+197,Reudnitz-Thonberg,Parkstreifen,2.5,51.329629,12.402679
+198,Reudnitz-Thonberg,Parkstreifen,2.5,51.328997,12.402572
+199,Reudnitz-Thonberg,Parkstreifen,2.5,51.329,12.402715
+200,Reudnitz-Thonberg,Parkstreifen,2.5,51.329626,12.402536
+201,Reudnitz-Thonberg,Parkstreifen,2.5,51.329639,12.40311
+202,Reudnitz-Thonberg,Parkstreifen,2.5,51.329623,12.402393
+203,Reudnitz-Thonberg,Parkstreifen,2.5,51.329003,12.402858
+204,Reudnitz-Thonberg,Parkstreifen,2.5,51.329635,12.402966
+205,Reudnitz-Thonberg,Parkstreifen,2.5,51.329632,12.402823
+206,Reudnitz-Thonberg,Parkstreifen,2.5,51.32944,12.402259
+207,Reudnitz-Thonberg,Parkstreifen,2.5,51.329642,12.403253
+208,Gohlis-Mitte,Höfe im Blockinneren,2.7,51.367431,12.37166
+209,Neustadt-Neuschönefeld,Parkstreifen,2.5,51.346872,12.405582
+210,Volkmarsdorf,Höfe im Blockinneren,2.5,51.346532,12.406463
+211,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.5,51.346513,12.405602
+212,Schleußig,Parkplätze,3.2,51.322968,12.342337
+213,Schleußig,Parkplätze,3.2,51.322971,12.34248
+214,Schleußig,Parkplätze,3.2,51.322975,12.342624
+215,Schleußig,Höfe im Blockinneren,3.2,51.322182,12.343387
+216,Schleußig,Höfe im Blockinneren,3.2,51.322978,12.342767
+217,Südvorstadt,Höfe im Blockinneren,2.5,51.321094,12.370866
+218,Südvorstadt,Höfe im Blockinneren,2.5,51.321097,12.371009
+219,Südvorstadt,Höfe im Blockinneren,2.5,51.321636,12.370978
+220,Südvorstadt,Höfe im Blockinneren,2.5,51.32119,12.371147
+221,Südvorstadt,Höfe im Blockinneren,2.5,51.321184,12.370861
+222,Südvorstadt,Höfe im Blockinneren,2.5,51.321553,12.37127
+223,Zentrum-Nordwest,Parkplätze,2.8,51.343969,12.360222
+224,Zentrum-Nordwest,Parkplätze,2.8,51.343972,12.360365
+225,Zentrum-Nordwest,Parkplätze,2.8,51.343976,12.360509
+226,Zentrum-Nordwest,Parkstreifen,2.8,51.34352,12.360248
+227,Zentrum-Nordwest,Parkplätze,2.8,51.343966,12.360078
+228,Zentrum-Nordwest,Parkstreifen,2.8,51.343421,12.359822
+229,Volkmarsdorf,Höfe im Blockinneren,1.5,51.346284,12.411503
+230,Volkmarsdorf,Höfe im Blockinneren,1.5,51.346206,12.412082
+231,Volkmarsdorf,Höfe im Blockinneren,1.5,51.346203,12.411939
+232,Volkmarsdorf,Höfe im Blockinneren,1.5,51.34628,12.41136
+233,Volkmarsdorf,Höfe im Blockinneren,1.5,51.346293,12.411934
+234,Volkmarsdorf,Höfe im Blockinneren,1.5,51.3462,12.411795
+235,Volkmarsdorf,Höfe im Blockinneren,1.5,51.34629,12.41179
+236,Reudnitz-Thonberg,Höfe im Blockinneren,2.9,51.332208,12.405405
+237,Reudnitz-Thonberg,Höfe im Blockinneren,2.9,51.332205,12.405262
+238,Reudnitz-Thonberg,Höfe im Blockinneren,2.9,51.332211,12.405548
+239,Volkmarsdorf,Parkstreifen,3.0,51.34529,12.407251
+240,Volkmarsdorf,Parkstreifen,3.0,51.345389,12.407676
+241,Volkmarsdorf,Parkstreifen,3.0,51.345482,12.407814
+242,Volkmarsdorf,Schulen und Kitas,2.6,51.344381,12.410892
+243,Volkmarsdorf,Höfe im Blockinneren,2.6,51.344904,12.410145
+244,Zentrum-Süd,Parkplätze,2.2,51.325611,12.371756
+245,Zentrum-Süd,Parkplätze,2.2,51.325521,12.371761
+246,Zentrum-Süd,Höfe im Blockinneren,2.2,51.326221,12.37086
+247,Zentrum-Süd,Höfe im Blockinneren,2.2,51.326224,12.371003
+248,Zentrum-Süd,Parkplätze,2.2,51.325701,12.371751
+249,Zentrum-Süd,Höfe im Blockinneren,2.2,51.325614,12.371899
+250,Zentrum-Süd,Höfe im Blockinneren,2.2,51.326227,12.371146
+251,Volkmarsdorf,Parkstreifen,1.9,51.342865,12.407388
+252,Volkmarsdorf,Parkstreifen,1.9,51.342868,12.407531
+253,Volkmarsdorf,Parkstreifen,1.9,51.342608,12.407977
+254,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.3,51.354878,12.409726
+255,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.3,51.354243,12.409474
+256,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.3,51.354785,12.409587
+257,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.5,51.354847,12.408291
+258,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.5,51.35485,12.408435
+259,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.5,51.354215,12.408183
+260,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.5,51.354937,12.408286
+261,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.5,51.35484,12.408004
+262,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.8,51.357049,12.414344
+263,Schönefeld-Abtnaundorf,Parkstreifen,2.8,51.3573,12.413468
+264,Schönefeld-Abtnaundorf,Parkstreifen,2.8,51.357117,12.413334
+265,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.8,51.357219,12.413903
+266,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.8,51.357139,12.414339
+267,Gohlis-Süd,Parkstreifen,3.6,51.362999,12.358552
+268,Gohlis-Süd,Parkstreifen,3.6,51.363005,12.358839
+269,Plagwitz,Plätze,2.0,51.330134,12.341061
+270,Plagwitz,Plätze,2.0,51.330048,12.34121
+271,Südvorstadt,Plätze,3.1,51.324569,12.373395
+272,Südvorstadt,Parkstreifen,3.1,51.324273,12.372263
+273,Südvorstadt,Plätze,3.1,51.324296,12.373267
+274,Südvorstadt,Parkstreifen,3.1,51.32436,12.372115
+275,Südvorstadt,Höfe im Blockinneren,3.1,51.323821,12.372145
+276,Schleußig,Höfe im Blockinneren,2.5,51.321582,12.340695
+277,Schleußig,Höfe im Blockinneren,2.5,51.321492,12.3407
+278,Reudnitz-Thonberg,Parkplätze,2.8,51.336109,12.406908
+279,Reudnitz-Thonberg,Parkplätze,2.8,51.336112,12.407051
+280,Reudnitz-Thonberg,Parkplätze,2.8,51.336115,12.407194
+281,Zentrum-West,Höfe im Blockinneren,3.8,51.342254,12.36391
+282,Schleußig,Höfe im Blockinneren,1.4,51.323901,12.339843
+283,Lößnig,Parkplätze,1.1,51.301751,12.398802
+284,Lößnig,Parkplätze,1.1,51.301748,12.398659
+285,Lößnig,Parkplätze,1.1,51.301745,12.398515
+286,Lößnig,Parkplätze,1.1,51.301739,12.398229
+287,Lößnig,Parkplätze,1.1,51.301736,12.398086
+288,Lößnig,Parkplätze,1.1,51.301755,12.398945
+289,Lößnig,Parkplätze,1.1,51.301729,12.397799
+290,Lößnig,Parkplätze,1.1,51.301732,12.397942
+291,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.3,51.35271,12.409274
+292,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.3,51.352896,12.40955
+293,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.3,51.352893,12.409407
+294,Reudnitz-Thonberg,Parkstreifen,2.6,51.336667,12.407738
+295,Reudnitz-Thonberg,Höfe im Blockinneren,2.6,51.336853,12.408014
+296,Reudnitz-Thonberg,Parkstreifen,2.6,51.33667,12.407881
+297,Reudnitz-Thonberg,Parkplätze,2.6,51.336211,12.407476
+298,Reudnitz-Thonberg,Parkplätze,2.6,51.336301,12.407471
+299,Reudnitz-Thonberg,Höfe im Blockinneren,2.6,51.33693,12.407436
+300,Gohlis-Mitte,Parkplätze,2.1,51.367807,12.372357
+301,Schönefeld-Abtnaundorf,Höfe im Blockinneren,1.4,51.354474,12.41176
+302,Schönefeld-Abtnaundorf,Höfe im Blockinneren,1.4,51.354724,12.410884
+303,Südvorstadt,Höfe im Blockinneren,2.1,51.316981,12.371962
+304,Gohlis-Mitte,Höfe im Blockinneren,2.7,51.365795,12.374914
+305,Volkmarsdorf,Höfe im Blockinneren,2.9,51.339759,12.409286
+306,Anger-Crottendorf,Höfe im Blockinneren,2.9,51.339024,12.40861
+307,Plagwitz,Parkstreifen,3.0,51.325668,12.338448
+308,Altlindenau,Höfe im Blockinneren,2.0,51.342587,12.323107
+309,Altlindenau,Höfe im Blockinneren,2.0,51.34259,12.323251
+310,Altlindenau,Höfe im Blockinneren,2.0,51.342497,12.323113
+311,Altlindenau,Höfe im Blockinneren,2.0,51.342593,12.323394
+312,Altlindenau,Höfe im Blockinneren,2.0,51.34267,12.322815
+313,Altlindenau,Höfe im Blockinneren,2.0,51.343199,12.322354
+314,Schleußig,Höfe im Blockinneren,3.3,51.323927,12.34099
+315,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.5,51.35647,12.408487
+316,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.5,51.356656,12.408764
+317,Stötteritz,Parkplätze,2.6,51.32123,12.417364
+318,Stötteritz,Höfe im Blockinneren,2.6,51.321496,12.417206
+319,Stötteritz,Parkplätze,2.6,51.321425,12.418071
+320,Stötteritz,Parkplätze,2.6,51.321422,12.417928
+321,Stötteritz,Höfe im Blockinneren,2.6,51.321236,12.417651
+322,Stötteritz,Höfe im Blockinneren,2.6,51.321239,12.417794
+323,Stötteritz,Höfe im Blockinneren,2.6,51.321335,12.418076
+324,Stötteritz,Höfe im Blockinneren,2.6,51.321332,12.417933
+325,Stötteritz,Höfe im Blockinneren,2.6,51.321242,12.417938
+326,Stötteritz,Höfe im Blockinneren,2.6,51.321246,12.418081
+327,Stötteritz,Höfe im Blockinneren,2.6,51.32158,12.416914
+328,Stötteritz,Höfe im Blockinneren,2.6,51.321329,12.417789
+329,Stötteritz,Höfe im Blockinneren,2.6,51.321493,12.417062
+330,Stötteritz,Höfe im Blockinneren,2.6,51.321583,12.417057
+331,Zentrum-Süd,Höfe im Blockinneren,3.6,51.325935,12.374178
+332,Zentrum-Süd,Höfe im Blockinneren,3.6,51.326125,12.374598
+333,Zentrum-Süd,Höfe im Blockinneren,3.6,51.326035,12.374603
+334,Altlindenau,Höfe im Blockinneren,2.0,51.342264,12.324706
+335,Altlindenau,Höfe im Blockinneren,2.0,51.34236,12.324987
+336,Altlindenau,Höfe im Blockinneren,2.0,51.342061,12.323712
+337,Altlindenau,Höfe im Blockinneren,2.0,51.342357,12.324844
+338,Altlindenau,Höfe im Blockinneren,2.0,51.341978,12.324004
+339,Altlindenau,Höfe im Blockinneren,2.0,51.341538,12.324461
+340,Altlindenau,Höfe im Blockinneren,2.0,51.341821,12.325019
+341,Schleußig,Höfe im Blockinneren,2.7,51.322669,12.341062
+342,Grünau-Mitte,Parkplätze,1.3,51.323482,12.2902
+343,Volkmarsdorf,Parkstreifen,1.4,51.34263,12.408981
+344,Volkmarsdorf,Parkstreifen,1.4,51.3428,12.40854
+345,Reudnitz-Thonberg,Höfe im Blockinneren,3.3,51.330845,12.404764
+346,Reudnitz-Thonberg,Parkplätze,3.3,51.330771,12.405486
+347,Reudnitz-Thonberg,Höfe im Blockinneren,3.3,51.330755,12.404769
+348,Reudnitz-Thonberg,Parkplätze,3.3,51.330774,12.40563
+349,Reudnitz-Thonberg,Höfe im Blockinneren,3.3,51.331387,12.404877
+350,Reudnitz-Thonberg,Höfe im Blockinneren,3.3,51.330848,12.404908
+351,Gohlis-Mitte,Höfe im Blockinneren,2.1,51.367091,12.376564
+352,Gohlis-Mitte,Höfe im Blockinneren,2.1,51.367095,12.376708
+353,Gohlis-Mitte,Höfe im Blockinneren,2.1,51.367358,12.376406
+354,Leutzsch,Höfe im Blockinneren,2.6,51.344706,12.321404
+355,Leutzsch,Höfe im Blockinneren,2.6,51.344613,12.321266
+356,Leutzsch,Höfe im Blockinneren,2.6,51.344783,12.320825
+357,Anger-Crottendorf,Höfe im Blockinneren,2.3,51.3347,12.408279
+358,Südvorstadt,Parkplätze,2.3,51.321579,12.376436
+359,Südvorstadt,Parkplätze,2.3,51.321848,12.376421
+360,Südvorstadt,Parkplätze,2.3,51.321758,12.376426
+361,Südvorstadt,Parkplätze,2.3,51.321489,12.376441
+362,Südvorstadt,Höfe im Blockinneren,1.6,51.315971,12.375034
+363,Südvorstadt,Höfe im Blockinneren,1.6,51.316337,12.3753
+364,Zentrum-Süd,Höfe im Blockinneren,2.2,51.325894,12.376333
+365,Zentrum-Süd,Höfe im Blockinneren,2.2,51.325897,12.376477
+366,Zentrum-Süd,Parkplätze,3.4,51.325906,12.372887
+367,Zentrum-Süd,Parkplätze,3.4,51.325816,12.372893
+368,Zentrum-Süd,Parkplätze,3.4,51.326343,12.372288
+369,Zentrum-Süd,Parkplätze,3.4,51.326339,12.372145
+370,Zentrum-Süd,Höfe im Blockinneren,3.4,51.326272,12.373154
+371,Zentrum-Süd,Parkplätze,3.4,51.325733,12.373184
+372,Zentrum-Süd,Parkplätze,3.4,51.326336,12.372001
+373,Zentrum-Süd,Parkplätze,3.4,51.326073,12.372304
+374,Zentrum-Süd,Parkplätze,3.4,51.325813,12.372749
+375,Zentrum-Süd,Parkplätze,3.4,51.325823,12.373179
+376,Zentrum-Süd,Höfe im Blockinneren,3.4,51.325637,12.372903
+377,Reudnitz-Thonberg,Parkplätze,3.0,51.336118,12.407338
+378,Reudnitz-Thonberg,Parkstreifen,3.0,51.335403,12.407522
+379,Reudnitz-Thonberg,Parkplätze,3.0,51.336031,12.407486
+380,Reudnitz-Thonberg,Höfe im Blockinneren,3.0,51.336028,12.407343
+381,Reudnitz-Thonberg,Höfe im Blockinneren,3.0,51.336124,12.407625
+382,Südvorstadt,Höfe im Blockinneren,1.8,51.317902,12.372914
+383,Anger-Crottendorf,Höfe im Blockinneren,1.2,51.333884,12.412058
+384,Paunsdorf,Parkstreifen,1.3,51.354399,12.457585
+385,Paunsdorf,Parkstreifen,1.3,51.354742,12.456848
+386,Zentrum-West,Höfe im Blockinneren,3.8,51.340672,12.365581
+387,Zentrum-West,Höfe im Blockinneren,3.8,51.340675,12.365724
+388,Altlindenau,Höfe im Blockinneren,2.6,51.340756,12.325655
+389,Gohlis-Mitte,Höfe im Blockinneren,1.9,51.368243,12.37578
+390,Plagwitz,Parkstreifen,2.8,51.329708,12.342091
+391,Plagwitz,Höfe im Blockinneren,2.8,51.329715,12.342377
+392,Schleußig,Höfe im Blockinneren,4.4,51.324069,12.343278
+393,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.6,51.354153,12.409479
+394,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.6,51.353364,12.410386
+395,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.6,51.353454,12.410381
+396,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.6,51.353544,12.410376
+397,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.6,51.353637,12.410514
+398,Altlindenau,Parkplätze,4.0,51.336051,12.32837
+399,Altlindenau,Parkplätze,4.0,51.336141,12.328365
+400,Altlindenau,Parkplätze,4.0,51.336144,12.328508
+401,Altlindenau,Höfe im Blockinneren,4.0,51.335699,12.328678
+402,Altlindenau,Höfe im Blockinneren,4.0,51.336055,12.328514
+403,Altlindenau,Höfe im Blockinneren,4.0,51.336151,12.328795
+404,Lindenau,Parkstreifen,4.0,51.335336,12.328555
+405,Altlindenau,Höfe im Blockinneren,4.0,51.335798,12.329103
+406,Gohlis-Mitte,Höfe im Blockinneren,2.3,51.368721,12.373023
+407,Plagwitz,Plätze,2.5,51.331098,12.343877
+408,Plagwitz,Plätze,2.5,51.331104,12.344163
+409,Plagwitz,Plätze,2.5,51.331014,12.344169
+410,Altlindenau,Höfe im Blockinneren,2.8,51.340629,12.32796
+411,Altlindenau,Höfe im Blockinneren,2.8,51.339901,12.327572
+412,Altlindenau,Höfe im Blockinneren,2.8,51.340533,12.327679
+413,Schleußig,Höfe im Blockinneren,3.0,51.321284,12.343439
+414,Schleußig,Höfe im Blockinneren,3.0,51.321974,12.342107
+415,Schleußig,Höfe im Blockinneren,3.0,51.321977,12.342251
+416,Neustadt-Neuschönefeld,Parkstreifen,4.1,51.347482,12.400664
+417,Neustadt-Neuschönefeld,Parkstreifen,4.1,51.347393,12.400669
+418,Neustadt-Neuschönefeld,Höfe im Blockinneren,4.1,51.347563,12.400229
+419,Südvorstadt,Höfe im Blockinneren,1.3,51.32495,12.370358
+420,Schönefeld-Abtnaundorf,Höfe im Blockinneren,1.8,51.355421,12.409839
+421,Lindenau,Höfe im Blockinneren,3.0,51.333651,12.333535
+422,Neustadt-Neuschönefeld,Parkstreifen,2.1,51.340463,12.400487
+423,Neustadt-Neuschönefeld,Parkstreifen,2.1,51.340373,12.400492
+424,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.0,51.347325,12.401678
+425,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.0,51.347402,12.4011
+426,Neustadt-Neuschönefeld,Parkstreifen,3.0,51.347065,12.402124
+427,Neustadt-Neuschönefeld,Parkstreifen,3.0,51.347145,12.401689
+428,Neustadt-Neuschönefeld,Parkstreifen,3.0,51.347688,12.401802
+429,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.0,51.347405,12.401243
+430,Lößnig,Parkplätze,0.3,51.301783,12.400235
+431,Lößnig,Parkstreifen,0.3,51.301145,12.399841
+432,Altlindenau,Höfe im Blockinneren,3.2,51.339007,12.32389
+433,Altlindenau,Höfe im Blockinneren,3.2,51.339197,12.32431
+434,Altlindenau,Höfe im Blockinneren,3.2,51.339293,12.324592
+435,Altlindenau,Höfe im Blockinneren,3.2,51.339646,12.324284
+436,Schleußig,Höfe im Blockinneren,2.2,51.321108,12.343593
+437,Schleußig,Höfe im Blockinneren,2.2,51.320755,12.3439
+438,Schleußig,Höfe im Blockinneren,2.2,51.320492,12.344203
+439,Connewitz,Höfe im Blockinneren,2.7,51.305834,12.376187
+440,Connewitz,Höfe im Blockinneren,2.7,51.30602,12.376463
+441,Connewitz,Höfe im Blockinneren,2.7,51.30583,12.376043
+442,Zentrum-West,Höfe im Blockinneren,4.4,51.342517,12.363608
+443,Zentrum-West,Höfe im Blockinneren,4.4,51.342606,12.363603
+444,Zentrum-West,Höfe im Blockinneren,4.4,51.34252,12.363752
+445,Südvorstadt,Höfe im Blockinneren,1.3,51.323647,12.368423
+446,Südvorstadt,Höfe im Blockinneren,1.3,51.323651,12.368566
+447,Südvorstadt,Parkstreifen,1.3,51.32409,12.368111
+448,Südvorstadt,Höfe im Blockinneren,1.3,51.324286,12.368817
+449,Zentrum-West,Höfe im Blockinneren,3.9,51.340816,12.363993
+450,Zentrum-West,Höfe im Blockinneren,3.9,51.34082,12.364136
+451,Zentrum-West,Höfe im Blockinneren,3.9,51.34064,12.364147
+452,Schleußig,Höfe im Blockinneren,0.5,51.321126,12.340434
+453,Gohlis-Süd,Parkstreifen,3.9,51.362602,12.360874
+454,Gohlis-Süd,Parkstreifen,3.9,51.362768,12.36029
+455,Gohlis-Süd,Brachen,3.9,51.36214,12.360326
+456,Stötteritz,Parkplätze,1.6,51.321428,12.418214
+457,Stötteritz,Plätze,1.6,51.32163,12.419208
+458,Stötteritz,Höfe im Blockinneren,1.6,51.321252,12.418368
+459,Stötteritz,Höfe im Blockinneren,1.6,51.321339,12.418219
+460,Stötteritz,Höfe im Blockinneren,1.6,51.321249,12.418224
+461,Stötteritz,Plätze,1.6,51.321633,12.419351
+462,Eutritzsch,Höfe im Blockinneren,4.0,51.36285,12.388013
+463,Eutritzsch,Höfe im Blockinneren,4.0,51.362847,12.38787
+464,Eutritzsch,Höfe im Blockinneren,4.0,51.362854,12.388156
+465,Eutritzsch,Höfe im Blockinneren,4.0,51.362748,12.387444
+466,Eutritzsch,Höfe im Blockinneren,4.0,51.362841,12.387583
+467,Südvorstadt,Höfe im Blockinneren,1.4,51.316436,12.375725
+468,Südvorstadt,Höfe im Blockinneren,1.4,51.316343,12.375587
+469,Südvorstadt,Höfe im Blockinneren,1.4,51.31643,12.375438
+470,Südvorstadt,Höfe im Blockinneren,1.4,51.316433,12.375582
+471,Südvorstadt,Höfe im Blockinneren,1.4,51.31634,12.375444
+472,Südvorstadt,Höfe im Blockinneren,1.4,51.31599,12.375894
+473,Schönefeld-Abtnaundorf,Schulen und Kitas,1.1,51.355558,12.411986
+474,Schönefeld-Abtnaundorf,Schulen und Kitas,1.1,51.355468,12.411991
+475,Schönefeld-Abtnaundorf,Schulen und Kitas,1.1,51.355561,12.412129
+476,Schönefeld-Abtnaundorf,Schulen und Kitas,1.1,51.355827,12.411971
+477,Südvorstadt,Höfe im Blockinneren,0.7,51.316966,12.379283
+478,Südvorstadt,Höfe im Blockinneren,0.7,51.316873,12.379145
+479,Schleußig,Schulen und Kitas,2.7,51.319783,12.344674
+480,Schleußig,Höfe im Blockinneren,2.7,51.320316,12.344356
+481,Schleußig,Höfe im Blockinneren,2.7,51.320229,12.344505
+482,Schleußig,Schulen und Kitas,2.7,51.319787,12.344818
+483,Schleußig,Schulen und Kitas,2.7,51.319873,12.344669
+484,Schleußig,Schulen und Kitas,2.7,51.31952,12.344976
+485,Schleußig,Schulen und Kitas,2.7,51.319876,12.344812
+486,Volkmarsdorf,Parkstreifen,2.0,51.340884,12.411377
+487,Volkmarsdorf,Parkstreifen,2.0,51.341167,12.411935
+488,Volkmarsdorf,Parkstreifen,2.0,51.341449,12.412494
+489,Volkmarsdorf,Parkstreifen,2.0,51.341539,12.412489
+490,Schleußig,Parkstreifen,0.4,51.327088,12.345544
+491,Reudnitz-Thonberg,Parkstreifen,3.7,51.331368,12.404017
+492,Reudnitz-Thonberg,Höfe im Blockinneren,3.7,51.330931,12.404616
+493,Reudnitz-Thonberg,Parkstreifen,3.7,51.331457,12.404012
+494,Reudnitz-Thonberg,Höfe im Blockinneren,3.7,51.331021,12.404611
+495,Reudnitz-Thonberg,Parkstreifen,3.7,51.331547,12.404007
+496,Reudnitz-Thonberg,Parkstreifen,3.7,51.331111,12.404606
+497,Südvorstadt,Parkstreifen,2.3,51.321977,12.378136
+498,Südvorstadt,Parkstreifen,2.3,51.32198,12.378279
+499,Südvorstadt,Höfe im Blockinneren,2.3,51.321813,12.378863
+500,Südvorstadt,Parkstreifen,2.3,51.321973,12.377993
+501,Südvorstadt,Höfe im Blockinneren,2.3,51.321184,12.378899
+502,Schleußig,Höfe im Blockinneren,1.4,51.32255,12.339777
+503,Schleußig,Höfe im Blockinneren,1.4,51.322919,12.340187
+504,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.1,51.355482,12.408543
+505,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.1,51.355841,12.408522
+506,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.1,51.355123,12.408563
+507,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.1,51.355302,12.408553
+508,Schönefeld-Abtnaundorf,Höfe im Blockinneren,3.0,51.353316,12.408234
+509,Schönefeld-Abtnaundorf,Höfe im Blockinneren,3.0,51.353493,12.40808
+510,Schönefeld-Abtnaundorf,Höfe im Blockinneren,3.0,51.353403,12.408085
+511,Reudnitz-Thonberg,Parkstreifen,3.1,51.336359,12.406032
+512,Reudnitz-Thonberg,Parkstreifen,3.1,51.336741,12.407016
+513,Reudnitz-Thonberg,Parkstreifen,3.1,51.336901,12.406145
+514,Reudnitz-Thonberg,Parkstreifen,3.1,51.336449,12.406027
+515,Reudnitz-Thonberg,Parkstreifen,3.1,51.336744,12.407159
+516,Reudnitz-Thonberg,Parkstreifen,2.2,51.338295,12.396015
+517,Reudnitz-Thonberg,Parkstreifen,2.2,51.338228,12.397024
+518,Reudnitz-Thonberg,Parkstreifen,2.2,51.338205,12.39602
+519,Reudnitz-Thonberg,Parkstreifen,2.2,51.337775,12.396906
+520,Reudnitz-Thonberg,Höfe im Blockinneren,2.2,51.338221,12.396737
+521,Reudnitz-Thonberg,Parkstreifen,2.2,51.338138,12.397029
+522,Südvorstadt,Höfe im Blockinneren,1.7,51.320006,12.370498
+523,Connewitz,Parkstreifen,0.4,51.314842,12.376821
+524,Südvorstadt,Höfe im Blockinneren,2.2,51.322711,12.370773
+525,Südvorstadt,Höfe im Blockinneren,2.2,51.322454,12.371362
+526,Eutritzsch,Höfe im Blockinneren,2.2,51.362167,12.38561
+527,Eutritzsch,Höfe im Blockinneren,2.2,51.362507,12.384728
+528,Eutritzsch,Höfe im Blockinneren,2.2,51.362504,12.384585
+529,Connewitz,Höfe im Blockinneren,3.3,51.30814,12.378782
+530,Connewitz,Höfe im Blockinneren,3.3,51.308336,12.379488
+531,Schönefeld-Abtnaundorf,Parkstreifen,1.6,51.357011,12.412622
+532,Südvorstadt,Parkplätze,2.1,51.323812,12.375735
+533,Südvorstadt,Höfe im Blockinneren,2.1,51.324514,12.374977
+534,Südvorstadt,Parkplätze,2.1,51.323901,12.375729
+535,Südvorstadt,Höfe im Blockinneren,2.1,51.324524,12.375407
+536,Südvorstadt,Parkplätze,2.1,51.323818,12.376021
+537,Südvorstadt,Parkplätze,2.1,51.323908,12.376016
+538,Südvorstadt,Parkplätze,2.1,51.323914,12.376303
+539,Südvorstadt,Parkplätze,2.1,51.323824,12.376308
+540,Neustadt-Neuschönefeld,Parkstreifen,3.4,51.346649,12.399562
+541,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.4,51.346228,12.400879
+542,Stötteritz,Höfe im Blockinneren,1.9,51.32045,12.4187
+543,Stötteritz,Höfe im Blockinneren,1.9,51.320713,12.418398
+544,Reudnitz-Thonberg,Höfe im Blockinneren,0.1,51.331063,12.414658
+545,Reudnitz-Thonberg,Parkstreifen,1.8,51.332021,12.409148
+546,Reudnitz-Thonberg,Parkstreifen,1.8,51.331944,12.409727
+547,Reudnitz-Thonberg,Parkplätze,1.8,51.332383,12.409272
+548,Reudnitz-Thonberg,Parkstreifen,1.8,51.331867,12.410306
+549,Stötteritz,Parkstreifen,3.1,51.321573,12.416627
+550,Stötteritz,Höfe im Blockinneren,3.1,51.321294,12.416212
+551,Stötteritz,Höfe im Blockinneren,3.1,51.321461,12.415629
+552,Stötteritz,Höfe im Blockinneren,3.1,51.321384,12.416207
+553,Zentrum-Süd,Parkstreifen,3.7,51.325303,12.37407
+554,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.367419,12.375109
+555,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.367415,12.374965
+556,Eutritzsch,Höfe im Blockinneren,3.4,51.362305,12.387757
+557,Altlindenau,Höfe im Blockinneren,4.1,51.336425,12.325046
+558,Altlindenau,Höfe im Blockinneren,4.1,51.336159,12.325205
+559,Altlindenau,Höfe im Blockinneren,4.1,51.336133,12.324058
+560,Schönefeld-Abtnaundorf,Höfe im Blockinneren,1.6,51.355952,12.413544
+561,Schönefeld-Abtnaundorf,Höfe im Blockinneren,1.6,51.355949,12.4134
+562,Schönefeld-Abtnaundorf,Höfe im Blockinneren,1.6,51.355959,12.413831
+563,Schönefeld-Abtnaundorf,Höfe im Blockinneren,1.6,51.355962,12.413974
+564,Schönefeld-Abtnaundorf,Höfe im Blockinneren,1.6,51.355955,12.413687
+565,Möckern,Parkstreifen,2.5,51.367988,12.348495
+566,Möckern,Parkstreifen,2.5,51.367536,12.348377
+567,Möckern,Parkstreifen,2.5,51.367828,12.349366
+568,Möckern,Parkstreifen,2.5,51.367626,12.348372
+569,Zentrum-Südost,Parkplätze,0.9,51.324446,12.392063
+570,Paunsdorf,Parkstreifen,1.2,51.354315,12.457877
+571,Paunsdorf,Parkstreifen,1.2,51.353578,12.457056
+572,Paunsdorf,Parkstreifen,1.2,51.353658,12.456621
+573,Paunsdorf,Parkstreifen,1.2,51.353574,12.456913
+574,Paunsdorf,Parkstreifen,1.2,51.354287,12.456586
+575,Paunsdorf,Parkstreifen,1.2,51.353667,12.457051
+576,Gohlis-Mitte,Parkstreifen,0.8,51.36796,12.367175
+577,Reudnitz-Thonberg,Plätze,2.3,51.333539,12.404612
+578,Reudnitz-Thonberg,Parkstreifen,2.3,51.333908,12.405022
+579,Reudnitz-Thonberg,Höfe im Blockinneren,2.3,51.333837,12.405887
+580,Reudnitz-Thonberg,Höfe im Blockinneren,2.3,51.333924,12.405739
+581,Reudnitz-Thonberg,Höfe im Blockinneren,2.3,51.333834,12.405744
+582,Südvorstadt,Höfe im Blockinneren,1.0,51.323866,12.370133
+583,Südvorstadt,Höfe im Blockinneren,1.0,51.324055,12.370553
+584,Südvorstadt,Höfe im Blockinneren,1.0,51.323683,12.37
+585,Zentrum-Südost,Höfe im Blockinneren,3.9,51.334501,12.387185
+586,Zentrum-Südost,Höfe im Blockinneren,3.9,51.334411,12.38719
+587,Zentrum-Südost,Parkstreifen,3.9,51.334299,12.386191
+588,Zentrum-Südost,Parkstreifen,3.9,51.334219,12.386626
+589,Zentrum-Südost,Parkstreifen,3.9,51.334215,12.386483
+590,Zentrum-Südost,Höfe im Blockinneren,3.9,51.334494,12.386898
+591,Zentrum-Südost,Höfe im Blockinneren,3.9,51.334584,12.386893
+592,Schönefeld-Abtnaundorf,Parkstreifen,1.9,51.356928,12.412914
+593,Schönefeld-Abtnaundorf,Parkstreifen,1.9,51.356571,12.413078
+594,Schönefeld-Abtnaundorf,Parkstreifen,1.9,51.356389,12.412944
+595,Schönefeld-Abtnaundorf,Höfe im Blockinneren,1.9,51.356103,12.412242
+596,Schönefeld-Abtnaundorf,Schulen und Kitas,1.9,51.356196,12.412381
+597,Schönefeld-Abtnaundorf,Schulen und Kitas,1.9,51.356652,12.412642
+598,Schönefeld-Abtnaundorf,Schulen und Kitas,1.9,51.35628,12.412089
+599,Schönefeld-Abtnaundorf,Schulen und Kitas,1.9,51.356199,12.412524
+600,Schönefeld-Abtnaundorf,Schulen und Kitas,1.9,51.356203,12.412668
+601,Schönefeld-Abtnaundorf,Schulen und Kitas,1.9,51.356649,12.412499
+602,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.3,51.356254,12.410941
+603,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.3,51.356264,12.411371
+604,Volkmarsdorf,Schulen und Kitas,2.7,51.344689,12.412598
+605,Volkmarsdorf,Höfe im Blockinneren,2.7,51.344702,12.413172
+606,Volkmarsdorf,Höfe im Blockinneren,2.7,51.344698,12.413029
+607,Volkmarsdorf,Schulen und Kitas,2.7,51.344423,12.412757
+608,Volkmarsdorf,Parkstreifen,2.7,51.345167,12.413864
+609,Altlindenau,Höfe im Blockinneren,3.2,51.336105,12.334685
+610,Lindenau,Höfe im Blockinneren,3.2,51.335557,12.334286
+611,Lindenau,Parkstreifen,3.2,51.335829,12.334414
+612,Altlindenau,Höfe im Blockinneren,3.2,51.336109,12.334828
+613,Altlindenau,Parkstreifen,3.2,51.335839,12.334844
+614,Altlindenau,Parkstreifen,3.2,51.335922,12.334552
+615,Lindenau,Höfe im Blockinneren,3.2,51.335553,12.334143
+616,Südvorstadt,Höfe im Blockinneren,1.8,51.325075,12.37193
+617,Schleußig,Höfe im Blockinneren,3.6,51.32488,12.343375
+618,Gohlis-Mitte,Parkplätze,2.5,51.370004,12.374099
+619,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.369667,12.375124
+620,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.1,51.356595,12.41006
+621,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.1,51.356598,12.410203
+622,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.1,51.356508,12.410208
+623,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.369754,12.374975
+624,Volkmarsdorf,Parkstreifen,1.4,51.342745,12.410123
+625,Volkmarsdorf,Parkstreifen,1.4,51.342749,12.410266
+626,Gohlis-Mitte,Höfe im Blockinneren,2.5,51.369908,12.373817
+627,Anger-Crottendorf,Parkstreifen,1.4,51.333411,12.406916
+628,Altlindenau,Höfe im Blockinneren,2.1,51.341664,12.326033
+629,Altlindenau,Höfe im Blockinneren,2.1,51.341571,12.325895
+630,Altlindenau,Höfe im Blockinneren,2.1,51.341921,12.325444
+631,Altlindenau,Höfe im Blockinneren,2.1,51.341851,12.32631
+632,Altlindenau,Höfe im Blockinneren,2.1,51.341834,12.325592
+633,Südvorstadt,Parkstreifen,3.0,51.321887,12.374122
+634,Südvorstadt,Höfe im Blockinneren,2.1,51.317867,12.375356
+635,Südvorstadt,Höfe im Blockinneren,2.1,51.318236,12.375766
+636,Südvorstadt,Höfe im Blockinneren,2.1,51.31796,12.375495
+637,Südvorstadt,Höfe im Blockinneren,2.1,51.317957,12.375351
+638,Südvorstadt,Höfe im Blockinneren,2.1,51.31787,12.3755
+639,Paunsdorf,Parkstreifen,1.1,51.354842,12.461439
+640,Paunsdorf,Parkstreifen,1.1,51.355217,12.462136
+641,Paunsdorf,Parkstreifen,1.1,51.354944,12.462008
+642,Paunsdorf,Parkstreifen,1.1,51.355012,12.460998
+643,Paunsdorf,Parkstreifen,1.1,51.355127,12.462141
+644,Paunsdorf,Parkstreifen,1.1,51.355307,12.462131
+645,Paunsdorf,Parkstreifen,1.1,51.354932,12.461434
+646,Paunsdorf,Parkstreifen,1.1,51.354854,12.462013
+647,Altlindenau,Parkplätze,3.3,51.337635,12.326842
+648,Altlindenau,Brachen,3.3,51.337905,12.326826
+649,Altlindenau,Höfe im Blockinneren,3.3,51.337934,12.328117
+650,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.7,51.346051,12.405054
+651,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.5,51.338582,12.404901
+652,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.5,51.338416,12.405485
+653,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.5,51.338666,12.404609
+654,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.5,51.338576,12.404614
+655,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.5,51.338663,12.404466
+656,Neustadt-Neuschönefeld,Parkplätze,3.5,51.338586,12.405045
+657,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.5,51.338499,12.405193
+658,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.5,51.338496,12.40505
+659,Neustadt-Neuschönefeld,Parkstreifen,3.5,51.338778,12.405608
+660,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.5,51.338589,12.405188
+661,Zentrum-Nordwest,Plätze,3.7,51.342246,12.359603
+662,Altlindenau,Brachen,3.9,51.337988,12.326534
+663,Altlindenau,Brachen,3.9,51.338071,12.326242
+664,Plagwitz,Höfe im Blockinneren,1.2,51.330744,12.340164
+665,Lindenau,Höfe im Blockinneren,3.9,51.332405,12.330162
+666,Zentrum-West,Parkstreifen,2.9,51.339919,12.368065
+667,Zentrum-West,Höfe im Blockinneren,2.9,51.340538,12.367599
+668,Zentrum-West,Höfe im Blockinneren,2.9,51.340535,12.367456
+669,Zentrum-West,Parkplätze,2.9,51.340342,12.366892
+670,Zentrum-West,Höfe im Blockinneren,2.9,51.340544,12.367886
+671,Eutritzsch,Höfe im Blockinneren,2.7,51.363405,12.3887
+672,Eutritzsch,Höfe im Blockinneren,2.7,51.363492,12.388551
+673,Eutritzsch,Höfe im Blockinneren,2.7,51.363495,12.388695
+674,Eutritzsch,Höfe im Blockinneren,2.7,51.363402,12.388556
+675,Altlindenau,Höfe im Blockinneren,1.9,51.342876,12.323952
+676,Altlindenau,Höfe im Blockinneren,1.9,51.342879,12.324096
+677,Altlindenau,Höfe im Blockinneren,1.9,51.343065,12.324372
+678,Altlindenau,Höfe im Blockinneren,1.9,51.342969,12.32409
+679,Altlindenau,Höfe im Blockinneren,1.9,51.342976,12.324377
+680,Altlindenau,Höfe im Blockinneren,2.5,51.341139,12.326638
+681,Altlindenau,Höfe im Blockinneren,2.5,51.340716,12.327812
+682,Altlindenau,Höfe im Blockinneren,2.5,51.340805,12.327806
+683,Altlindenau,Höfe im Blockinneren,2.5,51.340979,12.327509
+684,Altlindenau,Höfe im Blockinneren,2.5,51.340802,12.327663
+685,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.8,51.343431,12.396442
+686,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.8,51.343688,12.395853
+687,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.8,51.343521,12.396437
+688,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.8,51.343691,12.395996
+689,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.8,51.343611,12.396432
+690,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.8,51.343518,12.396293
+691,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.8,51.343524,12.39658
+692,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.8,51.343964,12.396124
+693,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.8,51.343598,12.395858
+694,Lindenau,Höfe im Blockinneren,2.5,51.335511,12.332278
+695,Altlindenau,Höfe im Blockinneren,2.5,51.336223,12.33195
+696,Lindenau,Höfe im Blockinneren,2.5,51.335601,12.332273
+697,Schönefeld-Abtnaundorf,Schulen und Kitas,1.7,51.355285,12.411857
+698,Schleußig,Höfe im Blockinneren,1.3,51.326089,12.341152
+699,Schleußig,Höfe im Blockinneren,1.3,51.326172,12.34086
+700,Schleußig,Höfe im Blockinneren,1.3,51.326266,12.340998
+701,Schleußig,Höfe im Blockinneren,2.7,51.319921,12.3428
+702,Schleußig,Höfe im Blockinneren,2.7,51.320017,12.343082
+703,Schleußig,Parkplätze,2.7,51.320184,12.342498
+704,Schleußig,Höfe im Blockinneren,2.7,51.32018,12.342355
+705,Stötteritz,Höfe im Blockinneren,2.0,51.320514,12.417548
+706,Stötteritz,Höfe im Blockinneren,2.0,51.320604,12.417543
+707,Stötteritz,Höfe im Blockinneren,2.0,51.320505,12.417118
+708,Paunsdorf,Parkstreifen,0.8,51.352859,12.457096
+709,Paunsdorf,Parkstreifen,0.8,51.353314,12.457358
+710,Paunsdorf,Parkstreifen,0.8,51.352676,12.456962
+711,Paunsdorf,Parkstreifen,0.8,51.353132,12.457224
+712,Südvorstadt,Höfe im Blockinneren,2.4,51.317001,12.372822
+713,Südvorstadt,Höfe im Blockinneren,2.4,51.316997,12.372679
+714,Altlindenau,Höfe im Blockinneren,2.6,51.339834,12.328581
+715,Gohlis-Mitte,Höfe im Blockinneren,1.7,51.367098,12.376851
+716,Gohlis-Mitte,Höfe im Blockinneren,1.7,51.367188,12.376846
+717,Stötteritz,Parkplätze,2.3,51.319487,12.419902
+718,Stötteritz,Parkplätze,2.3,51.31949,12.420046
+719,Stötteritz,Parkplätze,2.3,51.319493,12.420189
+720,Stötteritz,Parkplätze,2.3,51.319583,12.420184
+721,Gohlis-Süd,Parkstreifen,3.7,51.362839,12.359424
+722,Südvorstadt,Höfe im Blockinneren,1.9,51.320289,12.375074
+723,Lindenau,Höfe im Blockinneren,4.5,51.332713,12.331867
+724,Südvorstadt,Schulen und Kitas,2.4,51.319442,12.377419
+725,Südvorstadt,Schulen und Kitas,2.4,51.319445,12.377563
+726,Südvorstadt,Höfe im Blockinneren,2.4,51.319904,12.377967
+727,Südvorstadt,Höfe im Blockinneren,2.4,51.319814,12.377972
+728,Südvorstadt,Schulen und Kitas,2.4,51.319343,12.376994
+729,Südvorstadt,Höfe im Blockinneren,2.4,51.319891,12.377394
+730,Südvorstadt,Höfe im Blockinneren,2.4,51.319991,12.377819
+731,Südvorstadt,Höfe im Blockinneren,2.4,51.319994,12.377962
+732,Südvorstadt,Höfe im Blockinneren,2.4,51.320174,12.377952
+733,Südvorstadt,Höfe im Blockinneren,2.4,51.320074,12.377527
+734,Südvorstadt,Schulen und Kitas,2.4,51.319436,12.377133
+735,Südvorstadt,Plätze,3.0,51.324658,12.373389
+736,Südvorstadt,Höfe im Blockinneren,3.0,51.325082,12.372217
+737,Schönefeld-Abtnaundorf,Parkstreifen,1.8,51.351221,12.411081
+738,Neustadt-Neuschönefeld,Parkplätze,3.3,51.345127,12.403957
+739,Neustadt-Neuschönefeld,Parkplätze,3.3,51.345217,12.403952
+740,Neustadt-Neuschönefeld,Parkplätze,3.3,51.345137,12.404387
+741,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.3,51.345961,12.405059
+742,Neustadt-Neuschönefeld,Parkplätze,3.3,51.34513,12.4041
+743,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.3,51.345862,12.404634
+744,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.3,51.345855,12.404347
+745,Südvorstadt,Höfe im Blockinneren,3.6,51.324601,12.374828
+746,Altlindenau,Parkplätze,3.7,51.337632,12.326699
+747,Altlindenau,Parkplätze,3.7,51.337446,12.326422
+748,Altlindenau,Höfe im Blockinneren,3.7,51.337885,12.325966
+749,Altlindenau,Parkplätze,3.7,51.337542,12.326704
+750,Altlindenau,Parkplätze,3.7,51.337449,12.326566
+751,Altlindenau,Höfe im Blockinneren,3.7,51.337792,12.325828
+752,Altlindenau,Parkplätze,3.7,51.337353,12.326284
+753,Altlindenau,Parkplätze,3.7,51.337443,12.326279
+754,Altlindenau,Höfe im Blockinneren,3.7,51.337693,12.325403
+755,Altlindenau,Höfe im Blockinneren,3.7,51.337513,12.325413
+756,Altlindenau,Höfe im Blockinneren,3.7,51.337786,12.325541
+757,Altlindenau,Höfe im Blockinneren,3.7,51.337789,12.325684
+758,Südvorstadt,Schulen und Kitas,2.6,51.318448,12.377189
+759,Südvorstadt,Schulen und Kitas,2.6,51.318445,12.377046
+760,Südvorstadt,Schulen und Kitas,2.6,51.318461,12.377762
+761,Südvorstadt,Schulen und Kitas,2.6,51.319073,12.37701
+762,Südvorstadt,Schulen und Kitas,2.6,51.319163,12.377005
+763,Südvorstadt,Schulen und Kitas,2.6,51.318457,12.377619
+764,Südvorstadt,Schulen und Kitas,2.6,51.318454,12.377476
+765,Südvorstadt,Schulen und Kitas,2.6,51.318451,12.377332
+766,Südvorstadt,Schulen und Kitas,2.6,51.318993,12.377445
+767,Südvorstadt,Schulen und Kitas,2.6,51.318547,12.377614
+768,Südvorstadt,Schulen und Kitas,2.6,51.318983,12.377015
+769,Südvorstadt,Schulen und Kitas,2.6,51.319253,12.377
+770,Südvorstadt,Schulen und Kitas,2.6,51.318724,12.37746
+771,Südvorstadt,Schulen und Kitas,2.6,51.318464,12.377906
+772,Südvorstadt,Schulen und Kitas,2.6,51.31855,12.377757
+773,Südvorstadt,Schulen und Kitas,2.6,51.318637,12.377609
+774,Südvorstadt,Schulen und Kitas,2.6,51.318467,12.378049
+775,Südvorstadt,Schulen und Kitas,2.6,51.318894,12.37702
+776,Südvorstadt,Schulen und Kitas,2.6,51.31925,12.376856
+777,Südvorstadt,Schulen und Kitas,2.6,51.318631,12.377322
+778,Gohlis-Mitte,Höfe im Blockinneren,2.3,51.369578,12.375129
+779,Gohlis-Mitte,Höfe im Blockinneren,2.3,51.369392,12.374852
+780,Gohlis-Mitte,Höfe im Blockinneren,2.3,51.369485,12.374991
+781,Altlindenau,Höfe im Blockinneren,3.0,51.340054,12.326414
+782,Altlindenau,Höfe im Blockinneren,3.0,51.340404,12.325963
+783,Schönefeld-Ost,Parkstreifen,1.9,51.354543,12.414916
+784,Schönefeld-Ost,Parkstreifen,1.9,51.354364,12.414926
+785,Schönefeld-Ost,Parkstreifen,1.9,51.354454,12.414921
+786,Schönefeld-Ost,Parkstreifen,1.9,51.354633,12.414911
+787,Schönefeld-Ost,Parkstreifen,1.9,51.354903,12.414896
+788,Schönefeld-Ost,Parkstreifen,1.9,51.354457,12.415064
+789,Schönefeld-Ost,Parkstreifen,1.9,51.354993,12.41489
+790,Südvorstadt,Höfe im Blockinneren,1.5,51.320257,12.37766
+791,Südvorstadt,Höfe im Blockinneren,1.1,51.318027,12.370467
+792,Südvorstadt,Höfe im Blockinneren,1.1,51.318021,12.370181
+793,Südvorstadt,Höfe im Blockinneren,1.1,51.318017,12.370037
+794,Südvorstadt,Höfe im Blockinneren,1.1,51.317928,12.370042
+795,Schleußig,Parkplätze,2.4,51.323456,12.344031
+796,Schleußig,Parkplätze,2.4,51.323546,12.344026
+797,Südvorstadt,Höfe im Blockinneren,0.6,51.31736,12.380839
+798,Zentrum-Südost,Parkstreifen,3.4,51.334623,12.384593
+799,Zentrum-Südost,Parkstreifen,3.4,51.334543,12.385028
+800,Zentrum-Südost,Parkstreifen,3.4,51.334459,12.38532
+801,Zentrum-Südost,Parkstreifen,3.4,51.334109,12.385771
+802,Südvorstadt,Höfe im Blockinneren,2.4,51.319926,12.366914
+803,Südvorstadt,Höfe im Blockinneren,2.4,51.319836,12.366919
+804,Südvorstadt,Höfe im Blockinneren,2.4,51.319746,12.366924
+805,Südvorstadt,Höfe im Blockinneren,2.4,51.319743,12.366781
+806,Anger-Crottendorf,Parkplätze,1.0,51.335331,12.412408
+807,Anger-Crottendorf,Parkplätze,1.0,51.335334,12.412551
+808,Stötteritz,Höfe im Blockinneren,2.1,51.32293,12.416982
+809,Stötteritz,Höfe im Blockinneren,2.1,51.323203,12.41711
+810,Stötteritz,Höfe im Blockinneren,2.1,51.3232,12.416966
+811,Stötteritz,Höfe im Blockinneren,2.1,51.322933,12.417125
+812,Stötteritz,Höfe im Blockinneren,2.1,51.322937,12.417268
+813,Stötteritz,Höfe im Blockinneren,2.1,51.323383,12.4171
+814,Südvorstadt,Höfe im Blockinneren,1.9,51.321005,12.378909
+815,Neustadt-Neuschönefeld,Parkplätze,3.2,51.342331,12.395499
+816,Neustadt-Neuschönefeld,Parkplätze,3.2,51.342334,12.395642
+817,Neustadt-Neuschönefeld,Parkplätze,3.2,51.342337,12.395786
+818,Neustadt-Neuschönefeld,Parkplätze,3.2,51.3426,12.395484
+819,Neustadt-Neuschönefeld,Parkplätze,3.2,51.34269,12.395478
+820,Neustadt-Neuschönefeld,Parkplätze,3.2,51.342421,12.395494
+821,Neustadt-Neuschönefeld,Parkplätze,3.2,51.342511,12.395489
+822,Gohlis-Mitte,Höfe im Blockinneren,1.6,51.366337,12.371004
+823,Gohlis-Mitte,Höfe im Blockinneren,1.6,51.366247,12.371009
+824,Zentrum-Süd,Parkstreifen,2.6,51.326753,12.374562
+825,Zentrum-Süd,Parkplätze,2.6,51.326997,12.373399
+826,Zentrum-Süd,Parkplätze,2.6,51.327087,12.373394
+827,Zentrum-Süd,Parkstreifen,2.6,51.326747,12.374275
+828,Zentrum-Süd,Parkstreifen,2.6,51.326744,12.374132
+829,Zentrum-Süd,Parkplätze,2.6,51.326907,12.373404
+830,Paunsdorf,Parkstreifen,0.8,51.354027,12.461197
+831,Paunsdorf,Parkstreifen,0.8,51.353937,12.461202
+832,Paunsdorf,Parkstreifen,0.8,51.353779,12.462216
+833,Paunsdorf,Parkstreifen,0.8,51.354408,12.462181
+834,Paunsdorf,Parkstreifen,0.8,51.353947,12.461632
+835,Paunsdorf,Parkstreifen,0.8,51.354226,12.462047
+836,Paunsdorf,Parkstreifen,0.8,51.354133,12.461909
+837,Stötteritz,Höfe im Blockinneren,3.1,51.322151,12.414298
+838,Stötteritz,Höfe im Blockinneren,3.1,51.32262,12.415133
+839,Stötteritz,Höfe im Blockinneren,3.1,51.322062,12.414303
+840,Stötteritz,Höfe im Blockinneren,3.1,51.322322,12.413858
+841,Stötteritz,Höfe im Blockinneren,3.1,51.322232,12.413863
+842,Stötteritz,Höfe im Blockinneren,1.8,51.32251,12.418297
+843,Stötteritz,Höfe im Blockinneren,1.8,51.322436,12.419019
+844,Stötteritz,Brachen,1.8,51.322432,12.418876
+845,Stötteritz,Parkplätze,1.8,51.322172,12.419321
+846,Stötteritz,Parkplätze,1.8,51.322615,12.419009
+847,Stötteritz,Parkplätze,1.8,51.322169,12.419177
+848,Stötteritz,Höfe im Blockinneren,3.1,51.322238,12.41415
+849,Südvorstadt,Höfe im Blockinneren,1.7,51.322419,12.369785
+850,Connewitz,Parkplätze,2.8,51.305336,12.37808
+851,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.7,51.339131,12.405301
+852,Neustadt-Neuschönefeld,Parkstreifen,2.7,51.338942,12.404881
+853,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.7,51.339128,12.405158
+854,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.7,51.339044,12.40545
+855,Neustadt-Neuschönefeld,Parkstreifen,2.7,51.339022,12.404446
+856,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.7,51.339218,12.405153
+857,Neustadt-Neuschönefeld,Parkstreifen,2.7,51.338861,12.405316
+858,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.7,51.339224,12.405439
+859,Stötteritz,Höfe im Blockinneren,3.0,51.322174,12.415302
+860,Stötteritz,Höfe im Blockinneren,3.0,51.322623,12.415276
+861,Stötteritz,Höfe im Blockinneren,3.0,51.322549,12.415998
+862,Stötteritz,Höfe im Blockinneren,3.0,51.322713,12.415271
+863,Stötteritz,Höfe im Blockinneren,3.0,51.322533,12.415281
+864,Zentrum-Süd,Parkstreifen,3.9,51.33178,12.374131
+865,Südvorstadt,Höfe im Blockinneren,1.2,51.315208,12.377087
+866,Südvorstadt,Höfe im Blockinneren,1.2,51.315217,12.377517
+867,Südvorstadt,Höfe im Blockinneren,1.2,51.315214,12.377374
+868,Reudnitz-Thonberg,Höfe im Blockinneren,1.1,51.330182,12.411406
+869,Reudnitz-Thonberg,Höfe im Blockinneren,1.1,51.330371,12.411826
+870,Neustadt-Neuschönefeld,Höfe im Blockinneren,1.5,51.341326,12.402879
+871,Neustadt-Neuschönefeld,Höfe im Blockinneren,1.5,51.341329,12.403023
+872,Neustadt-Neuschönefeld,Höfe im Blockinneren,1.5,51.341233,12.402741
+873,Südvorstadt,Höfe im Blockinneren,2.0,51.316959,12.374978
+874,Südvorstadt,Höfe im Blockinneren,2.0,51.317116,12.373964
+875,Südvorstadt,Höfe im Blockinneren,2.0,51.316873,12.375126
+876,Südvorstadt,Höfe im Blockinneren,2.0,51.316962,12.375121
+877,Südvorstadt,Höfe im Blockinneren,2.0,51.317206,12.373959
+878,Schleußig,Höfe im Blockinneren,3.4,51.325188,12.34106
+879,Schleußig,Höfe im Blockinneren,3.4,51.325095,12.340922
+880,Schleußig,Höfe im Blockinneren,3.4,51.324845,12.341798
+881,Volkmarsdorf,Schulen und Kitas,2.5,51.34432,12.412188
+882,Volkmarsdorf,Parkstreifen,2.5,51.343682,12.411794
+883,Volkmarsdorf,Parkstreifen,2.5,51.343685,12.411937
+884,Volkmarsdorf,Schulen und Kitas,2.5,51.343694,12.412367
+885,Volkmarsdorf,Schulen und Kitas,2.5,51.343762,12.411358
+886,Volkmarsdorf,Schulen und Kitas,2.5,51.343765,12.411502
+887,Volkmarsdorf,Schulen und Kitas,2.5,51.344317,12.412045
+888,Volkmarsdorf,Schulen und Kitas,2.5,51.343698,12.412511
+889,Volkmarsdorf,Schulen und Kitas,2.5,51.343759,12.411215
+890,Volkmarsdorf,Schulen und Kitas,2.5,51.344054,12.412347
+891,Gohlis-Mitte,Höfe im Blockinneren,2.0,51.368785,12.375893
+892,Gohlis-Mitte,Höfe im Blockinneren,2.0,51.369042,12.375303
+893,Zentrum-Südost,Parkstreifen,0.3,51.324575,12.389759
+894,Zentrum-Südost,Parkstreifen,0.3,51.324491,12.39005
+895,Zentrum-Südost,Parkstreifen,0.3,51.324398,12.389912
+896,Südvorstadt,Höfe im Blockinneren,0.8,51.317874,12.379662
+897,Südvorstadt,Höfe im Blockinneren,0.8,51.317902,12.380952
+898,Südvorstadt,Höfe im Blockinneren,0.8,51.317979,12.380373
+899,Zentrum-Südost,Parkstreifen,1.3,51.327443,12.385289
+900,Zentrum-Südost,Parkstreifen,1.3,51.327446,12.385432
+901,Zentrum-Südost,Parkstreifen,1.3,51.327357,12.385437
+902,Zentrum-Südost,Schulen und Kitas,1.3,51.326805,12.384895
+903,Lindenau,Höfe im Blockinneren,2.5,51.334451,12.337078
+904,Reudnitz-Thonberg,Parkstreifen,2.1,51.328294,12.403329
+905,Reudnitz-Thonberg,Parkstreifen,2.1,51.328368,12.402607
+906,Reudnitz-Thonberg,Parkstreifen,2.1,51.328381,12.403181
+907,Reudnitz-Thonberg,Parkstreifen,2.1,51.328384,12.403324
+908,Reudnitz-Thonberg,Parkstreifen,2.1,51.328365,12.402464
+909,Reudnitz-Thonberg,Parkstreifen,2.1,51.328279,12.402612
+910,Reudnitz-Thonberg,Parkstreifen,2.1,51.328449,12.402172
+911,Reudnitz-Thonberg,Parkstreifen,2.1,51.328378,12.403037
+912,Reudnitz-Thonberg,Parkstreifen,2.1,51.328811,12.402295
+913,Reudnitz-Thonberg,Parkstreifen,2.1,51.328372,12.40275
+914,Reudnitz-Thonberg,Parkstreifen,2.1,51.328375,12.402894
+915,Reudnitz-Thonberg,Parkstreifen,2.1,51.328542,12.40231
+916,Reudnitz-Thonberg,Parkstreifen,2.1,51.328631,12.402305
+917,Reudnitz-Thonberg,Parkstreifen,2.1,51.328182,12.40233
+918,Reudnitz-Thonberg,Parkstreifen,2.1,51.328721,12.4023
+919,Reudnitz-Thonberg,Parkstreifen,2.1,51.328452,12.402315
+920,Reudnitz-Thonberg,Parkstreifen,2.1,51.328092,12.402336
+921,Reudnitz-Thonberg,Parkstreifen,2.1,51.328538,12.402167
+922,Reudnitz-Thonberg,Parkstreifen,2.1,51.328628,12.402162
+923,Reudnitz-Thonberg,Parkstreifen,2.1,51.328718,12.402157
+924,Altlindenau,Höfe im Blockinneren,2.1,51.338031,12.328399
+925,Altlindenau,Höfe im Blockinneren,2.1,51.338027,12.328255
+926,Altlindenau,Höfe im Blockinneren,2.1,51.338772,12.329361
+927,Altlindenau,Höfe im Blockinneren,2.1,51.338387,12.328234
+928,Altlindenau,Höfe im Blockinneren,2.2,51.341516,12.323457
+929,Altlindenau,Höfe im Blockinneren,2.2,51.341669,12.322299
+930,Volkmarsdorf,Höfe im Blockinneren,1.7,51.344319,12.416209
+931,Volkmarsdorf,Höfe im Blockinneren,1.7,51.344409,12.416204
+932,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.3,51.3472,12.404127
+933,Neustadt-Neuschönefeld,Höfe im Blockinneren,2.3,51.347196,12.403984
+934,Grünau-Mitte,Parkstreifen,0.8,51.315361,12.292975
+935,Grünau-Mitte,Parkstreifen,0.8,51.315271,12.29298
+936,Reudnitz-Thonberg,Höfe im Blockinneren,0.7,51.331189,12.41221
+937,Reudnitz-Thonberg,Höfe im Blockinneren,0.7,51.331292,12.412779
+938,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.2,51.338794,12.406325
+939,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.2,51.338714,12.406761
+940,Neustadt-Neuschönefeld,Parkstreifen,3.2,51.338435,12.406346
+941,Neustadt-Neuschönefeld,Höfe im Blockinneren,3.2,51.338531,12.406627
+942,Neustadt-Neuschönefeld,Parkstreifen,3.2,51.338348,12.406494
+943,Gohlis-Mitte,Schulen und Kitas,2.3,51.365279,12.37595
+944,Gohlis-Mitte,Schulen und Kitas,2.3,51.365186,12.375811
+945,Gohlis-Mitte,Schulen und Kitas,2.3,51.365189,12.375955
+946,Gohlis-Mitte,Schulen und Kitas,2.3,51.365192,12.376098
+947,Gohlis-Mitte,Schulen und Kitas,2.3,51.365183,12.375668
+948,Gohlis-Mitte,Schulen und Kitas,2.3,51.365821,12.376062
+949,Gohlis-Mitte,Schulen und Kitas,2.3,51.365196,12.376242
+950,Gohlis-Mitte,Schulen und Kitas,2.3,51.365824,12.376206
+951,Gohlis-Mitte,Schulen und Kitas,2.3,51.365734,12.376211
+952,Südvorstadt,Höfe im Blockinneren,0.3,51.318415,12.371737
+953,Südvorstadt,Plätze,0.3,51.319144,12.372126
+954,Grünau-Mitte,Parkstreifen,1.4,51.321948,12.290003
+955,Grünau-Mitte,Parkstreifen,1.4,51.322034,12.289855
+956,Grünau-Mitte,Parkstreifen,1.4,51.321945,12.28986
+957,Zentrum-Süd,Höfe im Blockinneren,2.4,51.326057,12.375606
+958,Zentrum-Süd,Höfe im Blockinneren,2.4,51.32606,12.37575
+959,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.9,51.353044,12.408106
+960,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.9,51.353134,12.408101
+961,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.9,51.353246,12.4091
+962,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.9,51.352431,12.408858
+963,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.9,51.353047,12.408249
+964,Schönefeld-Abtnaundorf,Höfe im Blockinneren,2.9,51.352886,12.40912
+965,Zentrum-Nordwest,Höfe im Blockinneren,3.2,51.343282,12.357676
+966,Zentrum-Nordwest,Höfe im Blockinneren,3.2,51.343356,12.356954
+967,Zentrum-Nordwest,Höfe im Blockinneren,3.2,51.343279,12.357533
+968,Zentrum-Nordwest,Höfe im Blockinneren,3.2,51.343632,12.357225
+969,Zentrum-Nordwest,Höfe im Blockinneren,3.2,51.343555,12.357804
+970,Zentrum-Süd,Parkplätze,1.7,51.328309,12.375765
+971,Zentrum-Süd,Parkplätze,1.7,51.328306,12.375621
+972,Zentrum-Süd,Parkplätze,1.7,51.328402,12.375903
+973,Zentrum-Süd,Parkplätze,1.7,51.328399,12.37576
+974,Zentrum-Süd,Schulen und Kitas,1.7,51.328928,12.375299
+975,Zentrum-Süd,Schulen und Kitas,1.7,51.328932,12.375442
+976,Zentrum-Süd,Schulen und Kitas,1.7,51.328855,12.376021
+977,Reudnitz-Thonberg,Schulen und Kitas,1.1,51.330372,12.407806
+978,Reudnitz-Thonberg,Schulen und Kitas,1.1,51.330459,12.407657
+979,Reudnitz-Thonberg,Parkstreifen,1.1,51.330016,12.407969
+980,Reudnitz-Thonberg,Parkstreifen,1.1,51.330658,12.408507
+981,Reudnitz-Thonberg,Parkstreifen,1.1,51.330199,12.408103
+982,Reudnitz-Thonberg,Schulen und Kitas,1.1,51.330286,12.407954
+983,Gohlis-Süd,Parkstreifen,3.1,51.364809,12.363046
+984,Gohlis-Süd,Parkstreifen,3.1,51.364735,12.363768
+985,Gohlis-Süd,Parkstreifen,3.1,51.364726,12.363338
+986,Zentrum-Süd,Höfe im Blockinneren,2.4,51.329811,12.37453
+987,Zentrum-Süd,Höfe im Blockinneren,2.4,51.329897,12.374382
+988,Zentrum-Süd,Höfe im Blockinneren,2.4,51.329807,12.374387
+989,Südvorstadt,Höfe im Blockinneren,2.0,51.319221,12.375566
+990,Südvorstadt,Höfe im Blockinneren,2.0,51.318871,12.376017
+991,Südvorstadt,Höfe im Blockinneren,2.0,51.318971,12.376442
+992,Südvorstadt,Höfe im Blockinneren,2.0,51.318858,12.375443
+993,Südvorstadt,Höfe im Blockinneren,2.0,51.318955,12.375725
+994,Zentrum-Nordwest,Parkplätze,3.2,51.344931,12.359018
+995,Zentrum-Nordwest,Parkplätze,3.2,51.344842,12.359023
+996,Zentrum-Nordwest,Höfe im Blockinneren,3.2,51.344915,12.3583
+997,Zentrum-Nordwest,Höfe im Blockinneren,3.2,51.344732,12.358167
+998,Zentrum-Nordwest,Parkplätze,3.2,51.344918,12.358444
+999,Reudnitz-Thonberg,Parkplätze,1.2,51.328821,12.398705
+1000,Reudnitz-Thonberg,Parkplätze,1.2,51.328911,12.3987

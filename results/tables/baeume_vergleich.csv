@@ -1,0 +1,4 @@
+strategie,baeume,grad_menschen,nur_eigenes_feld,in_heissen_feldern,ortsteile,felder,zufall_min,zufall_max
+Optimierer,1000,15131.8,6153.3,251.0,26.0,273.0,,
+gleich viele je Ortsteil,1000,9858.1,4958.3,253.0,63.0,313.0,,
+Zufall (Mittel),1000,3101.6,,,,,2731.9,3440.0

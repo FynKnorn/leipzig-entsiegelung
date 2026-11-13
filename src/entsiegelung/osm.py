@@ -9,13 +9,15 @@
   Stadtgrundkarte kennt nur 117 Parks (Schritt 5c, Grünlücken).
 - Kandidatenflächen für den Katalog (Schritt 7a): Schul- und Kitagelände, Plätze und
   Fußgängerzonen, Brachen, ebenerdige Parkplätze. Hier bleiben Name und einige Merkmale dabei.
+- Für die Auswahl (Schritt 7c): Sportplätze und Laufbahnen, Baustellen, Tiefgaragen.
 
 Lizenz: © OpenStreetMap-Mitwirkende, Open Database License (ODbL).
 
     python -m entsiegelung.osm acker     # Äcker im Raum Leipzig über die Overpass-API laden
     python -m entsiegelung.osm wasser    # Gewässerflächen ebenso
     python -m entsiegelung.osm gruen     # öffentliches Grün ebenso
-    python -m entsiegelung.osm schule    # ebenso: schule, platz, brache, parkplatz
+    python -m entsiegelung.osm schule    # ebenso: schule, platz, brache, parkplatz, sport,
+                                         # baustelle, tiefgarage
 """
 
 import functools
@@ -29,8 +31,9 @@ from shapely.ops import polygonize
 
 from entsiegelung import config
 
-# zwei Server: der zweite springt ein, wenn der erste überlastet ist (502/504)
-OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
+# drei Server: der nächste springt ein, wenn der erste überlastet ist (502/504)
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+            "https://overpass.kumi.systems/api/interpreter"]
 BOX = (51.23, 12.23, 51.45, 12.55)  # Süd, West, Nord, Ost: ganz Leipzig mit Rand
 ZIEL = config.RAW_DIR / "osm"
 FILTER = {
@@ -46,6 +49,10 @@ FILTER = {
     "platz": ['["place"="square"]', '["highway"="pedestrian"]["area"="yes"]'],
     "brache": ['["landuse"="brownfield"]'],
     "parkplatz": ['["amenity"="parking"]["parking"!~"^(multi-storey|underground|rooftop)$"]'],
+    # Schritt 7c: was nicht entsiegelt werden soll oder wo keine großen Bäume wachsen
+    "sport": ['["leisure"~"^(pitch|track)$"]'],
+    "baustelle": ['["landuse"="construction"]'],
+    "tiefgarage": ['["amenity"="parking"]["parking"="underground"]'],
 }
 MERKMALE = ["name", "amenity", "parking", "access", "place", "highway", "landuse"]  # bleiben erhalten
 

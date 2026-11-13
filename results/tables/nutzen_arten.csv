@@ -1,6 +1,6 @@
 art,name,flaechen,entsiegelbar_ha,regen_tsd_m3,grad_menschen,median_kuehlung_c,median_einwohner_300m,median_heiss_c,anteil_umkreis
-schule,Schulen und Kitas,348,77.21,294.08,68634.0,-0.39,3001.0,1.3,0.76
-platz,Plätze,127,21.84,82.37,17128.0,-0.27,2308.0,2.0,0.76
-parkplatz,Parkplätze,1469,268.82,1032.08,88997.0,-0.25,1003.0,2.5,0.87
-brache,Brachen,79,12.2,40.76,10805.0,-0.26,1897.0,2.0,0.84
-hof,Höfe im Blockinneren,570,96.48,374.87,167974.0,-0.36,4732.5,2.4,0.59
+schule,Schulen und Kitas,347,73.4,280.37,63835.0,-0.37,2992.0,1.3,0.75
+platz,Plätze,127,21.77,82.1,17054.0,-0.25,2308.0,2.0,0.76
+parkplatz,Parkplätze,1469,268.76,1031.88,88994.0,-0.25,1003.0,2.5,0.87
+brache,Brachen,79,12.19,40.7,10797.0,-0.26,1897.0,2.0,0.84
+hof,Höfe im Blockinneren,569,96.3,374.18,167518.0,-0.35,4728.0,2.4,0.59

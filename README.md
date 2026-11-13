@@ -15,6 +15,14 @@ Where could Leipzig remove asphalt and paving and plant trees to cool the city a
 
 ## Stand
 
+Schritt 7 fertig: **Katalog und 1000 Bäume.** Kandidaten sind Schul- und Kitagelände, Plätze, Parkplätze, Brachen und Höfe im Blockinneren (aus OpenStreetMap und Stadtgrundkarte), ohne Fahrbahnen, Gebäude, Sportplätze und Parkstreifen; Flächen auf Baustellen oder über Tiefgaragen bekommen einen Hinweis. Vermessen mit der 20-cm-Karte aus Schritt 5 sind das **2.591 Flächen mit zusammen 473 ha Asphalt, Pflaster und Schotter**, davon 269 ha auf Parkplätzen. Für jede Fläche rechnet das Hitzemodell aus Schritt 6, was Rasen und Bäume (Kronen über der halben Freifläche) bringen: der **Kühlnutzen** ist Abkühlung mal Einwohner. Höfe bringen je Hektar fünfmal so viel wie Parkplätze, weil dort viel mehr Menschen wohnen. Der [Katalog](results/katalog/README.md) hat zehn Steckbriefe, je Art die stärkste Fläche und einen Schnellgewinn bis 1.000 m², nur Flächen, die überwiegend versiegelt sind. Der Optimierer „1000 Bäume“ setzt Baum für Baum auf versiegelte 10-m-Zellen (Kandidatenflächen und Parkstreifen): **klug verteilt bringen sie 1,5-mal so viel Kühlnutzen wie gleich viele je Ortsteil und fast fünfmal so viel wie zufällig verteilt** ([Liste der Standorte](results/katalog/baeume.csv)).
+
+![Kandidatenflächen in ganz Leipzig](results/figures/kandidaten.png)
+
+![Nutzen je Kandidatenfläche](results/figures/nutzen.png)
+
+![Optimierer 1000 Bäume](results/figures/baeume.png)
+
 Schritt 6 fertig: **Hitzekarte und Hitzemodell.** Grundlage sind 21 wolkenfreie Sommertage 2018–2025 (Landsat 8 und 9, Oberflächentemperatur gegen 12 Uhr; von 49 Sommerszenen nur die, auf denen mindestens 90 % des Stadtgebiets klar sind), jede Szene als Abweichung vom Stadt-Median, damit heiße und milde Tage gleich zählen. Am heißesten ist der Boden in Zentrum-Ost (+4,5 °C im Mittel), Plagwitz (+3,3) und Neulindenau (+3,1), am kühlsten in Connewitz mit dem Auwald (−4,2). **86.000 Menschen (14 %) wohnen in 100-m-Zellen, deren Boden mittags mehr als 3 Grad über dem Median liegt.** Das Hitzemodell erklärt die Karte je 100-m-Feld (so fein misst das Wärmeband wirklich) aus der Bodenbedeckung von Schritt 5, im Feld und im Umkreis von 7 × 7 Feldern, geprüft an zurückgehaltenen 2-km-Kacheln: Das lineare Modell erklärt 84 % der Unterschiede (mittlerer Fehler 0,9 °C), Gradient Boosting als Gegenprobe 86 % (0,9 °C); nur mit dem Mittelwert läge man 2,4 °C daneben. Ein Feld ganz aus Dächern wäre 4,1 Grad wärmer als der Median, Asphalt und Pflaster +2,3, Rasen ±0, Rasen unter Bäumen −4,4, Wasser −6,7. **Szenarien für 1.000 m² (etwa 40 Stellplätze) auf einem 100-m-Feld: Asphalt wird Rasen −0,2 °C, Rasen mit Bäumen −0,7 °C, nur Bäume über dem Asphalt −0,5 °C** (Boosting: −0,2, −0,6, −0,4). Dazu wird es rundherum etwas kühler: die 48 Nachbarfelder im Umkreis von 350 m zusammen um noch einmal 0,9 bis 1,5 Grad, also je Feld nur 0,02 bis 0,03. Dieser Teil schwankt je nach Modellvariante und zählt im Katalog nur als Zusatz. Wichtig: Gemessen ist die Oberfläche gegen Mittag, nicht die Lufttemperatur.
 
 ![Hitzekarte: Oberflächentemperatur mittags im Sommer, Abweichung vom Stadt-Median](results/figures/leipzig_hitze.png)
@@ -70,7 +78,7 @@ Ein Label sagt je Pixel (20 cm), was am Boden ist: Gebäude, versiegelt (Asphalt
 | 4 | Modell (U-Net) auf Kaggle trainieren, Vergleich mit der Faustregel, Fehlerbilder | fertig |
 | 5 | Ganz Leipzig: Versiegelung, Baumkronen, Grün je Ortsteil, Grünlücken; Abgleich mit Stadt (26 %), CORRECTIV und Umwelthilfe | fertig |
 | 6 | Hitzemodell aus Landsat-Sommerszenen, Szenarien „entsiegeln“ und „pflanzen“ | fertig |
-| 7 | Katalog mit 10 Steckbriefen, Optimierer „1000 Bäume“ | |
+| 7 | Katalog mit 10 Steckbriefen, Optimierer „1000 Bäume“ | fertig |
 | 8 | Prüfung von Hand: Zufallspunkte, Schreibtisch-Check, Feldcheck der Top 5 | |
 | 9 | Schaubilder und PDF-Bericht | |
 | 10 | Optional: Transfer nach Berlin, Abgleich mit Bürger-Thermometern (Sensor-Projekt) | |

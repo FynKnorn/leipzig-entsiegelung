@@ -193,7 +193,7 @@ def bild_zeichnen(k: pd.DataFrame) -> "Path":
         "Parkplätze haben die meiste Fläche, Höfe im Blockinneren bringen den Menschen am meisten: "
         f"je Hektar {plots.de(faktor)}-mal so viel",
         "Jeder Punkt ist eine Fläche. Nach rechts: wie viel Asphalt, Pflaster und Schotter entsiegelt "
-        "werden könnten. Nach oben: Abkühlung mal Einwohner, wenn dort Rasen und Bäume wachsen "
+        "werden könnten. Nach oben: Kühlnutzen, also Abkühlung mal Einwohner, wenn dort Rasen und Bäume wachsen "
         "(lineares Hitzemodell, Oberfläche mittags im Sommer); ganz unten liegen Flächen ohne Anwohner "
         "in der Nähe. Farbe: wie heiß die Fläche heute ist. Nummern: die drei stärksten je Art.", width=95)
     plots.tiles(fig, [
@@ -237,7 +237,7 @@ def bild_zeichnen(k: pd.DataFrame) -> "Path":
         ax.text(0.02, 0.98, "\n".join(namen), transform=ax.transAxes, va="top", fontsize=7.5,
                 color=plots.INK, linespacing=1.5)
         if spalte == 0:
-            ax.set_ylabel("Grad × Menschen", fontsize=8.5, color=plots.SECONDARY)
+            ax.set_ylabel("Kühlnutzen", fontsize=8.5, color=plots.SECONDARY)
         if zeile == 1 or i == 2:
             ax.set_xlabel("entsiegelbar, m²", fontsize=8.5, color=plots.SECONDARY)
     leg = fig.add_axes([0.06 + 2 * (breite + abstand), oben - 2 * hoehe - luecke + hoehe * 0.55,

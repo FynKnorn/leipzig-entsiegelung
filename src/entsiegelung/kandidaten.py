@@ -16,6 +16,9 @@ keine Fahrbahn. Fünf Arten, jede aus offenen Daten abgegrenzt:
   Lose Bebauung (Platte, Eigenheime) fällt damit heraus.
 
 Überlappen sich Flächen, gilt die erste Art in ARTEN, damit keine Fläche doppelt zählt.
+Sportplätze und Laufbahnen (OSM) werden herausgeschnitten: die entsiegelt niemand. Liegt eine
+Fläche zu mindestens einem Viertel auf einer Baustelle oder über einer Tiefgarage (OSM), bekommt
+sie einen Hinweis und keinen Steckbrief (Schritt 7c).
 
 Dann zählt die 20-cm-Karte aus Schritt 5 (mit Wasser-Korrektur und Baumkronen) je Fläche, wie
 viele m² versiegelt, teilversiegelt, grün usw. sind. Entsiegelbar = versiegelt + teilversiegelt.
@@ -55,6 +58,7 @@ BLOCK_HA = (0.2, 5.0)         # Größe der Baublöcke für Höfe
 RAND_BEBAUT = 0.5             # Anteil des Blockrands, der bebaut sein muss
 RAND_M = 4                    # so nah muss ein Gebäude am Blockrand stehen
 INNEN_M = 10                  # Streifen am Blockrand, der nicht zum Hof zählt
+SPLITTER_M2 = 100             # kleinere Reste eines Hofs nach dem Ausschneiden fallen weg
 NEBENGEBAEUDE = {"Garage", "Gartenhaus", "Schuppen", "Treibhaus, Gewaechshaus", "Stall",
                  "Umformer, Transformatorenstation"}  # zählen nicht als Blockrand
 PARKSTREIFEN = {"street_side", "lane", "on_kerb", "half_on_kerb", "shoulder"}
@@ -63,6 +67,8 @@ STREIFEN_LAENGE = (8, 20)     # mehr als 8-mal so lang wie breit, schmaler als 2
                               # Parkreihe am oder im Straßenraum (zwei Reihen Querparker und Fahrgasse)
 STREIFEN = 2000               # so viele Pixelzeilen auf einmal rastern (Speicher)
 KLASSEN = bedeckung.KLASSEN   # gebaeude … wasser, Nummern 1–7
+HINWEISE = {"baustelle": "Baustelle laut OpenStreetMap", "tiefgarage": "Tiefgarage darunter"}
+UEBERLAPP = 0.25              # ab diesem Anteil der Fläche gilt ein Hinweis
 
 
 def _verschmelzen(teile: gpd.GeoDataFrame, spalten: list) -> gpd.GeoDataFrame:
@@ -97,30 +103,52 @@ def plaetze() -> gpd.GeoDataFrame:
     return df.drop(columns="highway")
 
 
-def parkplaetze() -> gpd.GeoDataFrame:
-    strassen = dsgk.ebene("strasse")
-    raum = strassen.sindex
-    ausser_strasse = lambda df: ~np.isin(np.arange(len(df)), raum.query(  # noqa: E731
-        df.representative_point(), predicate="within")[0])
+def _im_strassenraum(df: gpd.GeoDataFrame) -> np.ndarray:
+    raum = dsgk.ebene("strasse").sindex
+    return np.isin(np.arange(len(df)), raum.query(df.representative_point(), predicate="within")[0])
 
+
+def _parkflaechen() -> tuple[gpd.GeoDataFrame, np.ndarray]:
+    """Parkflächen außerhalb des Straßenraums, verschmolzen, und welche davon Parkreihen an der Straße sind."""
     vo = osm.flaechen("parkplatz")
     vo = vo[~vo["parking"].isin(PARKSTREIFEN)].reset_index(drop=True)
-    vo = vo[ausser_strasse(vo)]
+    vo = vo[~_im_strassenraum(vo)]
     anlagen = dsgk.ebene("verkehrsanlage")
     platz = anlagen[anlagen["art"] == "Parkplatz"].reset_index(drop=True)
     stell = anlagen[anlagen["art"] == "Stellplatz"].reset_index(drop=True)
-    stell = stell[ausser_strasse(stell)]
+    stell = stell[~_im_strassenraum(stell)]
     teile = pd.concat([vo, platz.assign(name=None, access=None), stell.assign(name=None, access=None)],
                       ignore_index=True)
-    df = _verschmelzen(teile, ["name", "access"])
+    df = _verschmelzen(teile, ["name", "access"]).reset_index(drop=True)
     # Parkstreifen, die die Stadtgrundkarte nicht zum Straßenraum zählt (Mittelstreifen, Buchten)
     breite = 2 * df.area / df.length
     gestreckt = df.length ** 2 / (4 * df.area)  # Länge durch Breite, bei einem Rechteck ungefähr
+    raum = dsgk.ebene("strasse").sindex
     an_strasse = np.isin(np.arange(len(df)), raum.query(df.geometry.buffer(1), predicate="intersects")[0])
-    df = df[~(((breite < STREIFEN_BREITE) | ((gestreckt > STREIFEN_LAENGE[0]) & (breite < STREIFEN_LAENGE[1]))) & an_strasse)].reset_index(drop=True)
+    streifen = ((breite < STREIFEN_BREITE)
+                | ((gestreckt > STREIFEN_LAENGE[0]) & (breite < STREIFEN_LAENGE[1]))) & an_strasse
+    return df, streifen.to_numpy()
+
+
+def parkplaetze() -> gpd.GeoDataFrame:
+    df, streifen = _parkflaechen()
+    df = df[~streifen].reset_index(drop=True)
     df["zusatz"] = df["access"].map({"private": "privat", "customers": "für Kunden",
                                      "permissive": "geduldet", "yes": "öffentlich"}).fillna("")
     return df.drop(columns="access")
+
+
+def parkstreifen() -> gpd.GeoDataFrame:
+    """Parkstreifen und Parkreihen am oder im Straßenraum: Standorte für Straßenbäume (Schritt 7d).
+    Stellplätze der Stadtgrundkarte im Straßenraum, Parkstreifen aus OSM und die Parkreihen, die
+    parkplaetze() aussortiert."""
+    df, streifen = _parkflaechen()
+    stell = dsgk.ebene("verkehrsanlage")
+    stell = stell[stell["art"] == "Stellplatz"].reset_index(drop=True)
+    vo = osm.flaechen("parkplatz")
+    teile = [df.geometry[streifen], stell.geometry[_im_strassenraum(stell)],
+             vo.geometry[vo["parking"].isin(PARKSTREIFEN)]]
+    return gpd.GeoDataFrame(geometry=pd.concat(teile, ignore_index=True), crs=config.CRS)
 
 
 def brachen() -> gpd.GeoDataFrame:
@@ -155,7 +183,9 @@ def hoefe(stadt) -> gpd.GeoDataFrame:
     bl.loc[alle.index, "geometry"] = bl.loc[alle.index].difference(alle.geometry)
     bl["geometry"] = bl.geometry.difference(aussen)
     bl["name"] = None
-    return bl.reset_index(drop=True)
+    teile = bl.explode(index_parts=True)
+    teile = teile[teile.area >= SPLITTER_M2]
+    return teile.dissolve(level=0, aggfunc="first").reset_index(drop=True)
 
 
 def _ohne(df: gpd.GeoDataFrame, vorher: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
@@ -168,6 +198,20 @@ def _ohne(df: gpd.GeoDataFrame, vorher: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
         df.iloc[i, df.columns.get_loc("geometry")] = df.geometry.iloc[i].difference(
             shapely.union_all(vorher.geometry.iloc[rechts[links == i]].values))
     return df[~df.is_empty]
+
+
+def _hinweise(df: gpd.GeoDataFrame) -> list:
+    """Baustelle oder Tiefgarage, wenn sie mindestens ein Viertel der Fläche bedecken."""
+    texte = [[] for _ in range(len(df))]
+    for ebene, text in HINWEISE.items():
+        andere = osm.flaechen(ebene)
+        links, rechts = andere.sindex.query(df.geometry, predicate="intersects")
+        for i in np.unique(links):
+            g = df.geometry.iloc[i]
+            teil = shapely.union_all(andere.geometry.iloc[rechts[links == i]].values).intersection(g)
+            if teil.area >= UEBERLAPP * g.area:
+                texte[i].append(text)
+    return ["; ".join(t) for t in texte]
 
 
 def abgrenzen() -> gpd.GeoDataFrame:
@@ -185,7 +229,9 @@ def abgrenzen() -> gpd.GeoDataFrame:
         print(f"{ARTEN[art][0]}: {len(df)} Flächen, {df.area.sum() / 1e4:,.0f} ha ({time.time() - t:.0f} s)")
         stuecke.append(df[["art", "name", "zusatz", "geometry"]])
     df = pd.concat(stuecke, ignore_index=True)  # ein Hof, den ein Gebäude teilt, bleibt ein Kandidat
+    df = _ohne(df, osm.flaechen("sport"))
     df = df[df.area >= 50].reset_index(drop=True)
+    df["hinweis"] = _hinweise(df)
     lage = gpd.sjoin(gpd.GeoDataFrame(geometry=df.representative_point(), crs=config.CRS),
                      ot[["Name", "geometry"]], predicate="within")
     df["ortsteil"] = lage["Name"].groupby(level=0).first()
