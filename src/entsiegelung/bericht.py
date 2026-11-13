@@ -395,8 +395,7 @@ def ortsteile_seite(f: Fakten, bei: dict) -> str:
     korr = o["versiegelt_gesamt"].corr(o["abweichung_c"])
     aus = sortiert.head(12)["abweichung_c"].idxmin()
     return _seite(f, "ortsteile", f"""
-  <h1>Von {de(unten['versiegelt_gesamt'])} % in {sortiert.index[-1]} bis {de(oben['versiegelt_gesamt'])} %
-  im {sortiert.index[0]}: Wo es grau ist, ist es auch heiß</h1>
+  <h1>Wo es grau ist, wird es auch heiß</h1>
   <p class="lead">Je mehr ein Ortsteil versiegelt ist, desto heißer wird sein Boden im Sommer (Korrelation
   {de(korr, 2)}). Es gibt Ausnahmen: {aus} ist zu {de(o.loc[aus, "versiegelt_gesamt"])} % versiegelt, aber nur
   {de(o.loc[aus, "abweichung_c"], 1)} Grad wärmer als üblich. Alle 63 Ortsteile stehen im Anhang (Seite {bei["anhang"]}).</p>

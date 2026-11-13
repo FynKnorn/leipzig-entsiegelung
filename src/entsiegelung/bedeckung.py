@@ -245,8 +245,8 @@ def karte_zeichnen(a: pd.DataFrame) -> Path:
         f"{pz(stadt['versiegelt_gesamt'])} % von Leipzig sind versiegelt, von {pz(tief['versiegelt_gesamt'])} % "
         f"{im(tief['Name'])} bis {pz(hoch['versiegelt_gesamt'])} % {im(hoch['Name'])}",
         "Jede Zelle ist 10 × 10 m groß. Je dunkler, desto mehr ist dort versiegelt: Gebäude, Asphalt, "
-        "Pflaster, Schotter. Ausgewertet hat das Modell aus Schritt 4 das Luftbild vom März 2025 "
-        "auf 20 cm genau. Dünne Linien: Grenzen der 63 Ortsteile.", width=70)
+        "Pflaster, Schotter. Grundlage ist das Luftbild vom März 2025, automatisch ausgewertet auf 20 cm "
+        "genau. Dünne Linien: Grenzen der 63 Ortsteile.", width=70)
     n_haelfte = int((teile["versiegelt_gesamt"] > 50).sum())
     plots.tiles(fig, [
         (f"{pz(stadt['versiegelt_gesamt'])} %", "versiegelt, mit Gebäuden und Schotter"),
