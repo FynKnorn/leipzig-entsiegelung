@@ -54,15 +54,19 @@ def stapel(kachel: str, aufraeumen: bool = False) -> np.ndarray:
         assert dop.dtypes[0] == "uint8" and dop.count == 4
         bild = np.empty((5, dop.height, dop.width), np.uint8)
         dop.read(out=bild[:4])
-    with rasterio.open(geosn.tif_im_zip(geosn.laden("dom", kachel))) as dom, \
-            rasterio.open(geosn.tif_im_zip(geosn.laden("dgm", kachel))) as dgm:
-        hoehe = dom.read(1) - dgm.read(1)
-    hoehe = np.clip(np.round(hoehe / HOEHE_STUFE), 0, 255).astype(np.uint8)
-    bild[4] = hoehe.repeat(5, axis=0).repeat(5, axis=1)  # 1 m auf 5 × 5 Luftbild-Pixel
+    bild[4] = hoehe(kachel).repeat(5, axis=0).repeat(5, axis=1)  # 1 m auf 5 × 5 Luftbild-Pixel
     if aufraeumen:  # auf Kaggle: ZIPs gleich wieder löschen, die Kachel liegt ja im Speicher
         for produkt in ("dop", "dom", "dgm"):
             geosn.laden(produkt, kachel).unlink()
     return bild
+
+
+def hoehe(kachel: str) -> np.ndarray:
+    """Höhe über dem Boden (Oberflächen- minus Geländemodell), 1 m, in 10-cm-Stufen bis 25,5 m."""
+    with rasterio.open(geosn.tif_im_zip(geosn.laden("dom", kachel))) as dom, \
+            rasterio.open(geosn.tif_im_zip(geosn.laden("dgm", kachel))) as dgm:
+        h = dom.read(1) - dgm.read(1)
+    return np.clip(np.round(h / HOEHE_STUFE), 0, 255).astype(np.uint8)
 
 
 def label(kachel: str) -> np.ndarray:
@@ -133,6 +137,16 @@ def modell(gewichte: str | None = "imagenet"):
     import segmentation_models_pytorch as smp
     return smp.Unet("resnet34", encoder_weights=gewichte, in_channels=len(KANAELE),
                     classes=len(KLASSEN))
+
+
+def laden(pfad: Path, geraet: str | None = None):
+    """Gespeichertes Modell (modell.pt) wieder zusammensetzen, dazu seine Normwerte."""
+    geraet = geraet or ("cuda" if torch.cuda.is_available() else "cpu")
+    stand = torch.load(pfad, map_location=geraet)
+    netz = modell(gewichte=None)
+    netz.load_state_dict({k: v.float() if v.is_floating_point() else v
+                          for k, v in stand["zustand"].items()})
+    return netz.to(geraet).eval(), (stand["mittel"], stand["streuung"])
 
 
 def _normierer(norm: tuple, geraet: str):
@@ -264,14 +278,31 @@ def karte(netz, bild: np.ndarray, norm_werte: tuple, fenster: int = 1024, rand: 
     return aus
 
 
+def profil(kachel: str, aufloesung: float = 0.2) -> dict:
+    """GeoTIFF-Profil einer 2-km-Kachel aus ihrem Namen (untere linke Ecke in km), wie die Labels."""
+    from rasterio.transform import from_origin
+    n = round(2000 / aufloesung)
+    ecke = from_origin(int(kachel[:3]) * 1000, (int(kachel[3:]) + 2) * 1000, aufloesung, aufloesung)
+    return {"driver": "GTiff", "dtype": "uint8", "nodata": None, "width": n, "height": n,
+            "count": 1, "crs": config.CRS, "transform": ecke, "tiled": True,
+            "blockxsize": 512, "blockysize": 512, "compress": "deflate"}
+
+
 def karte_schreiben(kachel: str, klassen: np.ndarray, ziel: Path) -> Path:
     """Als GeoTIFF im Raster der Labels, Klassennummern wie dort (1–7, 0 bleibt frei)."""
-    with rasterio.open(LABELS / f"{kachel}.tif") as ds:
-        profil = ds.profile
     ziel.mkdir(parents=True, exist_ok=True)
     pfad = ziel / f"{kachel}.tif"
-    with rasterio.open(pfad, "w", **profil) as aus:
+    with rasterio.open(pfad, "w", **profil(kachel)) as aus:
         aus.write(klassen + 1, 1)
+    return pfad
+
+
+def hoehe_schreiben(kachel: str, hoehe_1m: np.ndarray, ziel: Path) -> Path:
+    """Höhe über dem Boden, 1 m, in 10-cm-Stufen (für die Baumkronen)."""
+    ziel.mkdir(parents=True, exist_ok=True)
+    pfad = ziel / f"{kachel}.tif"
+    with rasterio.open(pfad, "w", **profil(kachel, 1.0)) as aus:
+        aus.write(hoehe_1m, 1)
     return pfad
 
 
@@ -318,34 +349,36 @@ def speichern(netz, norm_werte: tuple, verlauf: pd.DataFrame, ziel: Path) -> Non
 
 def kaggle_einrichten(quelle: Path) -> None:
     """Auf Kaggle: Labels und Kachelliste aus dem Paket dorthin legen, wo der Code sie sucht."""
-    LABELS.parent.mkdir(parents=True, exist_ok=True)
-    if not LABELS.exists():
-        LABELS.symlink_to(quelle / "data" / "interim" / "labels" / "schwach")
+    labels = quelle / "data" / "interim" / "labels" / "schwach"
+    if labels.exists() and not LABELS.exists():  # nur im Paket für das Training dabei
+        LABELS.parent.mkdir(parents=True, exist_ok=True)
+        LABELS.symlink_to(labels)
     geosn.ZIEL.mkdir(parents=True, exist_ok=True)
     shutil.copy(quelle / "data" / "raw" / "geosn" / "kacheln_leipzig.json", geosn.ZIEL)
 
 
-def paket(ziel: Path = DESKTOP) -> Path:
-    """ZIP für Kaggle (Code, Labels der 12 Kacheln, Prüfpunkte, Kachelliste) plus Notebook."""
+def paket(name: str = "kaggle-entsiegelung.zip", notebook: Path = NOTEBOOK, mit: list = (),
+          ziel: Path = DESKTOP) -> Path:
+    """ZIP für Kaggle (Code, Prüfpunkte, Kachelliste und was in „mit“ steht) plus Notebook."""
     dateien = sorted((config.ROOT / "src" / "entsiegelung").glob("*.py"))
     dateien += [config.ROOT / "references" / n for n in ("punkte.csv", "punkte_antworten.csv")]
     dateien += [config.TABLES_DIR / "messlatte_punkte.csv", geosn.ZIEL / "kacheln_leipzig.json"]
-    dateien += [LABELS / f"{k}.tif" for k in {**config.TRAINING, **config.TEST}]
+    dateien += list(mit)
     ziel.mkdir(parents=True, exist_ok=True)
-    zip_pfad = ziel / "kaggle-entsiegelung.zip"
+    zip_pfad = ziel / name
     with zipfile.ZipFile(zip_pfad, "w", zipfile.ZIP_DEFLATED) as z:
         for d in dateien:
             z.write(d, d.relative_to(config.ROOT).as_posix())
-    shutil.copy(NOTEBOOK, ziel)
+    shutil.copy(notebook, ziel)
     print(f"{len(dateien)} Dateien, {zip_pfad.stat().st_size / 1e6:.0f} MB: {zip_pfad}")
-    print(f"Notebook: {ziel / NOTEBOOK.name}")
+    print(f"Notebook: {ziel / notebook.name}")
     return zip_pfad
 
 
 def main(argv: list[str]) -> None:
     befehl = argv[0] if argv else "paket"
-    if befehl == "paket":
-        paket()
+    if befehl == "paket":  # Training: dazu die Labels der 12 Kacheln
+        paket(mit=[LABELS / f"{k}.tif" for k in {**config.TRAINING, **config.TEST}])
     else:
         sys.exit(__doc__)
 

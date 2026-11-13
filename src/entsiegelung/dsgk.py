@@ -11,6 +11,7 @@ Amt für Geoinformation und Bodenordnung.
     python -m entsiegelung.dsgk     # laden, auspacken, Ebenen schreiben, GeoPackage löschen
 """
 
+import functools
 import warnings
 import zipfile
 
@@ -69,6 +70,7 @@ def _werteliste(gpkg, tabelle: str) -> dict:
     return dict(zip(df[code].astype(str), df[text]))
 
 
+@functools.cache  # jede Ebene nur einmal lesen, auch wenn viele Kacheln sie brauchen
 def ebene(name: str) -> gpd.GeoDataFrame:
     return gpd.read_parquet(ZIEL / f"{name}.parquet")
 
