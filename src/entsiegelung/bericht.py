@@ -11,7 +11,7 @@ Ablage results/report/, nicht im Repo; --abbildungen zeichnet sie neu, rund zwei
 results/tables und results/katalog. Nach dem Drucken meldet eine Prüfung jede Seite, deren Text in
 die Fußzeile läuft.
 
-    python -m entsiegelung.bericht "/mnt/c/Users/PC/Desktop/Projekte/Entsiegelung/Bericht.pdf"
+    python -m entsiegelung.bericht "/mnt/c/Users/PC/Desktop/Projekte/Entsiegelung/Entsiegeln-und-pflanzen_Leipzig_Knorn_2026-11.pdf"
 """
 
 import argparse
