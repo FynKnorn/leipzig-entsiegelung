@@ -11,7 +11,7 @@ Ablage results/report/, nicht im Repo; --abbildungen zeichnet sie neu, rund zwei
 results/tables und results/katalog. Nach dem Drucken meldet eine Prüfung jede Seite, deren Text in
 die Fußzeile läuft.
 
-    python -m entsiegelung.bericht "/mnt/c/Users/PC/Desktop/Projekte/Entsiegelung/Entsiegeln-und-pflanzen_Leipzig_2026-11.pdf"
+    python -m entsiegelung.bericht "/mnt/c/Users/PC/Desktop/Projekte/Entsiegelung/Entsiegelungspotenziale_Leipzig_2026-11.pdf"
 """
 
 import argparse
@@ -29,11 +29,16 @@ import pandas as pd
 import rasterio
 
 from entsiegelung import (baeume, bedeckung, config, gruenluecken, hitze, hitzemodell, kandidaten, nutzen,
-                          plots, steckbriefe, vergleich)
+                          plots, steckbriefe, titelbild, vergleich)
 
 CHROME = "/mnt/c/Program Files/Google/Chrome/Application/chrome.exe"
 CHROME_PROFILE = r"C:\Users\PC\AppData\Local\Temp\entsiegelung-bericht-chrome"  # getrennt vom offenen Chrome
-TITEL = "Entsiegeln und pflanzen"
+TITEL = "Entsiegelungspotenziale der Leipziger Ortsteile 2025"
+UNTERTITEL = ("Versiegelung, Hitze und Grün in allen 63 Ortsteilen: wo es sich am meisten lohnt, Asphalt "
+              "aufzubrechen und Bäume zu pflanzen")
+AUTOR, AUSGABE = "Fyn Knorn", "November 2026"
+REIHE, REIHE_NR = "Leipzig in Daten", 3  # gemeinsames Titelblatt aller Berichte, je Bericht ein Foto
+SIGNET = plots.REPORT_DIR / "signet.png"  # Zeichen der Reihe: Leipzig mit seinen 63 Ortsteilen
 REPO = "github.com/FynKnorn/leipzig-entsiegelung"
 KOEPFE = plots.REPORT_DIR / "koepfe.json"  # was die Abbildungen ohne Kopf weglassen
 
@@ -56,7 +61,7 @@ CSS = """
 @font-face { font-family: Inter; font-weight: 600; src: url(data:font/ttf;base64,{600}); }
 @font-face { font-family: Inter; font-weight: 700; src: url(data:font/ttf;base64,{700}); }
 :root { --ink: #0b0b0b; --secondary: #52514e; --muted: #898781; --line: #e8e7e1;
-        --tile: #f6f5f2; --blue: #2a78d6; --orange: #eb6834; --green: #1f6b45; }
+        --tile: #f6f5f2; --blue: #2a78d6; --orange: #eb6834; --green: #1f6b45; --navy: #17447e; }
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -123,12 +128,32 @@ footer { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex
          border-top: .25mm solid var(--line); padding-top: 2mm; }
 code { font: 500 7.6pt "Cascadia Mono", Consolas, monospace; background: var(--tile);
        padding: 0 1mm; border-radius: 1mm; }
-.cover h1 { font-size: 38pt; line-height: 1.04; margin: 0 0 5mm; }
-.cover .bar { display: flex; gap: 1.5mm; margin: 6mm 0 7mm; }
-.cover .bar span { height: 2.2mm; flex: 1; border-radius: 1mm; }
-.cover .subtitle { font-size: 12.5pt; line-height: 1.45; color: var(--secondary); max-width: 165mm; margin: 0 0 7mm; }
-.cover .about { column-count: 3; column-gap: 7mm; font-size: 8.4pt; line-height: 1.55; }
-.cover .about p { break-inside: avoid; margin: 0 0 2mm; }
+.cover { padding: 0; }
+.cover .bild { height: 150mm; background: center / cover no-repeat; position: relative; }
+.cover .nennung { position: absolute; right: 4mm; bottom: 2.5mm; font-size: 6pt; color: rgba(255,255,255,.9);
+                  text-shadow: 0 0 2px rgba(0,0,0,.7); }
+.cover .balken { height: 2.2mm; background: var(--navy); }
+.cover .text { padding: 11mm 18mm 0; }
+.cover .reihe { display: flex; align-items: center; gap: 3mm; font: 600 8.4pt Inter; letter-spacing: .1em;
+                text-transform: uppercase; color: var(--navy); margin-bottom: 9mm; }
+.cover .reihe img { height: 9mm; }
+.cover .reihe small { font: 500 8.4pt Inter; letter-spacing: .1em; opacity: .7; }
+.cover h1 { font: 700 29pt/1.1 Inter; letter-spacing: -.025em; margin: 0 0 4.5mm; }
+.cover .subtitle { font-size: 12pt; line-height: 1.45; color: var(--secondary); max-width: 160mm; margin: 0; }
+.cover .autor { margin-top: 6mm; font-size: 10pt; color: var(--secondary); }
+.cover .autor b { color: var(--ink); font-weight: 600; }
+.meta { position: absolute; left: 18mm; right: 18mm; bottom: 13mm; display: grid;
+        grid-template-columns: 1fr 1fr 1fr; gap: 6mm; font-size: 7.4pt; line-height: 1.5;
+        border-top: .3mm solid var(--ink); padding-top: 3mm; color: var(--secondary); }
+.meta b { display: block; font: 600 6.4pt Inter; letter-spacing: .06em; text-transform: uppercase;
+          color: var(--muted); margin-bottom: .6mm; }
+.inhalt .about { column-count: 3; column-gap: 7mm; font-size: 8.2pt; line-height: 1.55; margin-top: 8mm;
+                 border-top: .3mm solid var(--ink); padding-top: 4mm; color: var(--secondary); }
+.inhalt .about p { break-inside: avoid; margin: 0 0 2mm; }
+.inhalt .about b { color: var(--ink); }
+.inhalt .zitat { position: absolute; left: 16mm; right: 16mm; bottom: 20mm; font-size: 7.8pt; line-height: 1.55;
+                 color: var(--secondary); border-top: .25mm solid var(--line); padding-top: 3mm; }
+.inhalt .zitat b { font: 600 6.6pt Inter; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .toc { margin-top: 6mm; }
 .toc > h2 { padding-bottom: 2.5mm; border-bottom: .5mm solid var(--ink); margin: 0; }
 .toc .flow { column-count: 2; column-gap: 10mm; }
@@ -296,21 +321,50 @@ def _seite(f: Fakten, key: str, inhalt: str, bei: dict, titel: str | None = None
 
 # ---------------------------------------------------------------- Seiten
 
+def _signet() -> str:
+    """Zeichen der Reihe: Umriss Leipzigs mit seinen 63 Ortsteilen, dunkelblau mit weißen Grenzen."""
+    if not SIGNET.exists():
+        import matplotlib.pyplot as plt
+        fig, ax = plt.subplots(figsize=(3, 3))
+        gpd.read_file(bedeckung.ORTSTEILE).plot(ax=ax, color="#17447e", edgecolor="white", linewidth=0.35)
+        ax.set_axis_off()
+        SIGNET.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(SIGNET, dpi=200, transparent=True, bbox_inches="tight", pad_inches=0)
+        plt.close(fig)
+    return base64.b64encode(SIGNET.read_bytes()).decode()
+
+
 def deckblatt(f: Fakten, bei: dict) -> str:
+    bild = base64.b64encode(titelbild.titelbild().read_bytes()).decode()
+    return f"""<section class="page cover">
+  <div class="bild" style="background-image: url(data:image/jpeg;base64,{bild})">
+    <div class="nennung">{titelbild.NENNUNG}</div></div>
+  <div class="balken"></div>
+  <div class="text">
+    <div class="reihe"><img src="data:image/png;base64,{_signet()}"><span>{REIHE} <small>· Nr. {REIHE_NR}</small></span></div>
+    <h1>{TITEL.replace(" Leipziger", "<br>Leipziger")}</h1>
+    <p class="subtitle">{UNTERTITEL}</p>
+    <div class="autor"><b>{AUTOR}</b> · Master Data Science, Universität Leipzig</div>
+  </div>
+  <div class="meta"><div><b>Ausgabe</b>{AUSGABE}</div>
+    <div><b>Daten</b>Luftbilder des GeoSN (März 2025), Landsat, Zensus 2022, OpenStreetMap</div>
+    <div><b>Projekt</b>unabhängiges Studienprojekt</div></div>
+</section>"""
+
+
+def inhalt_seite(f: Fakten, bei: dict) -> str:
     teile = list(dict.fromkeys(teil for _, teil, *_ in KAPITEL))
+
     def seiten(key, n):
         return f"{bei[key]}–{bei[key] + n - 1}" if n > 1 else str(bei[key])
     fluss = "".join(f"<h3>{teil}</h3>" + "".join(
         f'<div class="entry"><span class="p">{seiten(key, n)}</span><span class="name">{name}'
         f'<span class="what">{was}</span></span></div>' for key, t, name, was, n in KAPITEL if t == teil)
         for teil in teile)
-    return f"""<section class="page cover">
-  <div class="kicker"><span>Versiegelung, Hitze und Grün in Leipzig</span><span class="right">Bericht · Luftbild März 2025</span></div>
-  <div class="bar"><span style="background: var(--orange)"></span><span style="background: #f2b679"></span>
-    <span style="background: #8fcf8a"></span><span style="background: var(--green)"></span></div>
-  <h1>{TITEL}</h1>
-  <p class="subtitle">Wie viel von Leipzig ist versiegelt, wo wird es im Sommer am heißesten, und wo
-  brächte es den meisten Menschen etwas, Asphalt aufzubrechen und Bäume zu pflanzen?</p>
+    return f"""<section class="page inhalt">
+  <div class="kicker"><span>Versiegelung, Hitze und Grün in Leipzig</span><span class="right">Bericht</span></div>
+  <h1>Inhalt</h1>
+  <div class="toc" style="margin-top: 0; border-top: .5mm solid var(--ink)"><div class="flow">{fluss}</div></div>
   <div class="about">
     <p><b>Was gerechnet wird.</b> Für ganz Leipzig in 20 cm Auflösung, was den Boden bedeckt. Dazu
     eine Hitzekarte aus dem Satelliten, ein Modell, was heizt und was kühlt, und daraus ein Katalog
@@ -323,9 +377,10 @@ def deckblatt(f: Fakten, bei: dict) -> str:
     Er zeigt, wo es sich lohnen könnte, nicht, wem eine Fläche gehört oder was ein Umbau kostet
     (Seite {bei["grenzen"]}).</p>
   </div>
-  <div class="toc"><h2>Inhalt</h2><div class="flow">{fluss}</div></div>
-  <div class="by"><b>Fyn Knorn</b> · Master Data Science, Universität Leipzig<br>
-  Code und alle Tabellen: {REPO}</div>
+  <div class="zitat"><b>Zitiervorschlag</b><br>Knorn, F. (2026): {TITEL}. {UNTERTITEL}. Bericht, Leipzig.
+  Code und alle Tabellen: {REPO}.<br><br><b>Titelbild</b><br>{titelbild.TITEL}. Foto: {titelbild.AUTOR},
+  Wikimedia Commons ({titelbild.SEITE}), Lizenz CC BY-SA 3.0, für diesen Bericht zugeschnitten.</div>
+  <footer><span>{TITEL} · Luftbild März 2025</span><span>2</span></footer>
 </section>"""
 
 
@@ -655,6 +710,7 @@ def technik_seite(f: Fakten, bei: dict) -> str:
         ("Oberflächentemperatur", "Landsat 8 und 9, USGS, über den Microsoft Planetary Computer", "gemeinfrei"),
         ("Parks, Schulen, Parkplätze, Brachen, Baustellen", "© OpenStreetMap-Mitwirkende", "ODbL"),
         ("Straßennamen", "Nominatim (OpenStreetMap)", "ODbL"),
+        ("Titelbild (zugeschnitten)", f"{titelbild.AUTOR}, Wikimedia Commons (Link auf Seite 2)", "CC BY-SA 3.0"),
     ]
     return _seite(f, "technik", f"""
   <h1>Alles aus offenen Daten, jeder Schritt mit einem Befehl nachzurechnen</h1>
@@ -707,10 +763,10 @@ def _kleben(seite: str) -> str:
 
 
 def dokument(f: Fakten) -> str:
-    bei, nr = {}, 2
+    bei, nr = {}, 3
     for key, *_, n in KAPITEL:
         bei[key], nr = nr, nr + n
-    seiten = [deckblatt(f, bei)]
+    seiten = [deckblatt(f, bei), inhalt_seite(f, bei)]
     for key, *_ in KAPITEL:
         if key == "steckbriefe":
             seiten += [steckbrief_seite(f, r, bei[key] + i, bei) for i, (_, r) in enumerate(f.wahl.iterrows())]
