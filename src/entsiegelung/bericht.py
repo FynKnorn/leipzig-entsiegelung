@@ -70,10 +70,10 @@ body { font: 400 9pt/1.5 Inter, sans-serif; color: var(--ink); background: #dcda
 @media screen { .page { margin: 6mm auto; box-shadow: 0 1mm 4mm rgba(0,0,0,.12); } }
 .page { width: 210mm; height: 297mm; padding: 13mm 16mm 0; position: relative;
         overflow: hidden; background: #fff; break-after: page; }
-.kicker { display: flex; gap: 2.2mm; font: 600 9.2pt Inter; letter-spacing: .06em;
-          text-transform: uppercase; color: var(--blue); }
-.kicker .right { margin-left: auto; color: var(--muted); }
-h1 { font: 700 21pt/1.14 Inter; letter-spacing: -.02em; margin: 4.5mm 0 3mm; }
+.kicker { display: flex; gap: 2.2mm; font: 600 8.4pt Inter; letter-spacing: .1em;
+          text-transform: uppercase; color: var(--navy); }
+.kicker .right { margin-left: auto; font-weight: 500; opacity: .7; }
+h1 { font: 700 20pt/1.12 Inter; letter-spacing: -.025em; margin: 4.5mm 0 3mm; }
 h2 { font: 600 11pt/1.3 Inter; margin: 0 0 2mm; }
 h3 { font: 600 8pt/1.3 Inter; letter-spacing: .06em; text-transform: uppercase;
      color: var(--secondary); margin: 0 0 1.8mm; }
@@ -88,7 +88,13 @@ h1, h2, .lead { text-wrap: balance; }
 figure { margin: 3mm 0 0; }
 figure img { display: block; max-width: 100%; max-height: var(--fig, 150mm); margin: 0 auto; }
 figcaption { font-size: 6pt; line-height: 1.4; color: var(--muted); margin-top: 1.5mm; }
-h1.fig { font-size: 17pt; line-height: 1.2; margin: 3.5mm 0 2mm; }
+h1.fig { margin-bottom: 2.5mm; }
+/* Steckbriefe (die Vorschläge) leicht abgesetzt: grüner Balken oben, grüne Dachzeile, grün getönte Kacheln */
+.steckbriefe::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.2mm;
+                       background: var(--green); }
+.steckbriefe .kicker { color: var(--green); }
+.steckbriefe .tile { background: #edf5ef; }
+.unter { font-size: 12pt; line-height: 1.38; color: var(--secondary); margin: -1mm 0 3mm; text-wrap: balance; }
 .how { font-size: 8.4pt; line-height: 1.5; color: var(--secondary); margin: 0; }
 .cols { column-count: 2; column-gap: 8mm; margin-top: 4mm; font-size: 8.5pt; line-height: 1.55; }
 .cols > * { break-inside: avoid; }
@@ -170,20 +176,20 @@ code { font: 500 7.6pt "Cascadia Mono", Consolas, monospace; background: var(--t
 
 # Schlüssel, Teil, Titel im Inhalt, worum es geht, Seiten
 KAPITEL = [
-    ("versiegelung", "Wie Leipzig heute aussieht", "Wie viel versiegelt ist", "die ganze Stadt aus dem Luftbild", 1),
-    ("messung", "Wie Leipzig heute aussieht", "Wie gemessen wurde", "Bildauswertung, Prüfpunkte und warum andere mehr zählen", 1),
-    ("ortsteile", "Wie Leipzig heute aussieht", "Ortsteile im Vergleich", "von fast grün bis fast ganz grau", 1),
-    ("hitze", "Wie Leipzig heute aussieht", "Wo der Boden mittags glüht", "21 Sommertage aus dem Satelliten", 1),
-    ("gruen", "Wie Leipzig heute aussieht", "Wer keinen Park in der Nähe hat", "Grünlücken nach dem Maßstab der WHO", 1),
-    ("hitzemodell", "Was hilft", "Was heizt und was kühlt", "das Hitzemodell und ein Beispiel mit 1.000 m²", 1),
-    ("kandidaten", "Wo anfangen", "Fünf Arten von Flächen", "wo sich Boden entsiegeln ließe, was nicht zählt", 1),
-    ("nutzen", "Wo anfangen", "Was jede Fläche bringt", "Kühlnutzen, Menschen in der Nähe, Regen", 1),
-    ("auswahl", "Wo anfangen", "Die zehn Steckbriefe", "die Auswahlregel und alle zehn im Überblick", 1),
+    ("versiegelung", "Wie Leipzig heute aussieht", "Versiegelte Flächen in Leipzig", "die ganze Stadt aus dem Luftbild", 1),
+    ("messung", "Wie Leipzig heute aussieht", "Messverfahren und Genauigkeit", "Bildauswertung, Prüfpunkte und warum andere mehr zählen", 1),
+    ("ortsteile", "Wie Leipzig heute aussieht", "Versiegelung und Hitze der Ortsteile", "von fast grün bis fast ganz grau", 1),
+    ("hitze", "Wie Leipzig heute aussieht", "Oberflächentemperatur im Sommer", "21 Sommertage aus dem Satelliten", 1),
+    ("gruen", "Wie Leipzig heute aussieht", "Erreichbarkeit von Grünflächen", "Grünlücken nach dem Maßstab der WHO", 1),
+    ("hitzemodell", "Was hilft", "Einfluss der Bodenbedeckung auf die Hitze", "das Hitzemodell und ein Beispiel mit 1.000 m²", 1),
+    ("kandidaten", "Wo anfangen", "Entsiegelbare Flächen nach Art", "wo sich Boden entsiegeln ließe, was nicht zählt", 1),
+    ("nutzen", "Wo anfangen", "Nutzen der Flächen", "Kühlnutzen, Menschen in der Nähe, Regen", 1),
+    ("auswahl", "Wo anfangen", "Auswahl der Steckbriefe", "die Auswahlregel und alle zehn im Überblick", 1),
     ("steckbriefe", "Wo anfangen", "Steckbriefe S1 bis H2", "je eine Seite: Befund, Vorschlag, Nutzen", 10),
-    ("baeume", "Wo anfangen", "Die nächsten 1000 Bäume", "wohin sie am meisten bringen, mit Gegenprobe", 1),
-    ("grenzen", "Einordnung", "Wie sicher das ist", "Genauigkeit, Annahmen, was fehlt", 1),
+    ("baeume", "Wo anfangen", "Standorte für 1000 neue Bäume", "wohin sie am meisten bringen, mit Gegenprobe", 1),
+    ("grenzen", "Einordnung", "Grenzen der Auswertung", "Genauigkeit, Annahmen, was fehlt", 1),
     ("technik", "Einordnung", "Technik und Daten", "Rechenweg, Quellen, Lizenzen", 1),
-    ("anhang", "Anhang", "Alle 63 Ortsteile", "Versiegelung, Hitze, Grün, Kandidaten, Bäume", 1),
+    ("anhang", "Anhang", "Alle 63 Ortsteile auf einen Blick", "Versiegelung, Hitze, Grün, Kandidaten, Bäume", 1),
 ]
 
 
@@ -270,7 +276,7 @@ def _kopf(f: "Fakten", name: str, kacheln: bool = True) -> str:
     lesehilfe = re.sub(r"\s*\((?:aus |von )?Schritt \d+[a-z]?\)", "", k["lesehilfe"])
     lesehilfe = re.sub(r"\s+(?:aus|von) Schritt \d+[a-z]?", "", lesehilfe)
     zellen = _kacheln([(w, t) for w, t in k["kacheln"]]) if kacheln and k["kacheln"] else ""
-    return (f'<h1 class="fig">{html.escape(k["titel"])}</h1>'
+    return (f'<p class="unter">{html.escape(k["titel"])}</p>'
             f'<p class="how">{html.escape(lesehilfe)}</p>{zellen}')
 
 
@@ -314,8 +320,9 @@ class Fakten:
 
 def _seite(f: Fakten, key: str, inhalt: str, bei: dict, titel: str | None = None, nr: int | None = None) -> str:
     teil, name = next((teil, name) for k, teil, name, *_ in KAPITEL if k == key)
-    return (f'<section class="page {key}"><div class="kicker"><span>{titel or name}</span>'
-            f'<span class="right">{teil}</span></div>{inhalt}'
+    kopf = (f'<span>{titel}</span><span class="right">{teil}</span></div>' if titel
+            else f'<span>{teil}</span></div><h1>{name}</h1>')
+    return (f'<section class="page {key}"><div class="kicker">{kopf}{inhalt}'
             f"<footer><span>{TITEL} · Luftbild März 2025</span><span>{nr or bei[key]}</span></footer></section>")
 
 
@@ -407,8 +414,8 @@ def messung_seite(f: Fakten, bei: dict) -> str:
     zeilen = [[html.escape(r["quelle"]), f"{de(r['prozent'], 1)} %", html.escape(r["was_zaehlt"])]
               for _, r in f.abgleich.iterrows()]
     return _seite(f, "messung", f"""
-  <h1>Die Bodenkarte entsteht durch automatische Bildauswertung und liegt an {de(100 * g['modell'])} % der
-  Prüfpunkte richtig</h1>
+  <p class="unter">Die Bodenkarte entsteht durch automatische Bildauswertung und liegt an
+  {de(100 * g['modell'])} % der Prüfpunkte richtig</p>
   <p class="lead">Die Luftbilder Sachsens zeigen jeden Ort in Leipzig mit 20 cm Auflösung, in Farbe und
   im Infrarot. Ein neuronales Netz (U-Net) ordnet jedes Pixel einer von sieben Klassen zu. Ob es das gut
   macht, zeigen 400 Punkte, die von Hand auf dem Luftbild eingeordnet wurden.</p>
@@ -450,7 +457,7 @@ def ortsteile_seite(f: Fakten, bei: dict) -> str:
     korr = o["versiegelt_gesamt"].corr(o["abweichung_c"])
     aus = sortiert.head(12)["abweichung_c"].idxmin()
     return _seite(f, "ortsteile", f"""
-  <h1>Wo es grau ist, wird es auch heiß</h1>
+  <p class="unter">Wo es grau ist, wird es auch heiß</p>
   <p class="lead">Je mehr ein Ortsteil versiegelt ist, desto heißer wird sein Boden im Sommer (Korrelation
   {de(korr, 2)}). Es gibt Ausnahmen: {aus} ist zu {de(o.loc[aus, "versiegelt_gesamt"])} % versiegelt, aber nur
   {de(o.loc[aus, "abweichung_c"], 1)} Grad wärmer als üblich. Alle 63 Ortsteile stehen im Anhang (Seite {bei["anhang"]}).</p>
@@ -582,7 +589,7 @@ def auswahl_seite(f: Fakten, bei: dict) -> str:
     hinweis = (f.katalog["hinweis"] != "").sum()
     nicht = ((f.katalog["hinweis"] == "") & (f.katalog["anteil_versiegelt"] < steckbriefe.UEBERWIEGEND)).sum()
     return _seite(f, "auswahl", f"""
-  <h1>Zehn Steckbriefe: je Art die stärkste Fläche und ein Schnellgewinn</h1>
+  <p class="unter">Je Art die stärkste Fläche und ein Schnellgewinn</p>
   <p class="lead">Ein Schulhof ist kein Parkplatz, und ein Hof gehört anderen Leuten als ein Platz. Die
   fünf Arten werden deshalb nicht gegeneinander gerankt. Jede Art bekommt zwei Steckbriefe.</p>
   <div class="halves">
@@ -647,7 +654,7 @@ def baeume_seite(f: Fakten, bei: dict) -> str:
 
 def grenzen_seite(f: Fakten, bei: dict) -> str:
     return _seite(f, "grenzen", f"""
-  <h1>Gut genug, um zu zeigen, wo es sich lohnt; nicht genug, um gleich zu bauen</h1>
+  <p class="unter">Gut genug, um zu zeigen, wo es sich lohnt; nicht genug, um gleich zu bauen</p>
   <p class="lead">Der Bericht soll Orte finden, an denen sich ein genauerer Blick lohnt. Für einen Umbau
   braucht es mehr: Eigentum, Leitungen im Boden, Kosten und die Pläne der Stadt.</p>
   <div class="cols">
@@ -713,7 +720,7 @@ def technik_seite(f: Fakten, bei: dict) -> str:
         ("Titelbild (zugeschnitten)", f"{titelbild.AUTOR}, Wikimedia Commons (Link auf Seite 2)", "CC BY-SA 3.0"),
     ]
     return _seite(f, "technik", f"""
-  <h1>Alles aus offenen Daten, jeder Schritt mit einem Befehl nachzurechnen</h1>
+  <p class="unter">Alles aus offenen Daten, jeder Schritt mit einem Befehl nachzurechnen</p>
   <p class="lead">Der Code ist ein Python-Paket, jede Stufe ein Modul. Wer die Daten lädt, kann jede Zahl in
   diesem Bericht nachrechnen. Das Training lief auf einer kostenlosen Grafikkarte bei Kaggle, alles andere
   auf einem Laptop.</p>
@@ -739,7 +746,7 @@ def anhang_seite(f: Fakten, bei: dict) -> str:
                          for n, r in teil.iterrows()], (1, 2, 3, 4, 5, 6))
     halb = (len(o) + 1) // 2
     return _seite(f, "anhang", f"""
-  <h1 class="fig">Alle 63 Ortsteile auf einen Blick</h1>
+  <p class="unter">Versiegelung, Hitze, Grün, Kandidaten und Bäume je Ortsteil</p>
   <p class="how">Versiegelt: Anteil der Fläche. Kronen: Anteil unter Baumkronen. Hitze: Boden mittags im
   Sommer, Grad über oder unter einem typischen Ort in Leipzig. Ohne Park: Anteil der Einwohner ohne
   öffentliche Grünfläche in 300 m. Kandidaten: entsiegelbare Fläche im Katalog. Bäume: Standorte der 1000
@@ -753,11 +760,20 @@ SEITEN = {"versiegelung": versiegelung_seite, "messung": messung_seite, "ortstei
           "baeume": baeume_seite, "grenzen": grenzen_seite, "technik": technik_seite, "anhang": anhang_seite}
 
 
+def _bindestriche(seite: str) -> str:
+    """In Titeln und Untertiteln Wörter mit Bindestrich nicht trennen („Stadt-Median“, „SGB-II-Quote“)."""
+    def h1(m: re.Match) -> str:
+        return re.sub(r">([^<>]*)<", lambda t: ">" + re.sub(
+            r"(\S*\w-\w\S*)", r'<span style="white-space: nowrap">\1</span>', t[1]) + "<", m[0])
+    return re.sub(r"<h1[^>]*>.*?</h1>|<p class=\"unter\">.*?</p>", h1, seite, flags=re.S)
+
+
 def _kleben(seite: str) -> str:
     """Geschützte Leerzeichen, damit keine Zeile mit „%“, „m²“ oder „°C“ beginnt (nur im Text)."""
     def text(m: re.Match) -> str:
         t = m.group()
         t = re.sub(r"(\d) (%|m²|m³|°C|Grad|ha|mm|cm|m\b|km|Menschen|Flächen|Bäume|Jahren)", "\\1\u00a0\\2", t)
+        t = re.sub(r"(?<=\d\.) (?=\w)|(?<=\d) (?=bis\b)", "\u00a0", t)  # „jeder 4. Weg“, „10 bis 20“
         return re.sub(r"\b(Seite|S\.|von|bis|ab) (\d)", "\\1\u00a0\\2", t)
     return re.sub(r">[^<>]+<", text, seite)
 
@@ -773,7 +789,7 @@ def dokument(f: Fakten) -> str:
         else:
             seiten.append(SEITEN[key](f, bei))
     return (f'<!doctype html><html lang="de"><head><meta charset="utf-8"><title>{TITEL}</title>'
-            f"<style>{_schrift_css()}</style>{UEBERLAUF}</head><body>{''.join(_kleben(s) for s in seiten)}</body></html>")
+            f"<style>{_schrift_css()}</style>{UEBERLAUF}</head><body>{''.join(_bindestriche(_kleben(s)) for s in seiten)}</body></html>")
 
 
 def _windows(pfad: Path) -> str:
