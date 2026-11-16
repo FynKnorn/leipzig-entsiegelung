@@ -37,7 +37,7 @@ TITEL = "Entsiegelungspotenziale der Leipziger Ortsteile 2025"
 UNTERTITEL = ("Versiegelung, Hitze und Grün in allen 63 Ortsteilen: wo es sich am meisten lohnt, Asphalt "
               "aufzubrechen und Bäume zu pflanzen")
 AUTOR, AUSGABE = "Fyn Knorn", "November 2026"
-REIHE, REIHE_NR = "Leipzig in Daten", 3  # gemeinsames Titelblatt aller Berichte, je Bericht ein Foto
+REIHE, REIHE_NR = "Leipzig in Daten", 2  # gemeinsames Titelblatt aller Berichte, je Bericht ein Foto
 SIGNET = plots.REPORT_DIR / "signet.png"  # Zeichen der Reihe: Leipzig mit seinen 63 Ortsteilen
 REPO = "github.com/FynKnorn/leipzig-entsiegelung"
 KOEPFE = plots.REPORT_DIR / "koepfe.json"  # was die Abbildungen ohne Kopf weglassen
